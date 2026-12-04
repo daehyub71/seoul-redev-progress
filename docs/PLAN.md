@@ -1,6 +1,6 @@
 # PLAN — seoul-redev-progress
 
-> v0.2 · 2026-12-04 · SPEC v0.3 기준 (v0.1 → v0.2: 고시 직접 수집 · 새 구역 · 실거래가 추가, 마일스톤 M4 실거래가 신설로 DESIGN · 웹 · 배포가 M5 · M6 · M7로 밀림)
+> v0.3 · 2026-12-05 · SPEC v0.4 기준 (v0.2 → v0.3: 실거래 2006년~(국토부 API) · 지번 · 구역별 파일, 보조 레이어(기존 지하철 · 학교) 모듈, M4 범위 넓힘 · M6에 비교 · 첫 화면 목록 · 바탕 전환 — v0.1 → v0.2: 고시 직접 수집 · 새 구역 · 실거래가 추가, 마일스톤 M4 실거래가 신설로 DESIGN · 웹 · 배포가 M5 · M6 · M7로 밀림)
 
 ## 1. 구조
 
@@ -15,7 +15,12 @@ research/news-*.md · youtube-*.json ─▶ pipeline.items (기계 검사) ─�
 research/verify-*.json ─▶ pipeline.verify (판정 반영) ─────────────▶ zones.update · items.verdict
 서울시 시보 · 구 고시 API ─▶ pipeline.gosi ─▶ research/gosi-*.json (단서) ─▶ claims
 data/new_zones.json (손으로, F24) ─▶ pipeline.build ─▶ zones (new_zone 표식)
-서울 실거래 API ─▶ ~/.cache/…/trades/ ─▶ pipeline.trades (경계 안 · 해제 제외 · 요약) ─▶ data/trades.json
+서울 실거래 API(2024~) ─┐
+국토부 실거래 API(2006~2023, 아파트 · 연립다세대 · 단독다가구) ─┤─▶ ~/.cache/…/trades/ ─▶ pipeline.trades
+                                                              │   (합치기 · 경계 안 · 해제 표시 · 요약)
+                                                              └─▶ data/trades_index.json + data/trades/{zone_id}.json
+OSM Overpass ─▶ pipeline.subway ─▶ data/subway.geojson        (기존 지하철, 달 1회)
+학교위치표준데이터 ─▶ pipeline.schools ─▶ data/schools.json    (서울 초 · 중 · 고, 달 1회)
         │
         ▼  web/scripts/prepare.ts (빌드 때)
 철도 /data/* · 공매 items.json ─▶ web/public/data/site.json ─▶ Next.js 정적 export ─▶ Cloudflare Workers
@@ -42,9 +47,12 @@ data/new_zones.json (손으로, F24) ─▶ pipeline.build ─▶ zones (new_zon
 | `pipeline/verify.py` | 팩트체크 기록 검사 · 판정 반영 · 공식 판에 흡수 | F9 · F10 |
 | `pipeline/collect.py` | Codex 지시문 만들기 · ego lite 검색 호출 · 주장 목록 만들기 | F6 · F7 · F20 |
 | `pipeline/gosi.py` | 서울시 시보 · 구 고시 API → 정비 관련 고시 단서, 구역 맞춤 후보 (v0.2) | F23 |
-| `pipeline/trades.py` | 실거래 API 받기(월 · 구 단위 캐시) · 해제 제외 · 지번 → 좌표 → 경계 안 · 구역별 요약 (v0.2) | F25 · N9 |
+| `pipeline/trades.py` | 서울시 실거래 API 받기(연 · 구 단위 캐시) · 행 정규화 · 지번 → 좌표 → 경계 안 · 구역 요약 · 구역별 파일 쓰기 (v0.2, v0.3 고침) | F25 · N9 · N10 |
+| `pipeline/molit.py` | 국토부 실거래 API 3종 받기(구 × 계약 연월, 쪽 나눔, 하루 한도 안에서 이어받기) · XML → 서울시 행과 같은 꼴로 정규화 (v0.3) | F25 · N9 |
+| `pipeline/subway.py` | OSM Overpass로 운영 중 지하철 노선 · 역 받기 · 단순화 (v0.3) | F27 |
+| `pipeline/schools.py` | 학교위치표준데이터에서 서울 운영 초 · 중 · 고 추리기 (v0.3) | F28 |
 | `pipeline/build.py` | 전체를 묶어 `data/*.json` 쓰기 · 새 구역(`data/new_zones.json`) 합치기 · 데이터 검사 | N5 · F22 · F24 |
-| `web/` | prepare(받기 · 겹침 계산) · 지도 · 필터 · 상세 · 최근 변화 | F11~F19 |
+| `web/` | prepare(받기 · 겹침 계산) · 지도(레이어 7종 · 바탕 전환) · 필터 · 상세(실거래 · 진행현황) · 비교 · 첫 화면 목록 | F11~F19 · F25~F30 |
 
 주소 색인은 `sudogwon-onbid/feed/addr_index.py`를 경로로 읽어 쓴다(복사하지 않음). 색인이 없으면 지번 좌표 대체만 건너뛴다.
 
@@ -56,9 +64,9 @@ data/new_zones.json (손으로, F24) ─▶ pipeline.build ─▶ zones (new_zon
 | M1 | 수집 · 구역 표 (fetch · xlsx · zones) | AC1 · 검증 스크립트 통과 |
 | M2 | 경계 · 맞춤 (shp · proj · boundary · match) | AC2 · 못 맞춘 목록 · F5 기준 실측 |
 | M3 | 소식 · 영상 · 팩트체크 (items · verify · collect) + 고시 직접 수집 (gosi) + 새 구역 | AC3 · AC4 · AC7 · 12-04 시험 수집분이 흐름대로 반영 |
-| M4 | 실거래가 (trades) (v0.2 신설) | AC8 |
-| M5 | DESIGN — Claude Design 캔버스 시안 (실거래가 표시 포함) | 사용자 합의 · DESIGN.md |
-| M6 | 웹 | AC5 · 화면 점검 |
+| M4 | 실거래 (trades · molit — 2006년~ · 지번 · 연식별 평당가 · 구역별 파일) + 보조 레이어 자료 (subway · schools) (v0.2 신설, v0.3 넓힘) | AC8 · AC9의 자료 쪽 |
+| M5 | DESIGN — Claude Design 캔버스 시안 (지도 레이어 · 실거래 탭 · 진행현황 · 비교 · 첫 화면 목록 · 모바일) | 사용자 합의 · DESIGN.md |
+| M6 | 웹 | AC5 · AC9 · AC10 · 화면 점검 |
 | M7 | 주간 실행 · 배포 · 공개 | AC6 · 보안 점검 · README 2종 |
 
 M1~M4는 화면이 없어 M5 합의 전에 진행한다. M5 시안은 실제 경계 · 실거래 요약 자료로 만든다.
@@ -85,7 +93,8 @@ M1~M4는 화면이 없어 M5 합의 전에 진행한다. M5 시안은 실제 경
 2. 공식 자료 판 확인 · 바뀌었으면 내려받아 다시 만들기
 3. Codex 웹 검색 → `research/news-YYYY-MM-DD.md` (읽기 전용 · 빈 임시 폴더)
 3-1. 서울시 시보(지난주 분) · 구 고시 API → `research/gosi-YYYY-MM-DD.json` (v0.2)
-3-2. 실거래 API — 이번 달 · 지난달만 다시 받고 이전 달은 캐시 → `data/trades.json` (v0.2)
+3-2. 실거래 — 서울시 API 올해(6일 지나면) · 작년(31일 지나면)만 다시 받고 그 앞(국토부 포함)은 캐시 → `data/trades_index.json` · `data/trades/` (v0.2, v0.3 고침)
+3-3. 매월 첫 주에만: 기존 지하철(OSM) · 학교 위치 판 확인 (v0.3)
 4. 그 소식에 나온 구역 + 확인된 변경이 있는 구역을 ego lite로 유튜브 검색 → `research/youtube-YYYY-MM-DD.json`
 5. 기계 검사 → `data/items.json`("확인 중") · `research/claims-YYYY-MM-DD.md`(팩트체크할 주장 목록)
 6. `verify.sh py` 통과 시 커밋 · 푸시(자동 배포), 실패하면 되돌리고 맥 알림
@@ -112,3 +121,7 @@ M1~M4는 화면이 없어 M5 합의 전에 진행한다. M5 시안은 실제 경
 | 시보 페이지 형식이 바뀜 · 주차 글이 늦게 올라옴 | 고시 줄을 못 뽑으면 그 주는 건너뛰고 알림. 날짜는 고시문 원문(토지이음 · 구 게시판)으로 대조 |
 | 실거래 API 한도 · 키 만료 | 월 · 구 단위 캐시, 한도 초과 시 이전 요약 유지(N9). 키는 `.env.local`, 출력에서 가림 |
 | 실거래 지번이 좌표로 안 바뀜(신규 필지 · 산) | 좌표화 실패 건수를 보고서에 내고 그 거래는 세지 않는다. 표본 대조(AC8) |
+| 옛 지번이 지금 지번과 다름(2006~ 사이 합필 · 분필 · 재개발 완료) | 지금 주소 색인으로 못 찾는 옛 지번은 실패로 세고, 해마다 실패율을 보고서에 낸다. 실패율이 높은 해는 화면에 「옛 거래 일부 누락」 (v0.3) |
+| 국토부 단독/다가구 지번 공개 범위 | M4 첫 태스크에서 실측. 가려져 있으면 단독/다가구 평당가는 2024년~ 서울시 자료만도 못 쓰므로(서울시도 지번 없음) 「단독/다가구 —」로 두고 SPEC에 기록 (v0.3) |
+| 국토부 첫 수집 호출 수(구 25 × 216개월 × 3종 ≈ 16,200) | API별 하루 한도 안에서 이어받기(캐시가 진행 기록), 1~2일에 나눠 돈다 (v0.3) |
+| 구역별 파일 크기 · 저장소 크기 | 행 필드를 짧은 키로, 파일 하나 300KB 넘으면 목록은 최근 10년만 싣고 월별 통계는 전 기간 (v0.3) |

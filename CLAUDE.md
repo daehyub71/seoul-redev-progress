@@ -3,7 +3,7 @@
 워크스페이스 규칙(`../CLAUDE.md`) 위에 이 프로젝트 고유 규칙을 덧붙인다. 충돌 시 이 문서가 우선한다.
 
 **작업 시작 전 `docs/SPEC.md` → `docs/PLAN.md` → `docs/DESIGN.md` → `docs/TASKS.md` 순으로 읽는다.**
-현재 상태: **SPEC v0.3 · PLAN v0.2 · TASKS (2026-12-04)** — M0 실측 · M1 수집 · 구역 표 완료(`data/zones_status.json` 496구역), M2 경계 · 맞춤 완료(`data/zones.json` 711구역 · `zones.geojson`, 신통은 겹치는 재개발 · 재건축에 합침 D15, 테스트 162). 다음 M3. 실행: `venv/bin/python -m pipeline.fetch` → `pipeline.zones` → `pipeline.build`(주소 색인 필요). 실행: `venv/bin/python -m pipeline.fetch`(최신 판 받기) → `venv/bin/python -m pipeline.zones`(구역 표).
+현재 상태: **SPEC v0.4 · PLAN v0.3 · TASKS (2026-12-05)** — 화면 기능 확정(D19~D21) · 실거래 2006년~ · 지번 표시. 이전: — M0 실측 · M1 수집 · 구역 표 완료(`data/zones_status.json` 496구역), M2 경계 · 맞춤 완료(`data/zones.json` 711구역 · `zones.geojson`, 신통은 겹치는 재개발 · 재건축에 합침 D15, 테스트 162). 다음 M3. 실행: `venv/bin/python -m pipeline.fetch` → `pipeline.zones` → `pipeline.build`(주소 색인 필요). 실행: `venv/bin/python -m pipeline.fetch`(최신 판 받기) → `venv/bin/python -m pipeline.zones`(구역 표).
 
 ---
 
@@ -30,11 +30,15 @@
 | 철도 새 노선 · 새 역 | `https://seoul-rail-progress.vercel.app/data/` | 매일 | 자체 (선형은 OSM, ODbL) |
 | 공매 물건 피드 | `sudogwon-onbid` 의 `data` 브랜치 `items.json` | 평일 | 자체 |
 | 서울시 시보 (도시계획 열람공고 · 결정고시) | news.seoul.go.kr/citybuild 주차 글 | 주 1회 | 공식 게시물 — 정비 고시 단서(F23) |
-| 서울시 부동산 실거래가 정보 | 서울 열린데이터광장 OA-21275 오픈API(인증키, `.env.local`) | 매일 | 이용허락 제한 없음 — 구역별 요약만 커밋(F25) |
+| 서울시 부동산 실거래가 정보 (2024년~) | 서울 열린데이터광장 OA-21275 오픈API(인증키 `SEOUL_OPENAPI_KEY`, `.env.local`) | 매일 | 이용허락 제한 없음 — 구역 요약 + 구역별 파일만 커밋(F25), 건물명 · 동 · 호 제외 |
+| 국토교통부 실거래가 (2006~2023년) | 공공데이터포털 오픈API — 아파트 상세 15126468 · 연립다세대 15126467 · 단독/다가구 15126465 (인증키 `DATA_GO_KR_KEY`, `.env.local`) | 매일 | 이용허락 제한 없음 — 서울시와 겹치는 2024년~은 서울시만(D22) |
+| 기존 지하철 노선 · 역 | OSM Overpass | 달 1회 확인 | ODbL — 출처 표기(F27) |
+| 학교 위치 | 공공데이터포털 전국초중등학교위치표준데이터 15021148 | 달 1회 확인 | 서울 운영 초 · 중 · 고만(F28) |
+| 바탕 지적도 · 위성 | 브이월드 타일(도메인 제한 키) | — | 보여 주기만, 좌표 · 응답 저장 금지(F29) |
 
 - 원본은 저장소 밖 `~/.cache/seoul-redev-progress/raw/` 에 받는다. **원본 파일을 커밋하지 않는다.**
 - 정보몽땅(cleanup.seoul.go.kr)은 자동 수집하지 않는다(공개 API 없음 · 저작권 표기) — 손으로 확인할 때의 출처로만 쓴다.
-- **재개발닷컴(jaegebal.com) 등 재게시 사이트는 수집하지 않는다** — 이용약관이 크롤링 · 헤드리스 브라우저 · 내부 API 호출을 금지하고 데이터베이스 권리를 주장한다(2026-12-04 확인). 원본 고시와 공개 API로 대신한다.
+- **재개발닷컴(jaegebal.com) 등 재게시 사이트는 수집하지 않는다** — 이용약관이 크롤링 · 헤드리스 브라우저 · 내부 API 호출을 금지하고 데이터베이스 권리를 주장한다(2026-12-04 확인). 원본 고시와 공개 API로 대신한다. 화면 기능 개념만 참고했고(화면 2장, 2026-12-05) REA 같은 역공학 도구로 내부를 분석하지 않는다(D25).
 - 지번 → 좌표는 `sudogwon-onbid/feed/addr_index.py` 의 주소 색인(`~/.cache/sudogwon-onbid/addr_index.sqlite`)을 읽는다. 카카오 · 브이월드 좌표는 저장하지 않는다.
 - 화면에는 공식 자료 기준일을 늘 표시하고, 그 뒤 확인된 변경은 출처 링크와 함께 구분해 보인다.
 
