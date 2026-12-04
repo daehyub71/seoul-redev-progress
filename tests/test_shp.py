@@ -22,23 +22,44 @@ def _codebook_xlsx(path: Path) -> Path:
     """코드정의표 모양의 두 시트 xlsx 를 만든다(병합 칸은 빈 칸으로 쓴다)."""
     shared: list[str] = []
     s1 = {
-        "A1": "사업유형 대분류 한글명", "B1": "LCLAS_CL", "C1": "사업유형 중분류 한글명",
-        "D1": "사업유형 소분류 한글명", "E1": "SCLAS_CL",
-        "A2": "정비사업", "B2": "BZ100", "C2": "재개발구역", "D2": "재개발(주택정비형)", "E2": "BZ103",
-        "D3": "재건축", "E3": "BZ104",
-        "A4": "기타", "B4": "BZ200", "C4": "모아타운구역", "D4": "모아타운", "E4": "BZ201",
+        "A1": "사업유형 대분류 한글명",
+        "B1": "LCLAS_CL",
+        "C1": "사업유형 중분류 한글명",
+        "D1": "사업유형 소분류 한글명",
+        "E1": "SCLAS_CL",
+        "A2": "정비사업",
+        "B2": "BZ100",
+        "C2": "재개발구역",
+        "D2": "재개발(주택정비형)",
+        "E2": "BZ103",
+        "D3": "재건축",
+        "E3": "BZ104",
+        "A4": "기타",
+        "B4": "BZ200",
+        "C4": "모아타운구역",
+        "D4": "모아타운",
+        "E4": "BZ201",
     }
     s2 = {
-        "A1": "사업구분", "B1": "중분류", "C1": "PROPEL_CD", "D1": "추진단계코드 한글명칭",
-        "A2": "재개발·재건축", "B2": "추진위원회\n단계", "C2": "PP0205", "D2": "추진위원회 구성",
-        "C3": "PP0206", "D3": "조합설립인가",
+        "A1": "사업구분",
+        "B1": "중분류",
+        "C1": "PROPEL_CD",
+        "D1": "추진단계코드 한글명칭",
+        "A2": "재개발·재건축",
+        "B2": "추진위원회\n단계",
+        "C2": "PP0205",
+        "D2": "추진위원회 구성",
+        "C3": "PP0206",
+        "D3": "조합설립인가",
     }
     x1 = sheet_xml(s1, [], shared)
     x2 = sheet_xml(s2, [], shared)
     write_package(
         path,
-        [("01. 사업유형_코드", "xl/worksheets/sheet1.xml", x1),
-         ("02. 추진단계_코드", "xl/worksheets/sheet2.xml", x2)],
+        [
+            ("01. 사업유형_코드", "xl/worksheets/sheet1.xml", x1),
+            ("02. 추진단계_코드", "xl/worksheets/sheet2.xml", x2),
+        ],
         shared_strings_xml(shared),
     )
     return path
@@ -150,12 +171,14 @@ def _bundle_bytes(tmp_path: Path, shapes_n: int, records_n: int) -> bytes:
     dbf_rows = [[f"P{i:03d}", f"구역{i}", i] for i in range(records_n)]
     dbf = make_dbf(FIELDS, dbf_rows, encoding="cp949")
     shp_bytes = make_shp([[SQUARE] for _ in range(shapes_n)])
-    return make_zip_cp949({
-        "도시계획사업/shp파일/UPIS_C_UQ120.shp": shp_bytes,
-        "도시계획사업/shp파일/UPIS_C_UQ120.dbf": dbf,
-        "도시계획사업/shp파일/UPIS_C_UQ120.prj": b'PROJCS["Korea_2000"]',
-        "도시계획사업/서울플랜+코드정의표(대민용).xlsx": xlsx,
-    })
+    return make_zip_cp949(
+        {
+            "도시계획사업/shp파일/UPIS_C_UQ120.shp": shp_bytes,
+            "도시계획사업/shp파일/UPIS_C_UQ120.dbf": dbf,
+            "도시계획사업/shp파일/UPIS_C_UQ120.prj": b'PROJCS["Korea_2000"]',
+            "도시계획사업/서울플랜+코드정의표(대민용).xlsx": xlsx,
+        }
+    )
 
 
 def test_load_bundle_reads_cp949_zip_names(tmp_path: Path) -> None:

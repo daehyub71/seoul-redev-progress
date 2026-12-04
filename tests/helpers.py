@@ -340,7 +340,7 @@ def make_dbf(
     out[10:12] = rec_len.to_bytes(2, "little")
     for name, kind, length, dec in fields:
         desc = bytearray(32)
-        desc[0:len(name.encode("ascii"))] = name.encode("ascii")
+        desc[0 : len(name.encode("ascii"))] = name.encode("ascii")
         desc[11] = ord(kind)
         desc[16] = length
         desc[17] = dec

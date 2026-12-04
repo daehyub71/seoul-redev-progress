@@ -1,7 +1,7 @@
 {
  "boundary_created_max": "2026-09-04",
  "boundary_version": "532_UQ120_도시계획사업(서울플랜+)_202609.zip",
- "count": 711,
+ "count": 710,
  "geocoder_month": "2026-10",
  "official_as_of": "2026-06-30",
  "zones": [
@@ -19,7 +19,8 @@
    "sgg": "강북구",
    "sintong": [],
    "source": "boundary",
-   "stage": "planned"
+   "stage": "planned",
+   "update": null
   },
   {
    "center": {
@@ -35,7 +36,14 @@
    "sgg": "은평구",
    "sintong": [],
    "source": "boundary",
-   "stage": "selected"
+   "stage": "selected",
+   "update": {
+    "checked_on": "2026-12-04",
+    "date": "2026-11-19",
+    "record_id": "2026-12-04-13",
+    "source_url": "https://news.seoul.go.kr/citybuild/archives/544265",
+    "stage": "designated"
+   }
   },
   {
    "center": {
@@ -51,7 +59,8 @@
    "sgg": "마포구",
    "sintong": [],
    "source": "boundary",
-   "stage": "selected"
+   "stage": "selected",
+   "update": null
   },
   {
    "center": {
@@ -67,7 +76,8 @@
    "sgg": "성북구",
    "sintong": [],
    "source": "boundary",
-   "stage": "selected"
+   "stage": "selected",
+   "update": null
   },
   {
    "center": {
@@ -83,7 +93,8 @@
    "sgg": "강북구",
    "sintong": [],
    "source": "boundary",
-   "stage": "selected"
+   "stage": "selected",
+   "update": null
   },
   {
    "center": {
@@ -99,7 +110,8 @@
    "sgg": "노원구",
    "sintong": [],
    "source": "boundary",
-   "stage": "selected"
+   "stage": "selected",
+   "update": null
   },
   {
    "center": {
@@ -115,7 +127,8 @@
    "sgg": "동대문구",
    "sintong": [],
    "source": "boundary",
-   "stage": "selected"
+   "stage": "selected",
+   "update": null
   },
   {
    "center": {
@@ -131,7 +144,8 @@
    "sgg": "종로구",
    "sintong": [],
    "source": "boundary",
-   "stage": "planned"
+   "stage": "planned",
+   "update": null
   },
   {
    "center": {
@@ -147,7 +161,8 @@
    "sgg": "서초구",
    "sintong": [],
    "source": "boundary",
-   "stage": "association"
+   "stage": "association",
+   "update": null
   },
   {
    "center": {
@@ -163,7 +178,8 @@
    "sgg": "은평구",
    "sintong": [],
    "source": "boundary",
-   "stage": "construction"
+   "stage": "construction",
+   "update": null
   },
   {
    "center": {
@@ -179,7 +195,8 @@
    "sgg": "서초구",
    "sintong": [],
    "source": "boundary",
-   "stage": "construction"
+   "stage": "construction",
+   "update": null
   },
   {
    "center": {
@@ -195,7 +212,8 @@
    "sgg": "동대문구",
    "sintong": [],
    "source": "boundary",
-   "stage": "construction"
+   "stage": "construction",
+   "update": null
   },
   {
    "center": {
@@ -211,7 +229,8 @@
    "sgg": "종로구",
    "sintong": [],
    "source": "boundary",
-   "stage": "designated"
+   "stage": "designated",
+   "update": null
   },
   {
    "center": {
@@ -232,7 +251,8 @@
     }
    ],
    "source": "boundary",
-   "stage": "construction"
+   "stage": "construction",
+   "update": null
   },
   {
    "center": {
@@ -248,7 +268,8 @@
    "sgg": "동대문구",
    "sintong": [],
    "source": "boundary",
-   "stage": "construction"
+   "stage": "construction",
+   "update": null
   },
   {
    "center": {
@@ -264,7 +285,8 @@
    "sgg": "성동구",
    "sintong": [],
    "source": "boundary",
-   "stage": "construction"
+   "stage": "construction",
+   "update": null
   },
   {
    "center": {
@@ -280,7 +302,8 @@
    "sgg": "동대문구",
    "sintong": [],
    "source": "boundary",
-   "stage": "construction"
+   "stage": "construction",
+   "update": null
   },
   {
    "center": {
@@ -296,7 +319,8 @@
    "sgg": "동대문구",
    "sintong": [],
    "source": "boundary",
-   "stage": "planned"
+   "stage": "planned",
+   "update": null
   },
   {
    "center": {
@@ -312,7 +336,8 @@
    "sgg": "강북구",
    "sintong": [],
    "source": "boundary",
-   "stage": "planned"
+   "stage": "planned",
+   "update": null
   },
   {
    "center": {
@@ -328,7 +353,8 @@
    "sgg": "양천구",
    "sintong": [],
    "source": "boundary",
-   "stage": "selected"
+   "stage": "selected",
+   "update": null
   },
   {
    "center": {
@@ -344,7 +370,8 @@
    "sgg": "용산구",
    "sintong": [],
    "source": "boundary",
-   "stage": "selected"
+   "stage": "selected",
+   "update": null
   },
   {
    "center": {
@@ -360,7 +387,14 @@
    "sgg": "송파구",
    "sintong": [],
    "source": "boundary",
-   "stage": "planned"
+   "stage": "planned",
+   "update": {
+    "checked_on": "2026-12-04",
+    "date": "2026-10-15",
+    "record_id": "2026-12-04-14",
+    "source_url": "https://news.seoul.go.kr/citybuild/archives/543191",
+    "stage": "designated"
+   }
   },
   {
    "center": {
@@ -376,7 +410,8 @@
    "sgg": "광진구",
    "sintong": [],
    "source": "boundary",
-   "stage": "designated"
+   "stage": "designated",
+   "update": null
   },
   {
    "center": {
@@ -392,7 +427,14 @@
    "sgg": "노원구",
    "sintong": [],
    "source": "boundary",
-   "stage": "planned"
+   "stage": "planned",
+   "update": {
+    "checked_on": "2026-12-04",
+    "date": "2026-10-15",
+    "record_id": "2026-12-04-15",
+    "source_url": "https://news.seoul.go.kr/citybuild/archives/543191",
+    "stage": "designated"
+   }
   },
   {
    "center": {
@@ -408,7 +450,8 @@
    "sgg": "서대문구",
    "sintong": [],
    "source": "boundary",
-   "stage": "selected"
+   "stage": "selected",
+   "update": null
   },
   {
    "center": {
@@ -424,7 +467,8 @@
    "sgg": "서대문구",
    "sintong": [],
    "source": "boundary",
-   "stage": "selected"
+   "stage": "selected",
+   "update": null
   },
   {
    "center": {
@@ -440,7 +484,8 @@
    "sgg": "성북구",
    "sintong": [],
    "source": "boundary",
-   "stage": "selected"
+   "stage": "selected",
+   "update": null
   },
   {
    "center": {
@@ -456,7 +501,8 @@
    "sgg": "송파구",
    "sintong": [],
    "source": "boundary",
-   "stage": "planned"
+   "stage": "planned",
+   "update": null
   },
   {
    "center": {
@@ -472,7 +518,8 @@
    "sgg": "송파구",
    "sintong": [],
    "source": "boundary",
-   "stage": "planned"
+   "stage": "planned",
+   "update": null
   },
   {
    "center": {
@@ -488,7 +535,8 @@
    "sgg": "용산구",
    "sintong": [],
    "source": "boundary",
-   "stage": "selected"
+   "stage": "selected",
+   "update": null
   },
   {
    "center": {
@@ -504,7 +552,8 @@
    "sgg": "구로구",
    "sintong": [],
    "source": "boundary",
-   "stage": "selected"
+   "stage": "selected",
+   "update": null
   },
   {
    "center": {
@@ -520,7 +569,8 @@
    "sgg": "송파구",
    "sintong": [],
    "source": "boundary",
-   "stage": "notified"
+   "stage": "notified",
+   "update": null
   },
   {
    "center": {
@@ -536,7 +586,8 @@
    "sgg": "구로구",
    "sintong": [],
    "source": "boundary",
-   "stage": "notified"
+   "stage": "notified",
+   "update": null
   },
   {
    "center": {
@@ -552,7 +603,8 @@
    "sgg": "성동구",
    "sintong": [],
    "source": "boundary",
-   "stage": "planning"
+   "stage": "planning",
+   "update": null
   },
   {
    "center": {
@@ -568,7 +620,8 @@
    "sgg": "영등포구",
    "sintong": [],
    "source": "boundary",
-   "stage": "notified"
+   "stage": "notified",
+   "update": null
   },
   {
    "center": {
@@ -584,7 +637,8 @@
    "sgg": "은평구",
    "sintong": [],
    "source": "boundary",
-   "stage": "notified"
+   "stage": "notified",
+   "update": null
   },
   {
    "center": {
@@ -600,7 +654,8 @@
    "sgg": "마포구",
    "sintong": [],
    "source": "boundary",
-   "stage": "notified"
+   "stage": "notified",
+   "update": null
   },
   {
    "center": {
@@ -616,7 +671,8 @@
    "sgg": "강동구",
    "sintong": [],
    "source": "boundary",
-   "stage": "notified"
+   "stage": "notified",
+   "update": null
   },
   {
    "center": {
@@ -632,7 +688,8 @@
    "sgg": "강서구",
    "sintong": [],
    "source": "boundary",
-   "stage": "notified"
+   "stage": "notified",
+   "update": null
   },
   {
    "center": {
@@ -648,7 +705,8 @@
    "sgg": "중랑구",
    "sintong": [],
    "source": "boundary",
-   "stage": "notified"
+   "stage": "notified",
+   "update": null
   },
   {
    "center": {
@@ -664,7 +722,8 @@
    "sgg": "중랑구",
    "sintong": [],
    "source": "boundary",
-   "stage": "planning"
+   "stage": "planning",
+   "update": null
   },
   {
    "center": {
@@ -680,7 +739,8 @@
    "sgg": "중랑구",
    "sintong": [],
    "source": "boundary",
-   "stage": "planning"
+   "stage": "planning",
+   "update": null
   },
   {
    "center": {
@@ -696,7 +756,8 @@
    "sgg": "마포구",
    "sintong": [],
    "source": "boundary",
-   "stage": "notified"
+   "stage": "notified",
+   "update": null
   },
   {
    "center": {
@@ -712,7 +773,8 @@
    "sgg": "중랑구",
    "sintong": [],
    "source": "boundary",
-   "stage": "notified"
+   "stage": "notified",
+   "update": null
   },
   {
    "center": {
@@ -728,7 +790,8 @@
    "sgg": "중랑구",
    "sintong": [],
    "source": "boundary",
-   "stage": "selected"
+   "stage": "selected",
+   "update": null
   },
   {
    "center": {
@@ -744,7 +807,8 @@
    "sgg": "중랑구",
    "sintong": [],
    "source": "boundary",
-   "stage": "notified"
+   "stage": "notified",
+   "update": null
   },
   {
    "center": {
@@ -760,7 +824,8 @@
    "sgg": "중랑구",
    "sintong": [],
    "source": "boundary",
-   "stage": "notified"
+   "stage": "notified",
+   "update": null
   },
   {
    "center": {
@@ -776,7 +841,8 @@
    "sgg": "중랑구",
    "sintong": [],
    "source": "boundary",
-   "stage": "notified"
+   "stage": "notified",
+   "update": null
   },
   {
    "center": {
@@ -792,7 +858,8 @@
    "sgg": "중랑구",
    "sintong": [],
    "source": "boundary",
-   "stage": "notified"
+   "stage": "notified",
+   "update": null
   },
   {
    "center": {
@@ -808,7 +875,8 @@
    "sgg": "양천구",
    "sintong": [],
    "source": "boundary",
-   "stage": "selected"
+   "stage": "selected",
+   "update": null
   },
   {
    "center": {
@@ -824,7 +892,8 @@
    "sgg": "양천구",
    "sintong": [],
    "source": "boundary",
-   "stage": "planning"
+   "stage": "planning",
+   "update": null
   },
   {
    "center": {
@@ -840,7 +909,8 @@
    "sgg": "중랑구",
    "sintong": [],
    "source": "boundary",
-   "stage": "notified"
+   "stage": "notified",
+   "update": null
   },
   {
    "center": {
@@ -856,7 +926,8 @@
    "sgg": "서초구",
    "sintong": [],
    "source": "boundary",
-   "stage": "notified"
+   "stage": "notified",
+   "update": null
   },
   {
    "center": {
@@ -872,7 +943,8 @@
    "sgg": "도봉구",
    "sintong": [],
    "source": "boundary",
-   "stage": "notified"
+   "stage": "notified",
+   "update": null
   },
   {
    "center": {
@@ -888,7 +960,8 @@
    "sgg": "강서구",
    "sintong": [],
    "source": "boundary",
-   "stage": "notified"
+   "stage": "notified",
+   "update": null
   },
   {
    "center": {
@@ -904,7 +977,8 @@
    "sgg": "강북구",
    "sintong": [],
    "source": "boundary",
-   "stage": "notified"
+   "stage": "notified",
+   "update": null
   },
   {
    "center": {
@@ -920,7 +994,8 @@
    "sgg": "강북구",
    "sintong": [],
    "source": "boundary",
-   "stage": "notified"
+   "stage": "notified",
+   "update": null
   },
   {
    "center": {
@@ -936,7 +1011,8 @@
    "sgg": "강북구",
    "sintong": [],
    "source": "boundary",
-   "stage": "notified"
+   "stage": "notified",
+   "update": null
   },
   {
    "center": {
@@ -952,7 +1028,8 @@
    "sgg": "강북구",
    "sintong": [],
    "source": "boundary",
-   "stage": "selected"
+   "stage": "selected",
+   "update": null
   },
   {
    "center": {
@@ -968,7 +1045,8 @@
    "sgg": "노원구",
    "sintong": [],
    "source": "boundary",
-   "stage": "notified"
+   "stage": "notified",
+   "update": null
   },
   {
    "center": {
@@ -984,7 +1062,8 @@
    "sgg": "동작구",
    "sintong": [],
    "source": "boundary",
-   "stage": "selected"
+   "stage": "selected",
+   "update": null
   },
   {
    "center": {
@@ -1000,7 +1079,8 @@
    "sgg": "용산구",
    "sintong": [],
    "source": "boundary",
-   "stage": "planning"
+   "stage": "planning",
+   "update": null
   },
   {
    "center": {
@@ -1016,7 +1096,8 @@
    "sgg": "성북구",
    "sintong": [],
    "source": "boundary",
-   "stage": "notified"
+   "stage": "notified",
+   "update": null
   },
   {
    "center": {
@@ -1032,7 +1113,8 @@
    "sgg": "성북구",
    "sintong": [],
    "source": "boundary",
-   "stage": "notified"
+   "stage": "notified",
+   "update": null
   },
   {
    "center": {
@@ -1048,7 +1130,8 @@
    "sgg": "강북구",
    "sintong": [],
    "source": "boundary",
-   "stage": "selected"
+   "stage": "selected",
+   "update": null
   },
   {
    "center": {
@@ -1064,7 +1147,8 @@
    "sgg": "강북구",
    "sintong": [],
    "source": "boundary",
-   "stage": "selected"
+   "stage": "selected",
+   "update": null
   },
   {
    "center": {
@@ -1080,7 +1164,8 @@
    "sgg": "강북구",
    "sintong": [],
    "source": "boundary",
-   "stage": "notified"
+   "stage": "notified",
+   "update": null
   },
   {
    "center": {
@@ -1096,7 +1181,8 @@
    "sgg": "금천구",
    "sintong": [],
    "source": "boundary",
-   "stage": "notified"
+   "stage": "notified",
+   "update": null
   },
   {
    "center": {
@@ -1112,7 +1198,8 @@
    "sgg": "금천구",
    "sintong": [],
    "source": "boundary",
-   "stage": "notified"
+   "stage": "notified",
+   "update": null
   },
   {
    "center": {
@@ -1128,7 +1215,8 @@
    "sgg": "관악구",
    "sintong": [],
    "source": "boundary",
-   "stage": "notified"
+   "stage": "notified",
+   "update": null
   },
   {
    "center": {
@@ -1144,7 +1232,8 @@
    "sgg": "양천구",
    "sintong": [],
    "source": "boundary",
-   "stage": "notified"
+   "stage": "notified",
+   "update": null
   },
   {
    "center": {
@@ -1160,7 +1249,8 @@
    "sgg": "양천구",
    "sintong": [],
    "source": "boundary",
-   "stage": "notified"
+   "stage": "notified",
+   "update": null
   },
   {
    "center": {
@@ -1176,7 +1266,8 @@
    "sgg": "도봉구",
    "sintong": [],
    "source": "boundary",
-   "stage": "notified"
+   "stage": "notified",
+   "update": null
   },
   {
    "center": {
@@ -1192,7 +1283,8 @@
    "sgg": "도봉구",
    "sintong": [],
    "source": "boundary",
-   "stage": "notified"
+   "stage": "notified",
+   "update": null
   },
   {
    "center": {
@@ -1208,7 +1300,8 @@
    "sgg": "도봉구",
    "sintong": [],
    "source": "boundary",
-   "stage": "notified"
+   "stage": "notified",
+   "update": null
   },
   {
    "center": {
@@ -1224,7 +1317,8 @@
    "sgg": "서초구",
    "sintong": [],
    "source": "boundary",
-   "stage": "selected"
+   "stage": "selected",
+   "update": null
   },
   {
    "center": {
@@ -1240,7 +1334,8 @@
    "sgg": "서초구",
    "sintong": [],
    "source": "boundary",
-   "stage": "selected"
+   "stage": "selected",
+   "update": null
   },
   {
    "center": {
@@ -1256,7 +1351,8 @@
    "sgg": "서초구",
    "sintong": [],
    "source": "boundary",
-   "stage": "planning"
+   "stage": "planning",
+   "update": null
   },
   {
    "center": {
@@ -1272,7 +1368,8 @@
    "sgg": "노원구",
    "sintong": [],
    "source": "boundary",
-   "stage": "notified"
+   "stage": "notified",
+   "update": null
   },
   {
    "center": {
@@ -1288,7 +1385,8 @@
    "sgg": "성동구",
    "sintong": [],
    "source": "boundary",
-   "stage": "selected"
+   "stage": "selected",
+   "update": null
   },
   {
    "center": {
@@ -1304,7 +1402,8 @@
    "sgg": "강남구",
    "sintong": [],
    "source": "boundary",
-   "stage": "selected"
+   "stage": "selected",
+   "update": null
   },
   {
    "center": {
@@ -1320,7 +1419,8 @@
    "sgg": "광진구",
    "sintong": [],
    "source": "boundary",
-   "stage": "notified"
+   "stage": "notified",
+   "update": null
   },
   {
    "center": {
@@ -1336,7 +1436,8 @@
    "sgg": "성북구",
    "sintong": [],
    "source": "boundary",
-   "stage": "planning"
+   "stage": "planning",
+   "update": null
   },
   {
    "center": {
@@ -1352,7 +1453,8 @@
    "sgg": "중랑구",
    "sintong": [],
    "source": "boundary",
-   "stage": "notified"
+   "stage": "notified",
+   "update": null
   },
   {
    "center": {
@@ -1368,7 +1470,8 @@
    "sgg": "중랑구",
    "sintong": [],
    "source": "boundary",
-   "stage": "selected"
+   "stage": "selected",
+   "update": null
   },
   {
    "center": {
@@ -1384,7 +1487,8 @@
    "sgg": "강동구",
    "sintong": [],
    "source": "boundary",
-   "stage": "notified"
+   "stage": "notified",
+   "update": null
   },
   {
    "center": {
@@ -1400,7 +1504,8 @@
    "sgg": "송파구",
    "sintong": [],
    "source": "boundary",
-   "stage": "notified"
+   "stage": "notified",
+   "update": null
   },
   {
    "center": {
@@ -1416,7 +1521,8 @@
    "sgg": "서대문구",
    "sintong": [],
    "source": "boundary",
-   "stage": "notified"
+   "stage": "notified",
+   "update": null
   },
   {
    "center": {
@@ -1432,7 +1538,8 @@
    "sgg": "강서구",
    "sintong": [],
    "source": "boundary",
-   "stage": "notified"
+   "stage": "notified",
+   "update": null
   },
   {
    "center": {
@@ -1448,7 +1555,8 @@
    "sgg": "강서구",
    "sintong": [],
    "source": "boundary",
-   "stage": "notified"
+   "stage": "notified",
+   "update": null
   },
   {
    "center": {
@@ -1464,7 +1572,8 @@
    "sgg": "강서구",
    "sintong": [],
    "source": "boundary",
-   "stage": "notified"
+   "stage": "notified",
+   "update": null
   },
   {
    "center": {
@@ -1480,7 +1589,8 @@
    "sgg": "강서구",
    "sintong": [],
    "source": "boundary",
-   "stage": "planning"
+   "stage": "planning",
+   "update": null
   },
   {
    "center": {
@@ -1496,7 +1606,8 @@
    "sgg": "강동구",
    "sintong": [],
    "source": "boundary",
-   "stage": "selected"
+   "stage": "selected",
+   "update": null
   },
   {
    "center": {
@@ -1512,7 +1623,8 @@
    "sgg": "강북구",
    "sintong": [],
    "source": "boundary",
-   "stage": "selected"
+   "stage": "selected",
+   "update": null
   },
   {
    "center": {
@@ -1528,7 +1640,8 @@
    "sgg": "강북구",
    "sintong": [],
    "source": "boundary",
-   "stage": "planned"
+   "stage": "planned",
+   "update": null
   },
   {
    "center": {
@@ -1544,7 +1657,8 @@
    "sgg": "관악구",
    "sintong": [],
    "source": "boundary",
-   "stage": "selected"
+   "stage": "selected",
+   "update": null
   },
   {
    "center": {
@@ -1560,7 +1674,8 @@
    "sgg": "광진구",
    "sintong": [],
    "source": "boundary",
-   "stage": "proposed"
+   "stage": "proposed",
+   "update": null
   },
   {
    "center": {
@@ -1576,7 +1691,8 @@
    "sgg": "구로구",
    "sintong": [],
    "source": "boundary",
-   "stage": "planned"
+   "stage": "planned",
+   "update": null
   },
   {
    "center": {
@@ -1592,7 +1708,8 @@
    "sgg": "구로구",
    "sintong": [],
    "source": "boundary",
-   "stage": "selected"
+   "stage": "selected",
+   "update": null
   },
   {
    "center": {
@@ -1608,7 +1725,8 @@
    "sgg": "구로구",
    "sintong": [],
    "source": "boundary",
-   "stage": "selected"
+   "stage": "selected",
+   "update": null
   },
   {
    "center": {
@@ -1624,7 +1742,8 @@
    "sgg": "노원구",
    "sintong": [],
    "source": "boundary",
-   "stage": "selected"
+   "stage": "selected",
+   "update": null
   },
   {
    "center": {
@@ -1640,7 +1759,8 @@
    "sgg": "동작구",
    "sintong": [],
    "source": "boundary",
-   "stage": "selected"
+   "stage": "selected",
+   "update": null
   },
   {
    "center": {
@@ -1656,7 +1776,8 @@
    "sgg": "서대문구",
    "sintong": [],
    "source": "boundary",
-   "stage": "selected"
+   "stage": "selected",
+   "update": null
   },
   {
    "center": {
@@ -1672,7 +1793,8 @@
    "sgg": "성북구",
    "sintong": [],
    "source": "boundary",
-   "stage": "selected"
+   "stage": "selected",
+   "update": null
   },
   {
    "center": {
@@ -1688,7 +1810,8 @@
    "sgg": "송파구",
    "sintong": [],
    "source": "boundary",
-   "stage": "selected"
+   "stage": "selected",
+   "update": null
   },
   {
    "center": {
@@ -1704,7 +1827,8 @@
    "sgg": "양천구",
    "sintong": [],
    "source": "boundary",
-   "stage": "planned"
+   "stage": "planned",
+   "update": null
   },
   {
    "center": {
@@ -1720,7 +1844,8 @@
    "sgg": "영등포구",
    "sintong": [],
    "source": "boundary",
-   "stage": "selected"
+   "stage": "selected",
+   "update": null
   },
   {
    "center": {
@@ -1736,7 +1861,8 @@
    "sgg": "영등포구",
    "sintong": [],
    "source": "boundary",
-   "stage": "selected"
+   "stage": "selected",
+   "update": null
   },
   {
    "center": {
@@ -1752,7 +1878,8 @@
    "sgg": "용산구",
    "sintong": [],
    "source": "boundary",
-   "stage": "selected"
+   "stage": "selected",
+   "update": null
   },
   {
    "center": {
@@ -1768,7 +1895,8 @@
    "sgg": "용산구",
    "sintong": [],
    "source": "boundary",
-   "stage": "selected"
+   "stage": "selected",
+   "update": null
   },
   {
    "center": {
@@ -1784,7 +1912,8 @@
    "sgg": "은평구",
    "sintong": [],
    "source": "boundary",
-   "stage": "planned"
+   "stage": "planned",
+   "update": null
   },
   {
    "center": {
@@ -1800,7 +1929,8 @@
    "sgg": "중구",
    "sintong": [],
    "source": "boundary",
-   "stage": "selected"
+   "stage": "selected",
+   "update": null
   },
   {
    "center": {
@@ -1816,7 +1946,8 @@
    "sgg": "동대문구",
    "sintong": [],
    "source": "boundary",
-   "stage": "designated"
+   "stage": "designated",
+   "update": null
   },
   {
    "center": {
@@ -1832,7 +1963,8 @@
    "sgg": "동대문구",
    "sintong": [],
    "source": "boundary",
-   "stage": "designated"
+   "stage": "designated",
+   "update": null
   },
   {
    "center": {
@@ -1848,7 +1980,8 @@
    "sgg": "금천구",
    "sintong": [],
    "source": "boundary",
-   "stage": "planning"
+   "stage": "planning",
+   "update": null
   },
   {
    "center": {
@@ -1864,7 +1997,8 @@
    "sgg": "서대문구",
    "sintong": [],
    "source": "boundary",
-   "stage": "planning"
+   "stage": "planning",
+   "update": null
   },
   {
    "center": {
@@ -1880,7 +2014,8 @@
    "sgg": "노원구",
    "sintong": [],
    "source": "boundary",
-   "stage": "selected"
+   "stage": "selected",
+   "update": null
   },
   {
    "center": {
@@ -1896,7 +2031,8 @@
    "sgg": "노원구",
    "sintong": [],
    "source": "boundary",
-   "stage": "selected"
+   "stage": "selected",
+   "update": null
   },
   {
    "center": {
@@ -1912,7 +2048,8 @@
    "sgg": "노원구",
    "sintong": [],
    "source": "boundary",
-   "stage": "selected"
+   "stage": "selected",
+   "update": null
   },
   {
    "center": {
@@ -1928,7 +2065,8 @@
    "sgg": "강남구",
    "sintong": [],
    "source": "boundary",
-   "stage": "selected"
+   "stage": "selected",
+   "update": null
   },
   {
    "center": {
@@ -1944,7 +2082,8 @@
    "sgg": "강남구",
    "sintong": [],
    "source": "boundary",
-   "stage": "selected"
+   "stage": "selected",
+   "update": null
   },
   {
    "center": {
@@ -1960,7 +2099,8 @@
    "sgg": "강동구",
    "sintong": [],
    "source": "boundary",
-   "stage": "selected"
+   "stage": "selected",
+   "update": null
   },
   {
    "center": {
@@ -1976,7 +2116,8 @@
    "sgg": "강북구",
    "sintong": [],
    "source": "boundary",
-   "stage": "selected"
+   "stage": "selected",
+   "update": null
   },
   {
    "center": {
@@ -1992,7 +2133,8 @@
    "sgg": "강북구",
    "sintong": [],
    "source": "boundary",
-   "stage": "selected"
+   "stage": "selected",
+   "update": null
   },
   {
    "center": {
@@ -2008,7 +2150,8 @@
    "sgg": "구로구",
    "sintong": [],
    "source": "boundary",
-   "stage": "selected"
+   "stage": "selected",
+   "update": null
   },
   {
    "center": {
@@ -2024,7 +2167,8 @@
    "sgg": "동작구",
    "sintong": [],
    "source": "boundary",
-   "stage": "selected"
+   "stage": "selected",
+   "update": null
   },
   {
    "center": {
@@ -2040,7 +2184,8 @@
    "sgg": "동작구",
    "sintong": [],
    "source": "boundary",
-   "stage": "selected"
+   "stage": "selected",
+   "update": null
   },
   {
    "center": {
@@ -2056,7 +2201,8 @@
    "sgg": "동작구",
    "sintong": [],
    "source": "boundary",
-   "stage": "selected"
+   "stage": "selected",
+   "update": null
   },
   {
    "center": {
@@ -2072,7 +2218,8 @@
    "sgg": "동작구",
    "sintong": [],
    "source": "boundary",
-   "stage": "selected"
+   "stage": "selected",
+   "update": null
   },
   {
    "center": {
@@ -2088,7 +2235,8 @@
    "sgg": "동작구",
    "sintong": [],
    "source": "boundary",
-   "stage": "selected"
+   "stage": "selected",
+   "update": null
   },
   {
    "center": {
@@ -2104,7 +2252,8 @@
    "sgg": "마포구",
    "sintong": [],
    "source": "boundary",
-   "stage": "selected"
+   "stage": "selected",
+   "update": null
   },
   {
    "center": {
@@ -2120,7 +2269,8 @@
    "sgg": "마포구",
    "sintong": [],
    "source": "boundary",
-   "stage": "selected"
+   "stage": "selected",
+   "update": null
   },
   {
    "center": {
@@ -2136,7 +2286,8 @@
    "sgg": "서초구",
    "sintong": [],
    "source": "boundary",
-   "stage": "selected"
+   "stage": "selected",
+   "update": null
   },
   {
    "center": {
@@ -2152,7 +2303,8 @@
    "sgg": "성북구",
    "sintong": [],
    "source": "boundary",
-   "stage": "selected"
+   "stage": "selected",
+   "update": null
   },
   {
    "center": {
@@ -2168,7 +2320,8 @@
    "sgg": "영등포구",
    "sintong": [],
    "source": "boundary",
-   "stage": "selected"
+   "stage": "selected",
+   "update": null
   },
   {
    "center": {
@@ -2184,7 +2337,8 @@
    "sgg": "영등포구",
    "sintong": [],
    "source": "boundary",
-   "stage": "selected"
+   "stage": "selected",
+   "update": null
   },
   {
    "center": {
@@ -2200,7 +2354,8 @@
    "sgg": "영등포구",
    "sintong": [],
    "source": "boundary",
-   "stage": "selected"
+   "stage": "selected",
+   "update": null
   },
   {
    "center": {
@@ -2216,7 +2371,8 @@
    "sgg": "영등포구",
    "sintong": [],
    "source": "boundary",
-   "stage": "selected"
+   "stage": "selected",
+   "update": null
   },
   {
    "center": {
@@ -2232,7 +2388,8 @@
    "sgg": "용산구",
    "sintong": [],
    "source": "boundary",
-   "stage": "selected"
+   "stage": "selected",
+   "update": null
   },
   {
    "center": {
@@ -2248,7 +2405,8 @@
    "sgg": "용산구",
    "sintong": [],
    "source": "boundary",
-   "stage": "selected"
+   "stage": "selected",
+   "update": null
   },
   {
    "center": {
@@ -2264,7 +2422,8 @@
    "sgg": "영등포구",
    "sintong": [],
    "source": "boundary",
-   "stage": "selected"
+   "stage": "selected",
+   "update": null
   },
   {
    "center": {
@@ -2280,7 +2439,8 @@
    "sgg": "종로구",
    "sintong": [],
    "source": "boundary",
-   "stage": "selected"
+   "stage": "selected",
+   "update": null
   },
   {
    "center": {
@@ -2296,7 +2456,8 @@
    "sgg": "종로구",
    "sintong": [],
    "source": "boundary",
-   "stage": "selected"
+   "stage": "selected",
+   "update": null
   },
   {
    "center": {
@@ -2312,7 +2473,8 @@
    "sgg": "종로구",
    "sintong": [],
    "source": "boundary",
-   "stage": "selected"
+   "stage": "selected",
+   "update": null
   },
   {
    "center": {
@@ -2328,7 +2490,8 @@
    "sgg": "중구",
    "sintong": [],
    "source": "boundary",
-   "stage": "selected"
+   "stage": "selected",
+   "update": null
   },
   {
    "center": {
@@ -2344,7 +2507,8 @@
    "sgg": "종로구",
    "sintong": [],
    "source": "boundary",
-   "stage": "notified"
+   "stage": "notified",
+   "update": null
   },
   {
    "center": {
@@ -2360,7 +2524,8 @@
    "sgg": "종로구",
    "sintong": [],
    "source": "boundary",
-   "stage": "notified"
+   "stage": "notified",
+   "update": null
   },
   {
    "center": {
@@ -2376,7 +2541,8 @@
    "sgg": "용산구",
    "sintong": [],
    "source": "boundary",
-   "stage": "notified"
+   "stage": "notified",
+   "update": null
   },
   {
    "center": {
@@ -2392,7 +2558,8 @@
    "sgg": "성동구",
    "sintong": [],
    "source": "boundary",
-   "stage": "notified"
+   "stage": "notified",
+   "update": null
   },
   {
    "center": {
@@ -2408,7 +2575,8 @@
    "sgg": "광진구",
    "sintong": [],
    "source": "boundary",
-   "stage": "notified"
+   "stage": "notified",
+   "update": null
   },
   {
    "center": {
@@ -2424,7 +2592,8 @@
    "sgg": "광진구",
    "sintong": [],
    "source": "boundary",
-   "stage": "committee"
+   "stage": "committee",
+   "update": null
   },
   {
    "center": {
@@ -2440,7 +2609,8 @@
    "sgg": "광진구",
    "sintong": [],
    "source": "boundary",
-   "stage": "notified"
+   "stage": "notified",
+   "update": null
   },
   {
    "center": {
@@ -2456,7 +2626,8 @@
    "sgg": "광진구",
    "sintong": [],
    "source": "boundary",
-   "stage": "notified"
+   "stage": "notified",
+   "update": null
   },
   {
    "center": {
@@ -2472,7 +2643,8 @@
    "sgg": "광진구",
    "sintong": [],
    "source": "boundary",
-   "stage": "selected"
+   "stage": "selected",
+   "update": null
   },
   {
    "center": {
@@ -2488,7 +2660,8 @@
    "sgg": "광진구",
    "sintong": [],
    "source": "boundary",
-   "stage": "selected"
+   "stage": "selected",
+   "update": null
   },
   {
    "center": {
@@ -2504,7 +2677,8 @@
    "sgg": "광진구",
    "sintong": [],
    "source": "boundary",
-   "stage": "proposed"
+   "stage": "proposed",
+   "update": null
   },
   {
    "center": {
@@ -2520,7 +2694,8 @@
    "sgg": "광진구",
    "sintong": [],
    "source": "boundary",
-   "stage": "selected"
+   "stage": "selected",
+   "update": null
   },
   {
    "center": {
@@ -2536,7 +2711,8 @@
    "sgg": "동대문구",
    "sintong": [],
    "source": "boundary",
-   "stage": "notified"
+   "stage": "notified",
+   "update": null
   },
   {
    "center": {
@@ -2552,7 +2728,8 @@
    "sgg": "중랑구",
    "sintong": [],
    "source": "boundary",
-   "stage": "notified"
+   "stage": "notified",
+   "update": null
   },
   {
    "center": {
@@ -2568,7 +2745,8 @@
    "sgg": "중랑구",
    "sintong": [],
    "source": "boundary",
-   "stage": "notified"
+   "stage": "notified",
+   "update": null
   },
   {
    "center": {
@@ -2584,7 +2762,8 @@
    "sgg": "중랑구",
    "sintong": [],
    "source": "boundary",
-   "stage": "notified"
+   "stage": "notified",
+   "update": null
   },
   {
    "center": {
@@ -2600,7 +2779,8 @@
    "sgg": "성북구",
    "sintong": [],
    "source": "boundary",
-   "stage": "planned"
+   "stage": "planned",
+   "update": null
   },
   {
    "center": {
@@ -2616,7 +2796,8 @@
    "sgg": "성북구",
    "sintong": [],
    "source": "boundary",
-   "stage": "planned"
+   "stage": "planned",
+   "update": null
   },
   {
    "center": {
@@ -2632,7 +2813,8 @@
    "sgg": "성북구",
    "sintong": [],
    "source": "boundary",
-   "stage": "notified"
+   "stage": "notified",
+   "update": null
   },
   {
    "center": {
@@ -2648,7 +2830,8 @@
    "sgg": "성북구",
    "sintong": [],
    "source": "boundary",
-   "stage": "notified"
+   "stage": "notified",
+   "update": null
   },
   {
    "center": {
@@ -2664,7 +2847,8 @@
    "sgg": "강북구",
    "sintong": [],
    "source": "boundary",
-   "stage": "planned"
+   "stage": "planned",
+   "update": null
   },
   {
    "center": {
@@ -2680,7 +2864,8 @@
    "sgg": "강북구",
    "sintong": [],
    "source": "boundary",
-   "stage": "notified"
+   "stage": "notified",
+   "update": null
   },
   {
    "center": {
@@ -2696,7 +2881,8 @@
    "sgg": "도봉구",
    "sintong": [],
    "source": "boundary",
-   "stage": "planned"
+   "stage": "planned",
+   "update": null
   },
   {
    "center": {
@@ -2712,7 +2898,8 @@
    "sgg": "도봉구",
    "sintong": [],
    "source": "boundary",
-   "stage": "planned"
+   "stage": "planned",
+   "update": null
   },
   {
    "center": {
@@ -2728,7 +2915,8 @@
    "sgg": "도봉구",
    "sintong": [],
    "source": "boundary",
-   "stage": "notified"
+   "stage": "notified",
+   "update": null
   },
   {
    "center": {
@@ -2744,7 +2932,8 @@
    "sgg": "도봉구",
    "sintong": [],
    "source": "boundary",
-   "stage": "planned"
+   "stage": "planned",
+   "update": null
   },
   {
    "center": {
@@ -2760,7 +2949,8 @@
    "sgg": "도봉구",
    "sintong": [],
    "source": "boundary",
-   "stage": "planned"
+   "stage": "planned",
+   "update": null
   },
   {
    "center": {
@@ -2776,7 +2966,8 @@
    "sgg": "은평구",
    "sintong": [],
    "source": "boundary",
-   "stage": "notified"
+   "stage": "notified",
+   "update": null
   },
   {
    "center": {
@@ -2792,7 +2983,8 @@
    "sgg": "은평구",
    "sintong": [],
    "source": "boundary",
-   "stage": "planned"
+   "stage": "planned",
+   "update": null
   },
   {
    "center": {
@@ -2808,7 +3000,8 @@
    "sgg": "은평구",
    "sintong": [],
    "source": "boundary",
-   "stage": "selected"
+   "stage": "selected",
+   "update": null
   },
   {
    "center": {
@@ -2824,7 +3017,8 @@
    "sgg": "은평구",
    "sintong": [],
    "source": "boundary",
-   "stage": "selected"
+   "stage": "selected",
+   "update": null
   },
   {
    "center": {
@@ -2840,7 +3034,8 @@
    "sgg": "서대문구",
    "sintong": [],
    "source": "boundary",
-   "stage": "notified"
+   "stage": "notified",
+   "update": null
   },
   {
    "center": {
@@ -2856,7 +3051,8 @@
    "sgg": "서대문구",
    "sintong": [],
    "source": "boundary",
-   "stage": "notified"
+   "stage": "notified",
+   "update": null
   },
   {
    "center": {
@@ -2872,7 +3068,8 @@
    "sgg": "서대문구",
    "sintong": [],
    "source": "boundary",
-   "stage": "notified"
+   "stage": "notified",
+   "update": null
   },
   {
    "center": {
@@ -2888,7 +3085,8 @@
    "sgg": "마포구",
    "sintong": [],
    "source": "boundary",
-   "stage": "notified"
+   "stage": "notified",
+   "update": null
   },
   {
    "center": {
@@ -2904,7 +3102,8 @@
    "sgg": "마포구",
    "sintong": [],
    "source": "boundary",
-   "stage": "notified"
+   "stage": "notified",
+   "update": null
   },
   {
    "center": {
@@ -2920,7 +3119,8 @@
    "sgg": "마포구",
    "sintong": [],
    "source": "boundary",
-   "stage": "notified"
+   "stage": "notified",
+   "update": null
   },
   {
    "center": {
@@ -2936,7 +3136,8 @@
    "sgg": "마포구",
    "sintong": [],
    "source": "boundary",
-   "stage": "notified"
+   "stage": "notified",
+   "update": null
   },
   {
    "center": {
@@ -2952,7 +3153,8 @@
    "sgg": "양천구",
    "sintong": [],
    "source": "boundary",
-   "stage": "notified"
+   "stage": "notified",
+   "update": null
   },
   {
    "center": {
@@ -2968,7 +3170,8 @@
    "sgg": "양천구",
    "sintong": [],
    "source": "boundary",
-   "stage": "selected"
+   "stage": "selected",
+   "update": null
   },
   {
    "center": {
@@ -2984,7 +3187,8 @@
    "sgg": "강서구",
    "sintong": [],
    "source": "boundary",
-   "stage": "notified"
+   "stage": "notified",
+   "update": null
   },
   {
    "center": {
@@ -3000,7 +3204,8 @@
    "sgg": "강서구",
    "sintong": [],
    "source": "boundary",
-   "stage": "notified"
+   "stage": "notified",
+   "update": null
   },
   {
    "center": {
@@ -3016,7 +3221,8 @@
    "sgg": "강서구",
    "sintong": [],
    "source": "boundary",
-   "stage": "notified"
+   "stage": "notified",
+   "update": null
   },
   {
    "center": {
@@ -3032,7 +3238,8 @@
    "sgg": "강서구",
    "sintong": [],
    "source": "boundary",
-   "stage": "notified"
+   "stage": "notified",
+   "update": null
   },
   {
    "center": {
@@ -3048,7 +3255,8 @@
    "sgg": "구로구",
    "sintong": [],
    "source": "boundary",
-   "stage": "notified"
+   "stage": "notified",
+   "update": null
   },
   {
    "center": {
@@ -3064,7 +3272,8 @@
    "sgg": "구로구",
    "sintong": [],
    "source": "boundary",
-   "stage": "notified"
+   "stage": "notified",
+   "update": null
   },
   {
    "center": {
@@ -3080,7 +3289,8 @@
    "sgg": "구로구",
    "sintong": [],
    "source": "boundary",
-   "stage": "notified"
+   "stage": "notified",
+   "update": null
   },
   {
    "center": {
@@ -3096,7 +3306,8 @@
    "sgg": "구로구",
    "sintong": [],
    "source": "boundary",
-   "stage": "planned"
+   "stage": "planned",
+   "update": null
   },
   {
    "center": {
@@ -3112,7 +3323,8 @@
    "sgg": "금천구",
    "sintong": [],
    "source": "boundary",
-   "stage": "planned"
+   "stage": "planned",
+   "update": null
   },
   {
    "center": {
@@ -3128,7 +3340,8 @@
    "sgg": "금천구",
    "sintong": [],
    "source": "boundary",
-   "stage": "selected"
+   "stage": "selected",
+   "update": null
   },
   {
    "center": {
@@ -3144,7 +3357,8 @@
    "sgg": "금천구",
    "sintong": [],
    "source": "boundary",
-   "stage": "selected"
+   "stage": "selected",
+   "update": null
   },
   {
    "center": {
@@ -3160,7 +3374,8 @@
    "sgg": "금천구",
    "sintong": [],
    "source": "boundary",
-   "stage": "selected"
+   "stage": "selected",
+   "update": null
   },
   {
    "center": {
@@ -3176,7 +3391,8 @@
    "sgg": "금천구",
    "sintong": [],
    "source": "boundary",
-   "stage": "notified"
+   "stage": "notified",
+   "update": null
   },
   {
    "center": {
@@ -3192,7 +3408,8 @@
    "sgg": "금천구",
    "sintong": [],
    "source": "boundary",
-   "stage": "notified"
+   "stage": "notified",
+   "update": null
   },
   {
    "center": {
@@ -3208,7 +3425,8 @@
    "sgg": "금천구",
    "sintong": [],
    "source": "boundary",
-   "stage": "notified"
+   "stage": "notified",
+   "update": null
   },
   {
    "center": {
@@ -3224,7 +3442,8 @@
    "sgg": "영등포구",
    "sintong": [],
    "source": "boundary",
-   "stage": "planned"
+   "stage": "planned",
+   "update": null
   },
   {
    "center": {
@@ -3240,7 +3459,8 @@
    "sgg": "동작구",
    "sintong": [],
    "source": "boundary",
-   "stage": "notified"
+   "stage": "notified",
+   "update": null
   },
   {
    "center": {
@@ -3256,7 +3476,8 @@
    "sgg": "동작구",
    "sintong": [],
    "source": "boundary",
-   "stage": "notified"
+   "stage": "notified",
+   "update": null
   },
   {
    "center": {
@@ -3272,7 +3493,8 @@
    "sgg": "동작구",
    "sintong": [],
    "source": "boundary",
-   "stage": "notified"
+   "stage": "notified",
+   "update": null
   },
   {
    "center": {
@@ -3288,7 +3510,8 @@
    "sgg": "관악구",
    "sintong": [],
    "source": "boundary",
-   "stage": "notified"
+   "stage": "notified",
+   "update": null
   },
   {
    "center": {
@@ -3304,7 +3527,8 @@
    "sgg": "관악구",
    "sintong": [],
    "source": "boundary",
-   "stage": "selected"
+   "stage": "selected",
+   "update": null
   },
   {
    "center": {
@@ -3320,7 +3544,8 @@
    "sgg": "관악구",
    "sintong": [],
    "source": "boundary",
-   "stage": "notified"
+   "stage": "notified",
+   "update": null
   },
   {
    "center": {
@@ -3336,7 +3561,8 @@
    "sgg": "관악구",
    "sintong": [],
    "source": "boundary",
-   "stage": "planned"
+   "stage": "planned",
+   "update": null
   },
   {
    "center": {
@@ -3352,7 +3578,8 @@
    "sgg": "관악구",
    "sintong": [],
    "source": "boundary",
-   "stage": "notified"
+   "stage": "notified",
+   "update": null
   },
   {
    "center": {
@@ -3368,7 +3595,8 @@
    "sgg": "관악구",
    "sintong": [],
    "source": "boundary",
-   "stage": "notified"
+   "stage": "notified",
+   "update": null
   },
   {
    "center": {
@@ -3384,7 +3612,8 @@
    "sgg": "관악구",
    "sintong": [],
    "source": "boundary",
-   "stage": "notified"
+   "stage": "notified",
+   "update": null
   },
   {
    "center": {
@@ -3400,7 +3629,8 @@
    "sgg": "서초구",
    "sintong": [],
    "source": "boundary",
-   "stage": "construction"
+   "stage": "construction",
+   "update": null
   },
   {
    "center": {
@@ -3421,7 +3651,8 @@
     }
    ],
    "source": "boundary",
-   "stage": "committee"
+   "stage": "committee",
+   "update": null
   },
   {
    "center": {
@@ -3442,7 +3673,8 @@
     }
    ],
    "source": "boundary",
-   "stage": "committee"
+   "stage": "committee",
+   "update": null
   },
   {
    "center": {
@@ -3458,7 +3690,8 @@
    "sgg": "강동구",
    "sintong": [],
    "source": "boundary",
-   "stage": "notified"
+   "stage": "notified",
+   "update": null
   },
   {
    "biz_type": "공동주택재건축",
@@ -3496,7 +3729,8 @@
    ],
    "source": "status",
    "stage": "committee",
-   "stage_gap": false
+   "stage_gap": false,
+   "update": null
   },
   {
    "biz_type": "공동주택재건축",
@@ -3529,7 +3763,8 @@
    "sintong": [],
    "source": "status",
    "stage": "committee",
-   "stage_gap": false
+   "stage_gap": false,
+   "update": null
   },
   {
    "biz_type": "아파트지구재건축",
@@ -3560,7 +3795,8 @@
    "sintong": [],
    "source": "status",
    "stage": "committee",
-   "stage_gap": false
+   "stage_gap": false,
+   "update": null
   },
   {
    "biz_type": "아파트지구재건축",
@@ -3599,7 +3835,8 @@
    ],
    "source": "status",
    "stage": "association",
-   "stage_gap": false
+   "stage_gap": false,
+   "update": null
   },
   {
    "biz_type": "아파트지구재건축",
@@ -3636,7 +3873,8 @@
    ],
    "source": "status",
    "stage": "association",
-   "stage_gap": false
+   "stage_gap": false,
+   "update": null
   },
   {
    "biz_type": "아파트지구재건축",
@@ -3675,7 +3913,8 @@
    ],
    "source": "status",
    "stage": "association",
-   "stage_gap": false
+   "stage_gap": false,
+   "update": null
   },
   {
    "biz_type": "아파트지구재건축",
@@ -3712,7 +3951,8 @@
    ],
    "source": "status",
    "stage": "association",
-   "stage_gap": false
+   "stage_gap": false,
+   "update": null
   },
   {
    "biz_type": "공동주택재건축",
@@ -3752,7 +3992,8 @@
    ],
    "source": "status",
    "stage": "design_review",
-   "stage_gap": true
+   "stage_gap": true,
+   "update": null
   },
   {
    "biz_type": "공동주택재건축",
@@ -3791,7 +4032,8 @@
    "sintong": [],
    "source": "status",
    "stage": "disposal",
-   "stage_gap": false
+   "stage_gap": false,
+   "update": null
   },
   {
    "biz_type": "공동주택재건축",
@@ -3827,7 +4069,14 @@
    "sintong": [],
    "source": "status",
    "stage": "project",
-   "stage_gap": false
+   "stage_gap": false,
+   "update": {
+    "checked_on": "2026-12-04",
+    "date": "2026-10-15",
+    "record_id": "2026-12-04-11",
+    "source_url": "https://www.gangnam.go.kr/notice/view.do?mid=ID05_040&not_ancmt_mgt_no=65540",
+    "stage": "disposal"
+   }
   },
   {
    "biz_type": "공동주택재건축",
@@ -3868,7 +4117,8 @@
    ],
    "source": "status",
    "stage": "project",
-   "stage_gap": false
+   "stage_gap": false,
+   "update": null
   },
   {
    "biz_type": "공동주택재건축",
@@ -3907,7 +4157,8 @@
    "sintong": [],
    "source": "status",
    "stage": "disposal",
-   "stage_gap": false
+   "stage_gap": false,
+   "update": null
   },
   {
    "biz_type": "공동주택재건축",
@@ -3947,7 +4198,8 @@
    "sintong": [],
    "source": "status",
    "stage": "disposal",
-   "stage_gap": false
+   "stage_gap": false,
+   "update": null
   },
   {
    "biz_type": "공동주택재건축",
@@ -3984,7 +4236,8 @@
    "sintong": [],
    "source": "status",
    "stage": "project",
-   "stage_gap": false
+   "stage_gap": false,
+   "update": null
   },
   {
    "biz_type": "공동주택재건축",
@@ -4026,48 +4279,8 @@
    ],
    "source": "status",
    "stage": "project",
-   "stage_gap": false
-  },
-  {
-   "biz_type": "공동주택재건축",
-   "boundary_stage": "construction",
-   "center": {
-    "lat": 37.493358,
-    "lng": 127.045294
-   },
-   "dates": {
-    "association": "2018-06-19",
-    "committee": "2018-01-10",
-    "construction": "2024-02-06",
-    "design_review": "2019-09-10",
-    "disposal_first": "2022-10-25",
-    "move_end": "2023-01-31",
-    "move_start": "2022-12-12",
-    "project_first": "2020-09-16",
-    "project_last": "2025-12-30",
-    "zone_first": "2017-07-20",
-    "zone_last": "2022-04-22"
-   },
-   "existing_households": 144,
-   "geo": "boundary",
-   "households": 308,
-   "households_rental": 48,
-   "households_sale": 260,
-   "id": "x1016",
-   "kind": "rebuild",
-   "linked": [],
-   "lot_text": "도곡동540",
-   "match": "name",
-   "name": "도곡삼호",
-   "pid": "11000UQ120PS202411014156",
-   "promo": false,
-   "public": false,
-   "road_text": "도곡로242",
-   "sgg": "강남구",
-   "sintong": [],
-   "source": "status",
-   "stage": "construction",
-   "stage_gap": false
+   "stage_gap": false,
+   "update": null
   },
   {
    "biz_type": "공동주택재건축",
@@ -4104,7 +4317,8 @@
    "sintong": [],
    "source": "status",
    "stage": "disposal",
-   "stage_gap": false
+   "stage_gap": false,
+   "update": null
   },
   {
    "biz_type": "공동주택재건축",
@@ -4138,7 +4352,8 @@
    "sintong": [],
    "source": "status",
    "stage": "association",
-   "stage_gap": false
+   "stage_gap": false,
+   "update": null
   },
   {
    "biz_type": "공동주택재건축",
@@ -4177,7 +4392,8 @@
    "sintong": [],
    "source": "status",
    "stage": "disposal",
-   "stage_gap": false
+   "stage_gap": false,
+   "update": null
   },
   {
    "biz_type": "아파트지구재건축",
@@ -4211,7 +4427,8 @@
    "sintong": [],
    "source": "status",
    "stage": "association",
-   "stage_gap": false
+   "stage_gap": false,
+   "update": null
   },
   {
    "biz_type": "주택정비형 재개발",
@@ -4246,7 +4463,8 @@
    "sintong": [],
    "source": "status",
    "stage": "design_review",
-   "stage_gap": false
+   "stage_gap": false,
+   "update": null
   },
   {
    "biz_type": "단독주택재건축",
@@ -4282,7 +4500,8 @@
    "sintong": [],
    "source": "status",
    "stage": "project",
-   "stage_gap": false
+   "stage_gap": false,
+   "update": null
   },
   {
    "biz_type": "단독주택재건축",
@@ -4321,7 +4540,8 @@
    ],
    "source": "status",
    "stage": "association",
-   "stage_gap": false
+   "stage_gap": false,
+   "update": null
   },
   {
    "biz_type": "주택정비형 재개발",
@@ -4355,7 +4575,8 @@
    "sintong": [],
    "source": "status",
    "stage": "association",
-   "stage_gap": false
+   "stage_gap": false,
+   "update": null
   },
   {
    "biz_type": "주택정비형 재개발",
@@ -4395,7 +4616,8 @@
    "sintong": [],
    "source": "status",
    "stage": "disposal",
-   "stage_gap": false
+   "stage_gap": false,
+   "update": null
   },
   {
    "biz_type": "단독주택재건축",
@@ -4435,7 +4657,8 @@
    "sintong": [],
    "source": "status",
    "stage": "disposal",
-   "stage_gap": false
+   "stage_gap": false,
+   "update": null
   },
   {
    "biz_type": "도시정비형 재개발",
@@ -4469,7 +4692,8 @@
    "sintong": [],
    "source": "status",
    "stage": "design_review",
-   "stage_gap": false
+   "stage_gap": false,
+   "update": null
   },
   {
    "biz_type": "단독주택재건축",
@@ -4511,7 +4735,8 @@
    "sintong": [],
    "source": "status",
    "stage": "construction",
-   "stage_gap": false
+   "stage_gap": false,
+   "update": null
   },
   {
    "biz_type": "공동주택재건축",
@@ -4547,7 +4772,8 @@
    "sintong": [],
    "source": "status",
    "stage": "project",
-   "stage_gap": false
+   "stage_gap": false,
+   "update": null
   },
   {
    "biz_type": "단독주택재건축",
@@ -4584,7 +4810,8 @@
    "sintong": [],
    "source": "status",
    "stage": "disposal",
-   "stage_gap": false
+   "stage_gap": false,
+   "update": null
   },
   {
    "biz_type": "단독주택재건축",
@@ -4623,7 +4850,8 @@
    "sintong": [],
    "source": "status",
    "stage": "disposal",
-   "stage_gap": false
+   "stage_gap": false,
+   "update": null
   },
   {
    "biz_type": "단독주택재건축",
@@ -4665,7 +4893,8 @@
    "sintong": [],
    "source": "status",
    "stage": "construction",
-   "stage_gap": false
+   "stage_gap": false,
+   "update": null
   },
   {
    "biz_type": "공동주택재건축",
@@ -4701,7 +4930,8 @@
    "sintong": [],
    "source": "status",
    "stage": "project",
-   "stage_gap": false
+   "stage_gap": false,
+   "update": null
   },
   {
    "biz_type": "단독주택재건축",
@@ -4737,7 +4967,8 @@
    "sintong": [],
    "source": "status",
    "stage": "project",
-   "stage_gap": false
+   "stage_gap": false,
+   "update": null
   },
   {
    "biz_type": "공동주택재건축",
@@ -4774,7 +5005,8 @@
    "sintong": [],
    "source": "status",
    "stage": "project",
-   "stage_gap": false
+   "stage_gap": false,
+   "update": null
   },
   {
    "biz_type": "공동주택재건축",
@@ -4808,7 +5040,8 @@
    "sintong": [],
    "source": "status",
    "stage": "association",
-   "stage_gap": false
+   "stage_gap": false,
+   "update": null
   },
   {
    "biz_type": "주택정비형 재개발",
@@ -4844,7 +5077,8 @@
    "sintong": [],
    "source": "status",
    "stage": "project",
-   "stage_gap": false
+   "stage_gap": false,
+   "update": null
   },
   {
    "biz_type": "주택정비형 재개발",
@@ -4880,7 +5114,8 @@
    "sintong": [],
    "source": "status",
    "stage": "project",
-   "stage_gap": false
+   "stage_gap": false,
+   "update": null
   },
   {
    "biz_type": "주택정비형 재개발",
@@ -4921,7 +5156,8 @@
    ],
    "source": "status",
    "stage": "project",
-   "stage_gap": false
+   "stage_gap": false,
+   "update": null
   },
   {
    "biz_type": "주택정비형 재개발",
@@ -4962,7 +5198,8 @@
    "sintong": [],
    "source": "status",
    "stage": "construction",
-   "stage_gap": false
+   "stage_gap": false,
+   "update": null
   },
   {
    "biz_type": "단독주택재건축",
@@ -4996,7 +5233,8 @@
    "sintong": [],
    "source": "status",
    "stage": "association",
-   "stage_gap": false
+   "stage_gap": false,
+   "update": null
   },
   {
    "biz_type": "공동주택재건축",
@@ -5031,7 +5269,8 @@
    "sintong": [],
    "source": "status",
    "stage": "design_review",
-   "stage_gap": false
+   "stage_gap": false,
+   "update": null
   },
   {
    "biz_type": "주택정비형 재개발",
@@ -5071,7 +5310,8 @@
    "sintong": [],
    "source": "status",
    "stage": "construction",
-   "stage_gap": false
+   "stage_gap": false,
+   "update": null
   },
   {
    "biz_type": "단독주택재건축",
@@ -5105,7 +5345,8 @@
    "sintong": [],
    "source": "status",
    "stage": "association",
-   "stage_gap": false
+   "stage_gap": false,
+   "update": null
   },
   {
    "biz_type": "공동주택재건축",
@@ -5142,7 +5383,8 @@
    "sintong": [],
    "source": "status",
    "stage": "project",
-   "stage_gap": false
+   "stage_gap": false,
+   "update": null
   },
   {
    "biz_type": "공동주택재건축",
@@ -5182,7 +5424,8 @@
    "sintong": [],
    "source": "status",
    "stage": "disposal",
-   "stage_gap": false
+   "stage_gap": false,
+   "update": null
   },
   {
    "biz_type": "공동주택재건축",
@@ -5220,7 +5463,8 @@
    "sintong": [],
    "source": "status",
    "stage": "disposal",
-   "stage_gap": false
+   "stage_gap": false,
+   "update": null
   },
   {
    "biz_type": "공동주택재건축",
@@ -5262,7 +5506,8 @@
    ],
    "source": "status",
    "stage": "project",
-   "stage_gap": false
+   "stage_gap": false,
+   "update": null
   },
   {
    "biz_type": "공동주택재건축",
@@ -5304,7 +5549,8 @@
    "sintong": [],
    "source": "status",
    "stage": "construction",
-   "stage_gap": false
+   "stage_gap": false,
+   "update": null
   },
   {
    "biz_type": "도시정비형 재개발",
@@ -5336,7 +5582,8 @@
    "sintong": [],
    "source": "status",
    "stage": "designated",
-   "stage_gap": false
+   "stage_gap": false,
+   "update": null
   },
   {
    "biz_type": "공동주택재건축",
@@ -5370,7 +5617,8 @@
    "sintong": [],
    "source": "status",
    "stage": "project",
-   "stage_gap": false
+   "stage_gap": false,
+   "update": null
   },
   {
    "biz_type": "공동주택재건축",
@@ -5411,7 +5659,8 @@
    "sintong": [],
    "source": "status",
    "stage": "construction",
-   "stage_gap": false
+   "stage_gap": false,
+   "update": null
   },
   {
    "biz_type": "주택정비형 재개발",
@@ -5449,7 +5698,8 @@
    "sintong": [],
    "source": "status",
    "stage": "disposal",
-   "stage_gap": false
+   "stage_gap": false,
+   "update": null
   },
   {
    "biz_type": "주택정비형 재개발",
@@ -5486,7 +5736,8 @@
    "sintong": [],
    "source": "status",
    "stage": "project",
-   "stage_gap": false
+   "stage_gap": false,
+   "update": null
   },
   {
    "biz_type": "주택정비형 재개발",
@@ -5521,7 +5772,8 @@
    "sintong": [],
    "source": "status",
    "stage": "design_review",
-   "stage_gap": false
+   "stage_gap": false,
+   "update": null
   },
   {
    "biz_type": "공동주택재건축",
@@ -5560,7 +5812,8 @@
    "sintong": [],
    "source": "status",
    "stage": "disposal",
-   "stage_gap": false
+   "stage_gap": false,
+   "update": null
   },
   {
    "biz_type": "단독주택재건축",
@@ -5602,7 +5855,8 @@
    "sintong": [],
    "source": "status",
    "stage": "construction",
-   "stage_gap": false
+   "stage_gap": false,
+   "update": null
   },
   {
    "biz_type": "공동주택재건축",
@@ -5643,7 +5897,8 @@
    ],
    "source": "status",
    "stage": "project",
-   "stage_gap": false
+   "stage_gap": false,
+   "update": null
   },
   {
    "biz_type": "공동주택재건축",
@@ -5680,7 +5935,8 @@
    ],
    "source": "status",
    "stage": "association",
-   "stage_gap": false
+   "stage_gap": false,
+   "update": null
   },
   {
    "biz_type": "주택정비형 재개발",
@@ -5721,7 +5977,8 @@
    "sintong": [],
    "source": "status",
    "stage": "disposal",
-   "stage_gap": false
+   "stage_gap": false,
+   "update": null
   },
   {
    "biz_type": "주택정비형 재개발",
@@ -5761,7 +6018,8 @@
    "sintong": [],
    "source": "status",
    "stage": "disposal",
-   "stage_gap": false
+   "stage_gap": false,
+   "update": null
   },
   {
    "biz_type": "주택정비형 재개발",
@@ -5797,7 +6055,8 @@
    "sintong": [],
    "source": "status",
    "stage": "project",
-   "stage_gap": false
+   "stage_gap": false,
+   "update": null
   },
   {
    "biz_type": "주택정비형 재개발",
@@ -5832,7 +6091,8 @@
    "sintong": [],
    "source": "status",
    "stage": "project",
-   "stage_gap": false
+   "stage_gap": false,
+   "update": null
   },
   {
    "biz_type": "주택정비형 재개발",
@@ -5872,7 +6132,8 @@
    "sintong": [],
    "source": "status",
    "stage": "disposal",
-   "stage_gap": false
+   "stage_gap": false,
+   "update": null
   },
   {
    "biz_type": "공동주택재건축",
@@ -5913,7 +6174,8 @@
    "sintong": [],
    "source": "status",
    "stage": "construction",
-   "stage_gap": false
+   "stage_gap": false,
+   "update": null
   },
   {
    "biz_type": "공동주택재건축",
@@ -5952,7 +6214,8 @@
    "sintong": [],
    "source": "status",
    "stage": "disposal",
-   "stage_gap": false
+   "stage_gap": false,
+   "update": null
   },
   {
    "biz_type": "주택정비형 재개발",
@@ -5987,7 +6250,8 @@
    "sintong": [],
    "source": "status",
    "stage": "design_review",
-   "stage_gap": false
+   "stage_gap": false,
+   "update": null
   },
   {
    "biz_type": "주택정비형 재개발",
@@ -6027,7 +6291,8 @@
    "sintong": [],
    "source": "status",
    "stage": "disposal",
-   "stage_gap": false
+   "stage_gap": false,
+   "update": null
   },
   {
    "biz_type": "도시정비형 재개발",
@@ -6063,7 +6328,8 @@
    "sintong": [],
    "source": "status",
    "stage": "project",
-   "stage_gap": false
+   "stage_gap": false,
+   "update": null
   },
   {
    "biz_type": "주택정비형 재개발",
@@ -6097,7 +6363,8 @@
    "sintong": [],
    "source": "status",
    "stage": "association",
-   "stage_gap": false
+   "stage_gap": false,
+   "update": null
   },
   {
    "biz_type": "도시정비형 재개발",
@@ -6129,7 +6396,8 @@
    "sintong": [],
    "source": "status",
    "stage": "committee",
-   "stage_gap": false
+   "stage_gap": false,
+   "update": null
   },
   {
    "biz_type": "도시정비형 재개발",
@@ -6161,7 +6429,8 @@
    "sintong": [],
    "source": "status",
    "stage": "committee",
-   "stage_gap": false
+   "stage_gap": false,
+   "update": null
   },
   {
    "biz_type": "주택정비형 재개발",
@@ -6195,7 +6464,8 @@
    "sintong": [],
    "source": "status",
    "stage": "association",
-   "stage_gap": false
+   "stage_gap": false,
+   "update": null
   },
   {
    "biz_type": "도시정비형 재개발",
@@ -6228,7 +6498,8 @@
    "sintong": [],
    "source": "status",
    "stage": "association",
-   "stage_gap": false
+   "stage_gap": false,
+   "update": null
   },
   {
    "biz_type": "주택정비형 재개발",
@@ -6270,7 +6541,8 @@
    "sintong": [],
    "source": "status",
    "stage": "construction",
-   "stage_gap": false
+   "stage_gap": false,
+   "update": null
   },
   {
    "biz_type": "주택정비형 재개발",
@@ -6317,7 +6589,8 @@
    ],
    "source": "status",
    "stage": "construction",
-   "stage_gap": false
+   "stage_gap": false,
+   "update": null
   },
   {
    "biz_type": "주택정비형 재개발",
@@ -6355,7 +6628,8 @@
    "sintong": [],
    "source": "status",
    "stage": "disposal",
-   "stage_gap": false
+   "stage_gap": false,
+   "update": null
   },
   {
    "biz_type": "주택정비형 재개발",
@@ -6397,7 +6671,8 @@
    "sintong": [],
    "source": "status",
    "stage": "construction",
-   "stage_gap": false
+   "stage_gap": false,
+   "update": null
   },
   {
    "biz_type": "주택정비형 재개발",
@@ -6434,7 +6709,8 @@
    "sintong": [],
    "source": "status",
    "stage": "disposal",
-   "stage_gap": false
+   "stage_gap": false,
+   "update": null
   },
   {
    "biz_type": "주택정비형 재개발",
@@ -6473,7 +6749,8 @@
    "sintong": [],
    "source": "status",
    "stage": "disposal",
-   "stage_gap": false
+   "stage_gap": false,
+   "update": null
   },
   {
    "biz_type": "주택정비형 재개발",
@@ -6511,7 +6788,8 @@
    "sintong": [],
    "source": "status",
    "stage": "disposal",
-   "stage_gap": false
+   "stage_gap": false,
+   "update": null
   },
   {
    "biz_type": "주택정비형 재개발",
@@ -6553,7 +6831,8 @@
    "sintong": [],
    "source": "status",
    "stage": "construction",
-   "stage_gap": false
+   "stage_gap": false,
+   "update": null
   },
   {
    "biz_type": "주택정비형 재개발",
@@ -6592,7 +6871,8 @@
    "sintong": [],
    "source": "status",
    "stage": "disposal",
-   "stage_gap": false
+   "stage_gap": false,
+   "update": null
   },
   {
    "biz_type": "주택정비형 재개발",
@@ -6634,7 +6914,8 @@
    "sintong": [],
    "source": "status",
    "stage": "construction",
-   "stage_gap": false
+   "stage_gap": false,
+   "update": null
   },
   {
    "biz_type": "단독주택재건축",
@@ -6676,7 +6957,8 @@
    "sintong": [],
    "source": "status",
    "stage": "construction",
-   "stage_gap": false
+   "stage_gap": false,
+   "update": null
   },
   {
    "biz_type": "주택정비형 재개발",
@@ -6714,7 +6996,8 @@
    "sintong": [],
    "source": "status",
    "stage": "disposal",
-   "stage_gap": false
+   "stage_gap": false,
+   "update": null
   },
   {
    "biz_type": "주택정비형 재개발",
@@ -6750,7 +7033,8 @@
    "sintong": [],
    "source": "status",
    "stage": "project",
-   "stage_gap": false
+   "stage_gap": false,
+   "update": null
   },
   {
    "biz_type": "주택정비형 재개발",
@@ -6786,7 +7070,8 @@
    "sintong": [],
    "source": "status",
    "stage": "project",
-   "stage_gap": false
+   "stage_gap": false,
+   "update": null
   },
   {
    "biz_type": "주택정비형 재개발",
@@ -6828,7 +7113,8 @@
    "sintong": [],
    "source": "status",
    "stage": "construction",
-   "stage_gap": false
+   "stage_gap": false,
+   "update": null
   },
   {
    "biz_type": "주택정비형 재개발",
@@ -6870,7 +7156,8 @@
    "sintong": [],
    "source": "status",
    "stage": "construction",
-   "stage_gap": false
+   "stage_gap": false,
+   "update": null
   },
   {
    "biz_type": "도시정비형 재개발",
@@ -6903,7 +7190,8 @@
    "sintong": [],
    "source": "status",
    "stage": "design_review",
-   "stage_gap": false
+   "stage_gap": false,
+   "update": null
   },
   {
    "biz_type": "도시정비형 재개발",
@@ -6937,7 +7225,8 @@
    "sintong": [],
    "source": "status",
    "stage": "association",
-   "stage_gap": false
+   "stage_gap": false,
+   "update": null
   },
   {
    "biz_type": "도시정비형 재개발",
@@ -6974,7 +7263,8 @@
    "sintong": [],
    "source": "status",
    "stage": "construction",
-   "stage_gap": false
+   "stage_gap": false,
+   "update": null
   },
   {
    "biz_type": "도시정비형 재개발",
@@ -7008,7 +7298,8 @@
    "sintong": [],
    "source": "status",
    "stage": "association",
-   "stage_gap": false
+   "stage_gap": false,
+   "update": null
   },
   {
    "biz_type": "도시정비형 재개발",
@@ -7043,7 +7334,8 @@
    "sintong": [],
    "source": "status",
    "stage": "association",
-   "stage_gap": false
+   "stage_gap": false,
+   "update": null
   },
   {
    "biz_type": "단독주택재건축",
@@ -7079,7 +7371,8 @@
    "sintong": [],
    "source": "status",
    "stage": "project",
-   "stage_gap": false
+   "stage_gap": false,
+   "update": null
   },
   {
    "biz_type": "단독주택재건축",
@@ -7119,7 +7412,14 @@
    "sintong": [],
    "source": "status",
    "stage": "disposal",
-   "stage_gap": false
+   "stage_gap": false,
+   "update": {
+    "checked_on": "2026-12-04",
+    "date": "2026-11-23",
+    "record_id": "2026-12-04-06",
+    "source_url": "https://www.sdm.go.kr/news/news/masscom.do?mode=view&sdmBoardSeq=318394",
+    "stage": "construction"
+   }
   },
   {
    "biz_type": "단독주택재건축",
@@ -7154,7 +7454,8 @@
    "sintong": [],
    "source": "status",
    "stage": "design_review",
-   "stage_gap": false
+   "stage_gap": false,
+   "update": null
   },
   {
    "biz_type": "단독주택재건축",
@@ -7189,7 +7490,8 @@
    "sintong": [],
    "source": "status",
    "stage": "design_review",
-   "stage_gap": false
+   "stage_gap": false,
+   "update": null
   },
   {
    "biz_type": "주택정비형 재개발",
@@ -7228,7 +7530,8 @@
    ],
    "source": "status",
    "stage": "association",
-   "stage_gap": false
+   "stage_gap": false,
+   "update": null
   },
   {
    "biz_type": "주택정비형 재개발",
@@ -7267,7 +7570,8 @@
    ],
    "source": "status",
    "stage": "association",
-   "stage_gap": false
+   "stage_gap": false,
+   "update": null
   },
   {
    "biz_type": "주택정비형 재개발",
@@ -7306,7 +7610,8 @@
    ],
    "source": "status",
    "stage": "association",
-   "stage_gap": false
+   "stage_gap": false,
+   "update": null
   },
   {
    "biz_type": "주택정비형 재개발",
@@ -7346,7 +7651,8 @@
    ],
    "source": "status",
    "stage": "design_review",
-   "stage_gap": false
+   "stage_gap": false,
+   "update": null
   },
   {
    "biz_type": "단독주택재건축",
@@ -7384,7 +7690,8 @@
    "sintong": [],
    "source": "status",
    "stage": "disposal",
-   "stage_gap": false
+   "stage_gap": false,
+   "update": null
   },
   {
    "biz_type": "공동주택재건축",
@@ -7426,7 +7733,8 @@
    "sintong": [],
    "source": "status",
    "stage": "construction",
-   "stage_gap": false
+   "stage_gap": false,
+   "update": null
   },
   {
    "biz_type": "도시정비형 재개발",
@@ -7461,7 +7769,8 @@
    "sintong": [],
    "source": "status",
    "stage": "design_review",
-   "stage_gap": false
+   "stage_gap": false,
+   "update": null
   },
   {
    "biz_type": "주택정비형 재개발",
@@ -7501,7 +7810,8 @@
    "sintong": [],
    "source": "status",
    "stage": "disposal",
-   "stage_gap": false
+   "stage_gap": false,
+   "update": null
   },
   {
    "biz_type": "공동주택재건축",
@@ -7538,7 +7848,8 @@
    "sintong": [],
    "source": "status",
    "stage": "project",
-   "stage_gap": false
+   "stage_gap": false,
+   "update": null
   },
   {
    "biz_type": "주택정비형 재개발",
@@ -7580,7 +7891,8 @@
    "sintong": [],
    "source": "status",
    "stage": "construction",
-   "stage_gap": false
+   "stage_gap": false,
+   "update": null
   },
   {
    "biz_type": "주택정비형 재개발",
@@ -7615,7 +7927,14 @@
    "sintong": [],
    "source": "status",
    "stage": "design_review",
-   "stage_gap": false
+   "stage_gap": false,
+   "update": {
+    "checked_on": "2026-12-04",
+    "date": "2026-11-19",
+    "record_id": "2026-12-04-08",
+    "source_url": "https://news.seoul.go.kr/citybuild/archives/544265",
+    "stage": "project"
+   }
   },
   {
    "biz_type": "주택정비형 재개발",
@@ -7651,7 +7970,8 @@
    "sintong": [],
    "source": "status",
    "stage": "project",
-   "stage_gap": false
+   "stage_gap": false,
+   "update": null
   },
   {
    "biz_type": "주택정비형 재개발",
@@ -7693,7 +8013,8 @@
    "sintong": [],
    "source": "status",
    "stage": "construction",
-   "stage_gap": false
+   "stage_gap": false,
+   "update": null
   },
   {
    "biz_type": "주택정비형 재개발",
@@ -7728,7 +8049,8 @@
    "sintong": [],
    "source": "status",
    "stage": "design_review",
-   "stage_gap": false
+   "stage_gap": false,
+   "update": null
   },
   {
    "biz_type": "주택정비형 재개발",
@@ -7769,7 +8091,8 @@
    "sintong": [],
    "source": "status",
    "stage": "construction",
-   "stage_gap": false
+   "stage_gap": false,
+   "update": null
   },
   {
    "biz_type": "주택정비형 재개발",
@@ -7811,7 +8134,8 @@
    "sintong": [],
    "source": "status",
    "stage": "construction",
-   "stage_gap": false
+   "stage_gap": false,
+   "update": null
   },
   {
    "biz_type": "주택정비형 재개발",
@@ -7847,7 +8171,8 @@
    "sintong": [],
    "source": "status",
    "stage": "project",
-   "stage_gap": false
+   "stage_gap": false,
+   "update": null
   },
   {
    "biz_type": "도시정비형 재개발",
@@ -7882,7 +8207,8 @@
    "sintong": [],
    "source": "status",
    "stage": "design_review",
-   "stage_gap": false
+   "stage_gap": false,
+   "update": null
   },
   {
    "biz_type": "도시정비형 재개발",
@@ -7918,7 +8244,8 @@
    "sintong": [],
    "source": "status",
    "stage": "project",
-   "stage_gap": false
+   "stage_gap": false,
+   "update": null
   },
   {
    "biz_type": "도시정비형 재개발",
@@ -7958,7 +8285,8 @@
    "sintong": [],
    "source": "status",
    "stage": "disposal",
-   "stage_gap": false
+   "stage_gap": false,
+   "update": null
   },
   {
    "biz_type": "주택정비형 재개발",
@@ -8000,7 +8328,8 @@
    "sintong": [],
    "source": "status",
    "stage": "construction",
-   "stage_gap": false
+   "stage_gap": false,
+   "update": null
   },
   {
    "biz_type": "주택정비형 재개발",
@@ -8035,7 +8364,8 @@
    "sintong": [],
    "source": "status",
    "stage": "design_review",
-   "stage_gap": false
+   "stage_gap": false,
+   "update": null
   },
   {
    "biz_type": "주택정비형 재개발",
@@ -8070,7 +8400,8 @@
    "sintong": [],
    "source": "status",
    "stage": "design_review",
-   "stage_gap": false
+   "stage_gap": false,
+   "update": null
   },
   {
    "biz_type": "주택정비형 재개발",
@@ -8103,7 +8434,8 @@
    "sintong": [],
    "source": "status",
    "stage": "committee",
-   "stage_gap": false
+   "stage_gap": false,
+   "update": null
   },
   {
    "biz_type": "주택정비형 재개발",
@@ -8145,7 +8477,8 @@
    "sintong": [],
    "source": "status",
    "stage": "construction",
-   "stage_gap": false
+   "stage_gap": false,
+   "update": null
   },
   {
    "biz_type": "주택정비형 재개발",
@@ -8184,7 +8517,8 @@
    "sintong": [],
    "source": "status",
    "stage": "disposal",
-   "stage_gap": false
+   "stage_gap": false,
+   "update": null
   },
   {
    "biz_type": "단독주택재건축",
@@ -8226,7 +8560,8 @@
    "sintong": [],
    "source": "status",
    "stage": "construction",
-   "stage_gap": false
+   "stage_gap": false,
+   "update": null
   },
   {
    "biz_type": "단독주택재건축",
@@ -8262,7 +8597,8 @@
    "sintong": [],
    "source": "status",
    "stage": "project",
-   "stage_gap": false
+   "stage_gap": false,
+   "update": null
   },
   {
    "biz_type": "단독주택재건축",
@@ -8303,7 +8639,8 @@
    "sintong": [],
    "source": "status",
    "stage": "disposal",
-   "stage_gap": false
+   "stage_gap": false,
+   "update": null
   },
   {
    "biz_type": "단독주택재건축",
@@ -8343,7 +8680,8 @@
    "sintong": [],
    "source": "status",
    "stage": "disposal",
-   "stage_gap": false
+   "stage_gap": false,
+   "update": null
   },
   {
    "biz_type": "공동주택재건축",
@@ -8376,7 +8714,8 @@
    "sintong": [],
    "source": "status",
    "stage": "association",
-   "stage_gap": false
+   "stage_gap": false,
+   "update": null
   },
   {
    "biz_type": "공동주택재건축",
@@ -8418,7 +8757,8 @@
    "sintong": [],
    "source": "status",
    "stage": "construction",
-   "stage_gap": false
+   "stage_gap": false,
+   "update": null
   },
   {
    "biz_type": "공동주택재건축",
@@ -8452,7 +8792,8 @@
    "sintong": [],
    "source": "status",
    "stage": "association",
-   "stage_gap": false
+   "stage_gap": false,
+   "update": null
   },
   {
    "biz_type": "공동주택재건축",
@@ -8492,7 +8833,8 @@
    "sintong": [],
    "source": "status",
    "stage": "disposal",
-   "stage_gap": false
+   "stage_gap": false,
+   "update": null
   },
   {
    "biz_type": "아파트지구재건축",
@@ -8526,7 +8868,8 @@
    "sintong": [],
    "source": "status",
    "stage": "design_review",
-   "stage_gap": false
+   "stage_gap": false,
+   "update": null
   },
   {
    "biz_type": "아파트지구재건축",
@@ -8562,7 +8905,8 @@
    ],
    "source": "status",
    "stage": "committee",
-   "stage_gap": false
+   "stage_gap": false,
+   "update": null
   },
   {
    "biz_type": "아파트지구재건축",
@@ -8604,7 +8948,8 @@
    "sintong": [],
    "source": "status",
    "stage": "construction",
-   "stage_gap": false
+   "stage_gap": false,
+   "update": null
   },
   {
    "biz_type": "아파트지구재건축",
@@ -8646,7 +8991,8 @@
    "sintong": [],
    "source": "status",
    "stage": "construction",
-   "stage_gap": false
+   "stage_gap": false,
+   "update": null
   },
   {
    "biz_type": "아파트지구재건축",
@@ -8688,7 +9034,8 @@
    "sintong": [],
    "source": "status",
    "stage": "construction",
-   "stage_gap": false
+   "stage_gap": false,
+   "update": null
   },
   {
    "biz_type": "아파트지구재건축",
@@ -8722,7 +9069,8 @@
    "sintong": [],
    "source": "status",
    "stage": "association",
-   "stage_gap": false
+   "stage_gap": false,
+   "update": null
   },
   {
    "biz_type": "아파트지구재건축",
@@ -8760,7 +9108,8 @@
    ],
    "source": "status",
    "stage": "association",
-   "stage_gap": false
+   "stage_gap": false,
+   "update": null
   },
   {
    "biz_type": "아파트지구재건축",
@@ -8799,7 +9148,8 @@
    "sintong": [],
    "source": "status",
    "stage": "disposal",
-   "stage_gap": false
+   "stage_gap": false,
+   "update": null
   },
   {
    "biz_type": "아파트지구재건축",
@@ -8837,7 +9187,8 @@
    "sintong": [],
    "source": "status",
    "stage": "disposal",
-   "stage_gap": false
+   "stage_gap": false,
+   "update": null
   },
   {
    "biz_type": "아파트지구재건축",
@@ -8875,7 +9226,8 @@
    ],
    "source": "status",
    "stage": "association",
-   "stage_gap": false
+   "stage_gap": false,
+   "update": null
   },
   {
    "biz_type": "아파트지구재건축",
@@ -8916,7 +9268,8 @@
    "sintong": [],
    "source": "status",
    "stage": "construction",
-   "stage_gap": false
+   "stage_gap": false,
+   "update": null
   },
   {
    "biz_type": "아파트지구재건축",
@@ -8955,7 +9308,8 @@
    "sintong": [],
    "source": "status",
    "stage": "disposal",
-   "stage_gap": false
+   "stage_gap": false,
+   "update": null
   },
   {
    "biz_type": "공동주택재건축",
@@ -8995,7 +9349,8 @@
    ],
    "source": "status",
    "stage": "design_review",
-   "stage_gap": false
+   "stage_gap": false,
+   "update": null
   },
   {
    "biz_type": "아파트지구재건축",
@@ -9026,7 +9381,8 @@
    "sintong": [],
    "source": "status",
    "stage": "association",
-   "stage_gap": false
+   "stage_gap": false,
+   "update": null
   },
   {
    "biz_type": "주택정비형 재개발",
@@ -9060,7 +9416,8 @@
    "sintong": [],
    "source": "status",
    "stage": "association",
-   "stage_gap": false
+   "stage_gap": false,
+   "update": null
   },
   {
    "biz_type": "주택정비형 재개발",
@@ -9096,7 +9453,8 @@
    "sintong": [],
    "source": "status",
    "stage": "project",
-   "stage_gap": false
+   "stage_gap": false,
+   "update": null
   },
   {
    "biz_type": "주택정비형 재개발",
@@ -9136,7 +9494,8 @@
    "sintong": [],
    "source": "status",
    "stage": "disposal",
-   "stage_gap": false
+   "stage_gap": false,
+   "update": null
   },
   {
    "biz_type": "공동주택재건축",
@@ -9171,7 +9530,8 @@
    "sintong": [],
    "source": "status",
    "stage": "design_review",
-   "stage_gap": false
+   "stage_gap": false,
+   "update": null
   },
   {
    "biz_type": "공동주택재건축",
@@ -9208,7 +9568,8 @@
    "sintong": [],
    "source": "status",
    "stage": "disposal",
-   "stage_gap": false
+   "stage_gap": false,
+   "update": null
   },
   {
    "biz_type": "공동주택재건축",
@@ -9248,7 +9609,8 @@
    "sintong": [],
    "source": "status",
    "stage": "disposal",
-   "stage_gap": false
+   "stage_gap": false,
+   "update": null
   },
   {
    "biz_type": "공동주택재건축",
@@ -9287,7 +9649,8 @@
    "sintong": [],
    "source": "status",
    "stage": "disposal",
-   "stage_gap": false
+   "stage_gap": false,
+   "update": null
   },
   {
    "biz_type": "공동주택재건축",
@@ -9324,7 +9687,8 @@
    "sintong": [],
    "source": "status",
    "stage": "disposal",
-   "stage_gap": false
+   "stage_gap": false,
+   "update": null
   },
   {
    "biz_type": "공동주택재건축",
@@ -9360,7 +9724,8 @@
    "sintong": [],
    "source": "status",
    "stage": "project",
-   "stage_gap": false
+   "stage_gap": false,
+   "update": null
   },
   {
    "biz_type": "공동주택재건축",
@@ -9395,7 +9760,8 @@
    "sintong": [],
    "source": "status",
    "stage": "design_review",
-   "stage_gap": false
+   "stage_gap": false,
+   "update": null
   },
   {
    "biz_type": "공동주택재건축",
@@ -9434,7 +9800,8 @@
    "sintong": [],
    "source": "status",
    "stage": "disposal",
-   "stage_gap": false
+   "stage_gap": false,
+   "update": null
   },
   {
    "biz_type": "아파트지구재건축",
@@ -9472,7 +9839,8 @@
    ],
    "source": "status",
    "stage": "association",
-   "stage_gap": false
+   "stage_gap": false,
+   "update": null
   },
   {
    "biz_type": "아파트지구재건축",
@@ -9511,7 +9879,8 @@
    ],
    "source": "status",
    "stage": "association",
-   "stage_gap": false
+   "stage_gap": false,
+   "update": null
   },
   {
    "biz_type": "아파트지구재건축",
@@ -9551,7 +9920,8 @@
    ],
    "source": "status",
    "stage": "design_review",
-   "stage_gap": false
+   "stage_gap": false,
+   "update": null
   },
   {
    "biz_type": "공동주택재건축",
@@ -9588,7 +9958,8 @@
    "sintong": [],
    "source": "status",
    "stage": "disposal",
-   "stage_gap": false
+   "stage_gap": false,
+   "update": null
   },
   {
    "biz_type": "공동주택재건축",
@@ -9626,7 +9997,8 @@
    "sintong": [],
    "source": "status",
    "stage": "disposal",
-   "stage_gap": false
+   "stage_gap": false,
+   "update": null
   },
   {
    "biz_type": "단독주택재건축",
@@ -9657,7 +10029,8 @@
    "sintong": [],
    "source": "status",
    "stage": "committee",
-   "stage_gap": false
+   "stage_gap": false,
+   "update": null
   },
   {
    "biz_type": "단독주택재건축",
@@ -9693,7 +10066,8 @@
    ],
    "source": "status",
    "stage": "committee",
-   "stage_gap": false
+   "stage_gap": false,
+   "update": null
   },
   {
    "biz_type": "아파트지구재건축",
@@ -9728,7 +10102,8 @@
    "sintong": [],
    "source": "status",
    "stage": "project",
-   "stage_gap": false
+   "stage_gap": false,
+   "update": null
   },
   {
    "biz_type": "아파트지구재건축",
@@ -9762,7 +10137,8 @@
    "sintong": [],
    "source": "status",
    "stage": "association",
-   "stage_gap": false
+   "stage_gap": false,
+   "update": null
   },
   {
    "biz_type": "아파트지구재건축",
@@ -9799,7 +10175,8 @@
    "sintong": [],
    "source": "status",
    "stage": "disposal",
-   "stage_gap": false
+   "stage_gap": false,
+   "update": null
   },
   {
    "biz_type": "아파트지구재건축",
@@ -9832,7 +10209,8 @@
    "sintong": [],
    "source": "status",
    "stage": "association",
-   "stage_gap": false
+   "stage_gap": false,
+   "update": null
   },
   {
    "biz_type": "아파트지구재건축",
@@ -9870,7 +10248,8 @@
    ],
    "source": "status",
    "stage": "project",
-   "stage_gap": false
+   "stage_gap": false,
+   "update": null
   },
   {
    "biz_type": "공동주택재건축",
@@ -9902,7 +10281,8 @@
    "sintong": [],
    "source": "status",
    "stage": "committee",
-   "stage_gap": false
+   "stage_gap": false,
+   "update": null
   },
   {
    "biz_type": "공동주택재건축",
@@ -9939,7 +10319,8 @@
    ],
    "source": "status",
    "stage": "committee",
-   "stage_gap": false
+   "stage_gap": false,
+   "update": null
   },
   {
    "biz_type": "도시정비형 재개발",
@@ -9971,7 +10352,8 @@
    "sintong": [],
    "source": "status",
    "stage": "committee",
-   "stage_gap": false
+   "stage_gap": false,
+   "update": null
   },
   {
    "biz_type": "도시정비형 재개발",
@@ -10005,7 +10387,8 @@
    "sintong": [],
    "source": "status",
    "stage": "disposal",
-   "stage_gap": false
+   "stage_gap": false,
+   "update": null
   },
   {
    "biz_type": "도시정비형 재개발",
@@ -10038,7 +10421,8 @@
    "sintong": [],
    "source": "status",
    "stage": "project",
-   "stage_gap": false
+   "stage_gap": false,
+   "update": null
   },
   {
    "biz_type": "도시정비형 재개발",
@@ -10071,7 +10455,8 @@
    "sintong": [],
    "source": "status",
    "stage": "project",
-   "stage_gap": false
+   "stage_gap": false,
+   "update": null
   },
   {
    "biz_type": "도시정비형 재개발",
@@ -10105,7 +10490,8 @@
    "sintong": [],
    "source": "status",
    "stage": "association",
-   "stage_gap": false
+   "stage_gap": false,
+   "update": null
   },
   {
    "biz_type": "도시정비형 재개발",
@@ -10137,7 +10523,8 @@
    "sintong": [],
    "source": "status",
    "stage": "association",
-   "stage_gap": false
+   "stage_gap": false,
+   "update": null
   },
   {
    "biz_type": "주택정비형 재개발",
@@ -10174,7 +10561,8 @@
    "sintong": [],
    "source": "status",
    "stage": "project",
-   "stage_gap": false
+   "stage_gap": false,
+   "update": null
   },
   {
    "biz_type": "도시정비형 재개발",
@@ -10207,7 +10595,8 @@
    "sintong": [],
    "source": "status",
    "stage": "committee",
-   "stage_gap": false
+   "stage_gap": false,
+   "update": null
   },
   {
    "biz_type": "도시정비형 재개발",
@@ -10240,7 +10629,8 @@
    "sintong": [],
    "source": "status",
    "stage": "committee",
-   "stage_gap": false
+   "stage_gap": false,
+   "update": null
   },
   {
    "biz_type": "단독주택재건축",
@@ -10279,7 +10669,8 @@
    "sintong": [],
    "source": "status",
    "stage": "disposal",
-   "stage_gap": false
+   "stage_gap": false,
+   "update": null
   },
   {
    "biz_type": "주택정비형 재개발",
@@ -10319,7 +10710,8 @@
    "sintong": [],
    "source": "status",
    "stage": "disposal",
-   "stage_gap": false
+   "stage_gap": false,
+   "update": null
   },
   {
    "biz_type": "주택정비형 재개발",
@@ -10360,7 +10752,8 @@
    "sintong": [],
    "source": "status",
    "stage": "construction",
-   "stage_gap": false
+   "stage_gap": false,
+   "update": null
   },
   {
    "biz_type": "주택정비형 재개발",
@@ -10402,7 +10795,8 @@
    "sintong": [],
    "source": "status",
    "stage": "construction",
-   "stage_gap": false
+   "stage_gap": false,
+   "update": null
   },
   {
    "biz_type": "주택정비형 재개발",
@@ -10443,7 +10837,8 @@
    "sintong": [],
    "source": "status",
    "stage": "disposal",
-   "stage_gap": false
+   "stage_gap": false,
+   "update": null
   },
   {
    "biz_type": "주택정비형 재개발",
@@ -10483,7 +10878,8 @@
    "sintong": [],
    "source": "status",
    "stage": "disposal",
-   "stage_gap": false
+   "stage_gap": false,
+   "update": null
   },
   {
    "biz_type": "단독주택재건축",
@@ -10519,7 +10915,8 @@
    "sintong": [],
    "source": "status",
    "stage": "project",
-   "stage_gap": false
+   "stage_gap": false,
+   "update": null
   },
   {
    "biz_type": "주택정비형 재개발",
@@ -10559,7 +10956,8 @@
    "sintong": [],
    "source": "status",
    "stage": "construction",
-   "stage_gap": false
+   "stage_gap": false,
+   "update": null
   },
   {
    "biz_type": "도시정비형 재개발",
@@ -10596,7 +10994,8 @@
    "sintong": [],
    "source": "status",
    "stage": "disposal",
-   "stage_gap": false
+   "stage_gap": false,
+   "update": null
   },
   {
    "biz_type": "도시정비형 재개발",
@@ -10629,7 +11028,8 @@
    "sintong": [],
    "source": "status",
    "stage": "association",
-   "stage_gap": false
+   "stage_gap": false,
+   "update": null
   },
   {
    "biz_type": "도시정비형 재개발",
@@ -10662,7 +11062,8 @@
    "sintong": [],
    "source": "status",
    "stage": "design_review",
-   "stage_gap": false
+   "stage_gap": false,
+   "update": null
   },
   {
    "biz_type": "도시정비형 재개발",
@@ -10695,7 +11096,8 @@
    "sintong": [],
    "source": "status",
    "stage": "project",
-   "stage_gap": false
+   "stage_gap": false,
+   "update": null
   },
   {
    "biz_type": "도시정비형 재개발",
@@ -10727,7 +11129,8 @@
    "sintong": [],
    "source": "status",
    "stage": "designated",
-   "stage_gap": false
+   "stage_gap": false,
+   "update": null
   },
   {
    "biz_type": "도시정비형 재개발",
@@ -10763,7 +11166,8 @@
    "sintong": [],
    "source": "status",
    "stage": "project",
-   "stage_gap": false
+   "stage_gap": false,
+   "update": null
   },
   {
    "biz_type": "도시정비형 재개발",
@@ -10801,7 +11205,8 @@
    "sintong": [],
    "source": "status",
    "stage": "disposal",
-   "stage_gap": false
+   "stage_gap": false,
+   "update": null
   },
   {
    "biz_type": "주택정비형 재개발",
@@ -10842,7 +11247,8 @@
    "sintong": [],
    "source": "status",
    "stage": "disposal",
-   "stage_gap": false
+   "stage_gap": false,
+   "update": null
   },
   {
    "biz_type": "주택정비형 재개발",
@@ -10877,7 +11283,8 @@
    "sintong": [],
    "source": "status",
    "stage": "design_review",
-   "stage_gap": false
+   "stage_gap": false,
+   "update": null
   },
   {
    "biz_type": "도시정비형 재개발",
@@ -10919,7 +11326,8 @@
    "sintong": [],
    "source": "status",
    "stage": "construction",
-   "stage_gap": false
+   "stage_gap": false,
+   "update": null
   },
   {
    "biz_type": "도시정비형 재개발",
@@ -10960,7 +11368,8 @@
    "sintong": [],
    "source": "status",
    "stage": "construction",
-   "stage_gap": false
+   "stage_gap": false,
+   "update": null
   },
   {
    "biz_type": "도시정비형 재개발",
@@ -11007,7 +11416,8 @@
    ],
    "source": "status",
    "stage": "construction",
-   "stage_gap": false
+   "stage_gap": false,
+   "update": null
   },
   {
    "biz_type": "도시정비형 재개발",
@@ -11049,7 +11459,8 @@
    "sintong": [],
    "source": "status",
    "stage": "construction",
-   "stage_gap": false
+   "stage_gap": false,
+   "update": null
   },
   {
    "biz_type": "도시정비형 재개발",
@@ -11091,7 +11502,8 @@
    "sintong": [],
    "source": "status",
    "stage": "construction",
-   "stage_gap": false
+   "stage_gap": false,
+   "update": null
   },
   {
    "biz_type": "도시정비형 재개발",
@@ -11130,7 +11542,8 @@
    "sintong": [],
    "source": "status",
    "stage": "construction",
-   "stage_gap": false
+   "stage_gap": false,
+   "update": null
   },
   {
    "biz_type": "도시정비형 재개발",
@@ -11166,7 +11579,8 @@
    "sintong": [],
    "source": "status",
    "stage": "project",
-   "stage_gap": false
+   "stage_gap": false,
+   "update": null
   },
   {
    "biz_type": "도시정비형 재개발",
@@ -11203,7 +11617,8 @@
    "sintong": [],
    "source": "status",
    "stage": "construction",
-   "stage_gap": false
+   "stage_gap": false,
+   "update": null
   },
   {
    "biz_type": "공동주택재건축",
@@ -11237,7 +11652,8 @@
    "sintong": [],
    "source": "status",
    "stage": "association",
-   "stage_gap": false
+   "stage_gap": false,
+   "update": null
   },
   {
    "biz_type": "공동주택재건축",
@@ -11274,7 +11690,8 @@
    "sintong": [],
    "source": "status",
    "stage": "disposal",
-   "stage_gap": false
+   "stage_gap": false,
+   "update": null
   },
   {
    "biz_type": "도시정비형 재개발",
@@ -11309,7 +11726,8 @@
    "sintong": [],
    "source": "status",
    "stage": "design_review",
-   "stage_gap": false
+   "stage_gap": false,
+   "update": null
   },
   {
    "biz_type": "주택정비형 재개발",
@@ -11347,7 +11765,8 @@
    ],
    "source": "status",
    "stage": "committee",
-   "stage_gap": false
+   "stage_gap": false,
+   "update": null
   },
   {
    "biz_type": "공동주택재건축",
@@ -11386,7 +11805,8 @@
    ],
    "source": "status",
    "stage": "association",
-   "stage_gap": false
+   "stage_gap": false,
+   "update": null
   },
   {
    "biz_type": "주택정비형 재개발",
@@ -11424,7 +11844,8 @@
    "sintong": [],
    "source": "status",
    "stage": "disposal",
-   "stage_gap": false
+   "stage_gap": false,
+   "update": null
   },
   {
    "biz_type": "공동주택재건축",
@@ -11455,7 +11876,8 @@
    "sintong": [],
    "source": "status",
    "stage": "designated",
-   "stage_gap": false
+   "stage_gap": false,
+   "update": null
   },
   {
    "biz_type": "공동주택재건축",
@@ -11488,7 +11910,14 @@
    "sintong": [],
    "source": "status",
    "stage": "association",
-   "stage_gap": false
+   "stage_gap": false,
+   "update": {
+    "checked_on": "2026-12-04",
+    "date": "2026-10-22",
+    "record_id": "2026-12-04-09",
+    "source_url": "https://news.seoul.go.kr/citybuild/archives/543626",
+    "stage": "project"
+   }
   },
   {
    "biz_type": "공동주택재건축",
@@ -11520,7 +11949,8 @@
    "sintong": [],
    "source": "status",
    "stage": "committee",
-   "stage_gap": false
+   "stage_gap": false,
+   "update": null
   },
   {
    "biz_type": "아파트지구재건축",
@@ -11552,7 +11982,8 @@
    "sintong": [],
    "source": "status",
    "stage": "committee",
-   "stage_gap": false
+   "stage_gap": false,
+   "update": null
   },
   {
    "biz_type": "아파트지구재건축",
@@ -11588,7 +12019,8 @@
    ],
    "source": "status",
    "stage": "association",
-   "stage_gap": false
+   "stage_gap": false,
+   "update": null
   },
   {
    "biz_type": "공동주택재건축",
@@ -11621,7 +12053,8 @@
    "sintong": [],
    "source": "status",
    "stage": "association",
-   "stage_gap": false
+   "stage_gap": false,
+   "update": null
   },
   {
    "biz_type": "아파트지구재건축",
@@ -11662,7 +12095,8 @@
    ],
    "source": "status",
    "stage": "disposal",
-   "stage_gap": false
+   "stage_gap": false,
+   "update": null
   },
   {
    "biz_type": "아파트지구재건축",
@@ -11693,7 +12127,8 @@
    "sintong": [],
    "source": "status",
    "stage": "association",
-   "stage_gap": false
+   "stage_gap": false,
+   "update": null
   },
   {
    "biz_type": "아파트지구재건축",
@@ -11731,7 +12166,8 @@
    ],
    "source": "status",
    "stage": "association",
-   "stage_gap": false
+   "stage_gap": false,
+   "update": null
   },
   {
    "biz_type": "아파트지구재건축",
@@ -11769,7 +12205,8 @@
    ],
    "source": "status",
    "stage": "association",
-   "stage_gap": false
+   "stage_gap": false,
+   "update": null
   },
   {
    "biz_type": "아파트지구재건축",
@@ -11808,7 +12245,14 @@
    ],
    "source": "status",
    "stage": "design_review",
-   "stage_gap": false
+   "stage_gap": false,
+   "update": {
+    "checked_on": "2026-12-04",
+    "date": "2026-10-15",
+    "record_id": "2026-12-04-10",
+    "source_url": "https://news.seoul.go.kr/citybuild/archives/543191",
+    "stage": "project"
+   }
   },
   {
    "biz_type": "아파트지구재건축",
@@ -11847,7 +12291,8 @@
    ],
    "source": "status",
    "stage": "project",
-   "stage_gap": false
+   "stage_gap": false,
+   "update": null
   },
   {
    "biz_type": "아파트지구재건축",
@@ -11884,7 +12329,8 @@
    ],
    "source": "status",
    "stage": "committee",
-   "stage_gap": false
+   "stage_gap": false,
+   "update": null
   },
   {
    "biz_type": "아파트지구재건축",
@@ -11923,7 +12369,8 @@
    ],
    "source": "status",
    "stage": "association",
-   "stage_gap": false
+   "stage_gap": false,
+   "update": null
   },
   {
    "biz_type": "공동주택재건축",
@@ -11965,7 +12412,8 @@
    "sintong": [],
    "source": "status",
    "stage": "construction",
-   "stage_gap": false
+   "stage_gap": false,
+   "update": null
   },
   {
    "biz_type": "공동주택재건축",
@@ -12001,7 +12449,8 @@
    "sintong": [],
    "source": "status",
    "stage": "project",
-   "stage_gap": false
+   "stage_gap": false,
+   "update": null
   },
   {
    "biz_type": "공동주택재건축",
@@ -12037,7 +12486,8 @@
    "sintong": [],
    "source": "status",
    "stage": "project",
-   "stage_gap": false
+   "stage_gap": false,
+   "update": null
   },
   {
    "biz_type": "공동주택재건축",
@@ -12076,7 +12526,8 @@
    "sintong": [],
    "source": "status",
    "stage": "construction",
-   "stage_gap": false
+   "stage_gap": false,
+   "update": null
   },
   {
    "biz_type": "공동주택재건축",
@@ -12111,7 +12562,8 @@
    "sintong": [],
    "source": "status",
    "stage": "design_review",
-   "stage_gap": false
+   "stage_gap": false,
+   "update": null
   },
   {
    "biz_type": "공동주택재건축",
@@ -12146,7 +12598,8 @@
    "sintong": [],
    "source": "status",
    "stage": "design_review",
-   "stage_gap": false
+   "stage_gap": false,
+   "update": null
   },
   {
    "biz_type": "공동주택재건축",
@@ -12180,7 +12633,8 @@
    "sintong": [],
    "source": "status",
    "stage": "association",
-   "stage_gap": false
+   "stage_gap": false,
+   "update": null
   },
   {
    "biz_type": "공동주택재건축",
@@ -12215,7 +12669,8 @@
    "sintong": [],
    "source": "status",
    "stage": "project",
-   "stage_gap": false
+   "stage_gap": false,
+   "update": null
   },
   {
    "biz_type": "주택정비형 재개발",
@@ -12255,7 +12710,8 @@
    ],
    "source": "status",
    "stage": "design_review",
-   "stage_gap": false
+   "stage_gap": false,
+   "update": null
   },
   {
    "biz_type": "공동주택재건축",
@@ -12289,7 +12745,8 @@
    "sintong": [],
    "source": "status",
    "stage": "association",
-   "stage_gap": false
+   "stage_gap": false,
+   "update": null
   },
   {
    "biz_type": "공동주택재건축",
@@ -12323,7 +12780,8 @@
    "sintong": [],
    "source": "status",
    "stage": "association",
-   "stage_gap": false
+   "stage_gap": false,
+   "update": null
   },
   {
    "biz_type": "공동주택재건축",
@@ -12357,7 +12815,8 @@
    "sintong": [],
    "source": "status",
    "stage": "association",
-   "stage_gap": false
+   "stage_gap": false,
+   "update": null
   },
   {
    "biz_type": "도시정비형 재개발",
@@ -12394,7 +12853,8 @@
    "sintong": [],
    "source": "status",
    "stage": "project",
-   "stage_gap": false
+   "stage_gap": false,
+   "update": null
   },
   {
    "biz_type": "도시정비형 재개발",
@@ -12430,7 +12890,8 @@
    "sintong": [],
    "source": "status",
    "stage": "project",
-   "stage_gap": false
+   "stage_gap": false,
+   "update": null
   },
   {
    "biz_type": "도시정비형 재개발",
@@ -12463,7 +12924,8 @@
    "sintong": [],
    "source": "status",
    "stage": "design_review",
-   "stage_gap": false
+   "stage_gap": false,
+   "update": null
   },
   {
    "biz_type": "도시정비형 재개발",
@@ -12501,7 +12963,8 @@
    "sintong": [],
    "source": "status",
    "stage": "construction",
-   "stage_gap": false
+   "stage_gap": false,
+   "update": null
   },
   {
    "biz_type": "도시정비형 재개발",
@@ -12540,7 +13003,8 @@
    "sintong": [],
    "source": "status",
    "stage": "construction",
-   "stage_gap": false
+   "stage_gap": false,
+   "update": null
   },
   {
    "biz_type": "도시정비형 재개발",
@@ -12578,7 +13042,8 @@
    "sintong": [],
    "source": "status",
    "stage": "construction",
-   "stage_gap": false
+   "stage_gap": false,
+   "update": null
   },
   {
    "biz_type": "도시정비형 재개발",
@@ -12617,7 +13082,8 @@
    "sintong": [],
    "source": "status",
    "stage": "disposal",
-   "stage_gap": false
+   "stage_gap": false,
+   "update": null
   },
   {
    "biz_type": "도시정비형 재개발",
@@ -12654,7 +13120,8 @@
    "sintong": [],
    "source": "status",
    "stage": "disposal",
-   "stage_gap": false
+   "stage_gap": false,
+   "update": null
   },
   {
    "biz_type": "도시정비형 재개발",
@@ -12689,7 +13156,8 @@
    "sintong": [],
    "source": "status",
    "stage": "disposal",
-   "stage_gap": false
+   "stage_gap": false,
+   "update": null
   },
   {
    "biz_type": "도시정비형 재개발",
@@ -12721,7 +13189,8 @@
    "sintong": [],
    "source": "status",
    "stage": "designated",
-   "stage_gap": false
+   "stage_gap": false,
+   "update": null
   },
   {
    "biz_type": "도시정비형 재개발",
@@ -12757,7 +13226,8 @@
    "sintong": [],
    "source": "status",
    "stage": "disposal",
-   "stage_gap": false
+   "stage_gap": false,
+   "update": null
   },
   {
    "biz_type": "도시정비형 재개발",
@@ -12794,7 +13264,8 @@
    "sintong": [],
    "source": "status",
    "stage": "disposal",
-   "stage_gap": false
+   "stage_gap": false,
+   "update": null
   },
   {
    "biz_type": "도시정비형 재개발",
@@ -12831,7 +13302,8 @@
    "sintong": [],
    "source": "status",
    "stage": "disposal",
-   "stage_gap": false
+   "stage_gap": false,
+   "update": null
   },
   {
    "biz_type": "공동주택재건축",
@@ -12872,7 +13344,8 @@
    "sintong": [],
    "source": "status",
    "stage": "construction",
-   "stage_gap": false
+   "stage_gap": false,
+   "update": null
   },
   {
    "biz_type": "도시정비형 재개발",
@@ -12908,7 +13381,8 @@
    "sintong": [],
    "source": "status",
    "stage": "project",
-   "stage_gap": false
+   "stage_gap": false,
+   "update": null
   },
   {
    "biz_type": "도시정비형 재개발",
@@ -12944,7 +13418,8 @@
    "sintong": [],
    "source": "status",
    "stage": "project",
-   "stage_gap": false
+   "stage_gap": false,
+   "update": null
   },
   {
    "biz_type": "도시정비형 재개발",
@@ -12978,7 +13453,8 @@
    "sintong": [],
    "source": "status",
    "stage": "association",
-   "stage_gap": false
+   "stage_gap": false,
+   "update": null
   },
   {
    "biz_type": "도시정비형 재개발",
@@ -13019,7 +13495,8 @@
    "sintong": [],
    "source": "status",
    "stage": "construction",
-   "stage_gap": false
+   "stage_gap": false,
+   "update": null
   },
   {
    "biz_type": "도시정비형 재개발",
@@ -13053,7 +13530,8 @@
    "sintong": [],
    "source": "status",
    "stage": "association",
-   "stage_gap": false
+   "stage_gap": false,
+   "update": null
   },
   {
    "biz_type": "도시정비형 재개발",
@@ -13088,7 +13566,8 @@
    "sintong": [],
    "source": "status",
    "stage": "project",
-   "stage_gap": false
+   "stage_gap": false,
+   "update": null
   },
   {
    "biz_type": "도시정비형 재개발",
@@ -13122,7 +13601,8 @@
    "sintong": [],
    "source": "status",
    "stage": "association",
-   "stage_gap": false
+   "stage_gap": false,
+   "update": null
   },
   {
    "biz_type": "주택정비형 재개발",
@@ -13159,7 +13639,8 @@
    "sintong": [],
    "source": "status",
    "stage": "project",
-   "stage_gap": false
+   "stage_gap": false,
+   "update": null
   },
   {
    "biz_type": "도시정비형 재개발",
@@ -13191,7 +13672,8 @@
    "sintong": [],
    "source": "status",
    "stage": "designated",
-   "stage_gap": false
+   "stage_gap": false,
+   "update": null
   },
   {
    "biz_type": "도시정비형 재개발",
@@ -13228,7 +13710,8 @@
    "sintong": [],
    "source": "status",
    "stage": "project",
-   "stage_gap": false
+   "stage_gap": false,
+   "update": null
   },
   {
    "biz_type": "도시정비형 재개발",
@@ -13263,7 +13746,8 @@
    "sintong": [],
    "source": "status",
    "stage": "project",
-   "stage_gap": false
+   "stage_gap": false,
+   "update": null
   },
   {
    "biz_type": "도시정비형 재개발",
@@ -13297,7 +13781,8 @@
    "sintong": [],
    "source": "status",
    "stage": "association",
-   "stage_gap": false
+   "stage_gap": false,
+   "update": null
   },
   {
    "biz_type": "도시정비형 재개발",
@@ -13331,7 +13816,8 @@
    "sintong": [],
    "source": "status",
    "stage": "design_review",
-   "stage_gap": false
+   "stage_gap": false,
+   "update": null
   },
   {
    "biz_type": "도시정비형 재개발",
@@ -13364,7 +13850,8 @@
    "sintong": [],
    "source": "status",
    "stage": "committee",
-   "stage_gap": false
+   "stage_gap": false,
+   "update": null
   },
   {
    "biz_type": "공동주택재건축",
@@ -13398,7 +13885,8 @@
    "sintong": [],
    "source": "status",
    "stage": "association",
-   "stage_gap": false
+   "stage_gap": false,
+   "update": null
   },
   {
    "biz_type": "공동주택재건축",
@@ -13433,7 +13921,8 @@
    "sintong": [],
    "source": "status",
    "stage": "design_review",
-   "stage_gap": false
+   "stage_gap": false,
+   "update": null
   },
   {
    "biz_type": "공동주택재건축",
@@ -13467,7 +13956,8 @@
    "sintong": [],
    "source": "status",
    "stage": "association",
-   "stage_gap": false
+   "stage_gap": false,
+   "update": null
   },
   {
    "biz_type": "도시정비형 재개발",
@@ -13500,7 +13990,8 @@
    "sintong": [],
    "source": "status",
    "stage": "association",
-   "stage_gap": false
+   "stage_gap": false,
+   "update": null
   },
   {
    "biz_type": "공동주택재건축",
@@ -13538,7 +14029,8 @@
    ],
    "source": "status",
    "stage": "committee",
-   "stage_gap": false
+   "stage_gap": false,
+   "update": null
   },
   {
    "biz_type": "공동주택재건축",
@@ -13575,7 +14067,8 @@
    ],
    "source": "status",
    "stage": "committee",
-   "stage_gap": false
+   "stage_gap": false,
+   "update": null
   },
   {
    "biz_type": "공동주택재건축",
@@ -13608,7 +14101,8 @@
    "sintong": [],
    "source": "status",
    "stage": "committee",
-   "stage_gap": false
+   "stage_gap": false,
+   "update": null
   },
   {
    "biz_type": "공동주택재건축",
@@ -13642,7 +14136,8 @@
    "sintong": [],
    "source": "status",
    "stage": "association",
-   "stage_gap": false
+   "stage_gap": false,
+   "update": null
   },
   {
    "biz_type": "공동주택재건축",
@@ -13674,7 +14169,8 @@
    "sintong": [],
    "source": "status",
    "stage": "committee",
-   "stage_gap": false
+   "stage_gap": false,
+   "update": null
   },
   {
    "biz_type": "아파트지구재건축",
@@ -13705,7 +14201,8 @@
    "sintong": [],
    "source": "status",
    "stage": "association",
-   "stage_gap": false
+   "stage_gap": false,
+   "update": null
   },
   {
    "biz_type": "주택정비형 재개발",
@@ -13741,7 +14238,8 @@
    "sintong": [],
    "source": "status",
    "stage": "project",
-   "stage_gap": false
+   "stage_gap": false,
+   "update": null
   },
   {
    "biz_type": "주택정비형 재개발",
@@ -13773,7 +14271,8 @@
    "sintong": [],
    "source": "status",
    "stage": "committee",
-   "stage_gap": false
+   "stage_gap": false,
+   "update": null
   },
   {
    "biz_type": "주택정비형 재개발",
@@ -13804,7 +14303,8 @@
    "sintong": [],
    "source": "status",
    "stage": "designated",
-   "stage_gap": false
+   "stage_gap": false,
+   "update": null
   },
   {
    "biz_type": "공동주택재건축",
@@ -13837,7 +14337,8 @@
    "sintong": [],
    "source": "status",
    "stage": "association",
-   "stage_gap": false
+   "stage_gap": false,
+   "update": null
   },
   {
    "biz_type": "도시정비형 재개발",
@@ -13869,7 +14370,8 @@
    "sintong": [],
    "source": "status",
    "stage": "designated",
-   "stage_gap": false
+   "stage_gap": false,
+   "update": null
   },
   {
    "biz_type": "주택정비형 재개발",
@@ -13905,7 +14407,8 @@
    ],
    "source": "status",
    "stage": "designated",
-   "stage_gap": false
+   "stage_gap": false,
+   "update": null
   },
   {
    "biz_type": "주택정비형 재개발",
@@ -13938,7 +14441,8 @@
    "sintong": [],
    "source": "status",
    "stage": "association",
-   "stage_gap": false
+   "stage_gap": false,
+   "update": null
   },
   {
    "biz_type": "주택정비형 재개발",
@@ -13971,7 +14475,8 @@
    "sintong": [],
    "source": "status",
    "stage": "association",
-   "stage_gap": false
+   "stage_gap": false,
+   "update": null
   },
   {
    "biz_type": "주택정비형 재개발",
@@ -14004,7 +14509,8 @@
    "sintong": [],
    "source": "status",
    "stage": "association",
-   "stage_gap": false
+   "stage_gap": false,
+   "update": null
   },
   {
    "biz_type": "주택정비형 재개발",
@@ -14035,7 +14541,8 @@
    "sintong": [],
    "source": "status",
    "stage": "designated",
-   "stage_gap": false
+   "stage_gap": false,
+   "update": null
   },
   {
    "biz_type": "주택정비형 재개발",
@@ -14071,7 +14578,8 @@
    ],
    "source": "status",
    "stage": "designated",
-   "stage_gap": false
+   "stage_gap": false,
+   "update": null
   },
   {
    "biz_type": "주택정비형 재개발",
@@ -14107,7 +14615,8 @@
    ],
    "source": "status",
    "stage": "designated",
-   "stage_gap": false
+   "stage_gap": false,
+   "update": null
   },
   {
    "biz_type": "주택정비형 재개발",
@@ -14145,7 +14654,8 @@
    ],
    "source": "status",
    "stage": "association",
-   "stage_gap": false
+   "stage_gap": false,
+   "update": null
   },
   {
    "biz_type": "주택정비형 재개발",
@@ -14183,7 +14693,8 @@
    ],
    "source": "status",
    "stage": "association",
-   "stage_gap": false
+   "stage_gap": false,
+   "update": null
   },
   {
    "biz_type": "주택정비형 재개발",
@@ -14221,7 +14732,8 @@
    ],
    "source": "status",
    "stage": "association",
-   "stage_gap": false
+   "stage_gap": false,
+   "update": null
   },
   {
    "biz_type": "주택정비형 재개발",
@@ -14260,7 +14772,8 @@
    ],
    "source": "status",
    "stage": "association",
-   "stage_gap": false
+   "stage_gap": false,
+   "update": null
   },
   {
    "biz_type": "주택정비형 재개발",
@@ -14297,7 +14810,8 @@
    ],
    "source": "status",
    "stage": "committee",
-   "stage_gap": false
+   "stage_gap": false,
+   "update": null
   },
   {
    "biz_type": "주택정비형 재개발",
@@ -14334,7 +14848,8 @@
    ],
    "source": "status",
    "stage": "committee",
-   "stage_gap": false
+   "stage_gap": false,
+   "update": null
   },
   {
    "biz_type": "주택정비형 재개발",
@@ -14371,7 +14886,8 @@
    ],
    "source": "status",
    "stage": "committee",
-   "stage_gap": false
+   "stage_gap": false,
+   "update": null
   },
   {
    "biz_type": "주택정비형 재개발",
@@ -14410,7 +14926,8 @@
    ],
    "source": "status",
    "stage": "association",
-   "stage_gap": false
+   "stage_gap": false,
+   "update": null
   },
   {
    "biz_type": "주택정비형 재개발",
@@ -14447,7 +14964,8 @@
    ],
    "source": "status",
    "stage": "committee",
-   "stage_gap": false
+   "stage_gap": false,
+   "update": null
   },
   {
    "biz_type": "주택정비형 재개발",
@@ -14484,7 +15002,8 @@
    ],
    "source": "status",
    "stage": "designated",
-   "stage_gap": false
+   "stage_gap": false,
+   "update": null
   },
   {
    "biz_type": "주택정비형 재개발",
@@ -14522,7 +15041,8 @@
    ],
    "source": "status",
    "stage": "association",
-   "stage_gap": false
+   "stage_gap": false,
+   "update": null
   },
   {
    "biz_type": "주택정비형 재개발",
@@ -14560,7 +15080,8 @@
    ],
    "source": "status",
    "stage": "association",
-   "stage_gap": false
+   "stage_gap": false,
+   "update": null
   },
   {
    "biz_type": "주택정비형 재개발",
@@ -14597,7 +15118,8 @@
    ],
    "source": "status",
    "stage": "association",
-   "stage_gap": false
+   "stage_gap": false,
+   "update": null
   },
   {
    "biz_type": "주택정비형 재개발",
@@ -14636,7 +15158,8 @@
    ],
    "source": "status",
    "stage": "design_review",
-   "stage_gap": false
+   "stage_gap": false,
+   "update": null
   },
   {
    "biz_type": "주택정비형 재개발",
@@ -14674,7 +15197,8 @@
    ],
    "source": "status",
    "stage": "association",
-   "stage_gap": false
+   "stage_gap": false,
+   "update": null
   },
   {
    "biz_type": "주택정비형 재개발",
@@ -14712,7 +15236,8 @@
    ],
    "source": "status",
    "stage": "committee",
-   "stage_gap": false
+   "stage_gap": false,
+   "update": null
   },
   {
    "biz_type": "주택정비형 재개발",
@@ -14748,7 +15273,8 @@
    ],
    "source": "status",
    "stage": "designated",
-   "stage_gap": false
+   "stage_gap": false,
+   "update": null
   },
   {
    "biz_type": "주택정비형 재개발",
@@ -14787,7 +15313,8 @@
    ],
    "source": "status",
    "stage": "association",
-   "stage_gap": false
+   "stage_gap": false,
+   "update": null
   },
   {
    "biz_type": "주택정비형 재개발",
@@ -14824,7 +15351,8 @@
    ],
    "source": "status",
    "stage": "association",
-   "stage_gap": false
+   "stage_gap": false,
+   "update": null
   },
   {
    "biz_type": "도시정비형 재개발",
@@ -14857,7 +15385,8 @@
    "sintong": [],
    "source": "status",
    "stage": "association",
-   "stage_gap": false
+   "stage_gap": false,
+   "update": null
   },
   {
    "biz_type": "주택정비형 재개발",
@@ -14890,7 +15419,8 @@
    "sintong": [],
    "source": "status",
    "stage": "association",
-   "stage_gap": false
+   "stage_gap": false,
+   "update": null
   },
   {
    "biz_type": "주택정비형 재개발",
@@ -14923,7 +15453,8 @@
    "sintong": [],
    "source": "status",
    "stage": "association",
-   "stage_gap": false
+   "stage_gap": false,
+   "update": null
   },
   {
    "biz_type": "주택정비형 재개발",
@@ -14955,7 +15486,8 @@
    "sintong": [],
    "source": "status",
    "stage": "association",
-   "stage_gap": false
+   "stage_gap": false,
+   "update": null
   },
   {
    "biz_type": "주택정비형 재개발",
@@ -14989,7 +15521,8 @@
    "sintong": [],
    "source": "status",
    "stage": "association",
-   "stage_gap": false
+   "stage_gap": false,
+   "update": null
   },
   {
    "biz_type": "주택정비형 재개발",
@@ -15021,7 +15554,8 @@
    "sintong": [],
    "source": "status",
    "stage": "association",
-   "stage_gap": false
+   "stage_gap": false,
+   "update": null
   },
   {
    "biz_type": "주택정비형 재개발",
@@ -15053,7 +15587,8 @@
    "sintong": [],
    "source": "status",
    "stage": "association",
-   "stage_gap": false
+   "stage_gap": false,
+   "update": null
   },
   {
    "biz_type": "주택정비형 재개발",
@@ -15086,7 +15621,8 @@
    "sintong": [],
    "source": "status",
    "stage": "association",
-   "stage_gap": false
+   "stage_gap": false,
+   "update": null
   },
   {
    "biz_type": "주택정비형 재개발",
@@ -15121,7 +15657,8 @@
    "sintong": [],
    "source": "status",
    "stage": "project",
-   "stage_gap": false
+   "stage_gap": false,
+   "update": null
   },
   {
    "biz_type": "주택정비형 재개발",
@@ -15154,7 +15691,8 @@
    "sintong": [],
    "source": "status",
    "stage": "association",
-   "stage_gap": false
+   "stage_gap": false,
+   "update": null
   },
   {
    "biz_type": "주택정비형 재개발",
@@ -15186,7 +15724,8 @@
    "sintong": [],
    "source": "status",
    "stage": "association",
-   "stage_gap": false
+   "stage_gap": false,
+   "update": null
   },
   {
    "biz_type": "주택정비형 재개발",
@@ -15224,7 +15763,8 @@
    ],
    "source": "status",
    "stage": "committee",
-   "stage_gap": false
+   "stage_gap": false,
+   "update": null
   },
   {
    "biz_type": "주택정비형 재개발",
@@ -15261,7 +15801,8 @@
    ],
    "source": "status",
    "stage": "association",
-   "stage_gap": false
+   "stage_gap": false,
+   "update": null
   },
   {
    "biz_type": "주택정비형 재개발",
@@ -15293,7 +15834,8 @@
    "sintong": [],
    "source": "status",
    "stage": "association",
-   "stage_gap": false
+   "stage_gap": false,
+   "update": null
   },
   {
    "biz_type": "주택정비형 재개발",
@@ -15325,7 +15867,8 @@
    "sintong": [],
    "source": "status",
    "stage": "association",
-   "stage_gap": false
+   "stage_gap": false,
+   "update": null
   },
   {
    "biz_type": "주택정비형 재개발",
@@ -15357,7 +15900,8 @@
    "sintong": [],
    "source": "status",
    "stage": "association",
-   "stage_gap": false
+   "stage_gap": false,
+   "update": null
   },
   {
    "biz_type": "주택정비형 재개발",
@@ -15388,7 +15932,8 @@
    "sintong": [],
    "source": "status",
    "stage": "designated",
-   "stage_gap": false
+   "stage_gap": false,
+   "update": null
   },
   {
    "biz_type": "공동주택재건축",
@@ -15424,7 +15969,8 @@
    "sintong": [],
    "source": "status",
    "stage": "project",
-   "stage_gap": false
+   "stage_gap": false,
+   "update": null
   },
   {
    "biz_type": "아파트지구재건축",
@@ -15460,7 +16006,8 @@
    "sintong": [],
    "source": "status",
    "stage": "project",
-   "stage_gap": false
+   "stage_gap": false,
+   "update": null
   },
   {
    "biz_type": "단독주택재건축",
@@ -15496,7 +16043,8 @@
    "sintong": [],
    "source": "status",
    "stage": "project",
-   "stage_gap": false
+   "stage_gap": false,
+   "update": null
   },
   {
    "biz_type": "도시정비형 재개발",
@@ -15536,7 +16084,8 @@
    "sintong": [],
    "source": "status",
    "stage": "construction",
-   "stage_gap": false
+   "stage_gap": false,
+   "update": null
   },
   {
    "biz_type": "주택정비형 재개발",
@@ -15573,7 +16122,8 @@
    ],
    "source": "status",
    "stage": "committee",
-   "stage_gap": false
+   "stage_gap": false,
+   "update": null
   },
   {
    "biz_type": "아파트지구재건축",
@@ -15615,7 +16165,8 @@
    "sintong": [],
    "source": "status",
    "stage": "construction",
-   "stage_gap": false
+   "stage_gap": false,
+   "update": null
   },
   {
    "biz_type": "주택정비형 재개발",
@@ -15652,7 +16203,8 @@
    ],
    "source": "status",
    "stage": "committee",
-   "stage_gap": false
+   "stage_gap": false,
+   "update": null
   },
   {
    "biz_type": "도시정비형 재개발",
@@ -15689,7 +16241,8 @@
    "sintong": [],
    "source": "status",
    "stage": "disposal",
-   "stage_gap": false
+   "stage_gap": false,
+   "update": null
   },
   {
    "biz_type": "도시정비형 재개발",
@@ -15721,7 +16274,8 @@
    "sintong": [],
    "source": "status",
    "stage": "designated",
-   "stage_gap": false
+   "stage_gap": false,
+   "update": null
   },
   {
    "biz_type": "도시정비형 재개발",
@@ -15754,7 +16308,8 @@
    "sintong": [],
    "source": "status",
    "stage": "design_review",
-   "stage_gap": false
+   "stage_gap": false,
+   "update": null
   },
   {
    "biz_type": "도시정비형 재개발",
@@ -15789,7 +16344,8 @@
    "sintong": [],
    "source": "status",
    "stage": "design_review",
-   "stage_gap": false
+   "stage_gap": false,
+   "update": null
   },
   {
    "biz_type": "도시정비형 재개발",
@@ -15828,7 +16384,8 @@
    "sintong": [],
    "source": "status",
    "stage": "construction",
-   "stage_gap": false
+   "stage_gap": false,
+   "update": null
   },
   {
    "biz_type": "주택정비형 재개발",
@@ -15865,7 +16422,8 @@
    ],
    "source": "status",
    "stage": "association",
-   "stage_gap": false
+   "stage_gap": false,
+   "update": null
   },
   {
    "biz_type": "공동주택재건축",
@@ -15897,7 +16455,8 @@
    "sintong": [],
    "source": "status",
    "stage": "committee",
-   "stage_gap": false
+   "stage_gap": false,
+   "update": null
   },
   {
    "biz_type": "공동주택재건축",
@@ -15934,7 +16493,8 @@
    ],
    "source": "status",
    "stage": "committee",
-   "stage_gap": false
+   "stage_gap": false,
+   "update": null
   },
   {
    "biz_type": "공동주택재건축",
@@ -15966,7 +16526,8 @@
    "sintong": [],
    "source": "status",
    "stage": "designated",
-   "stage_gap": false
+   "stage_gap": false,
+   "update": null
   },
   {
    "biz_type": "공동주택재건축",
@@ -16000,7 +16561,8 @@
    "sintong": [],
    "source": "status",
    "stage": "association",
-   "stage_gap": false
+   "stage_gap": false,
+   "update": null
   },
   {
    "biz_type": "공동주택재건축",
@@ -16039,7 +16601,8 @@
    ],
    "source": "status",
    "stage": "design_review",
-   "stage_gap": false
+   "stage_gap": false,
+   "update": null
   },
   {
    "biz_type": "공동주택재건축",
@@ -16073,7 +16636,8 @@
    "sintong": [],
    "source": "status",
    "stage": "design_review",
-   "stage_gap": false
+   "stage_gap": false,
+   "update": null
   },
   {
    "biz_type": "단독주택재건축",
@@ -16108,7 +16672,8 @@
    "sintong": [],
    "source": "status",
    "stage": "design_review",
-   "stage_gap": false
+   "stage_gap": false,
+   "update": null
   },
   {
    "biz_type": "공동주택재건축",
@@ -16142,7 +16707,8 @@
    "sintong": [],
    "source": "status",
    "stage": "association",
-   "stage_gap": false
+   "stage_gap": false,
+   "update": null
   },
   {
    "biz_type": "공동주택재건축",
@@ -16176,7 +16742,8 @@
    "sintong": [],
    "source": "status",
    "stage": "association",
-   "stage_gap": false
+   "stage_gap": false,
+   "update": null
   },
   {
    "biz_type": "공동주택재건축",
@@ -16214,7 +16781,8 @@
    ],
    "source": "status",
    "stage": "committee",
-   "stage_gap": false
+   "stage_gap": false,
+   "update": null
   },
   {
    "biz_type": "도시정비형 재개발",
@@ -16242,7 +16810,8 @@
    "sintong": [],
    "source": "status",
    "stage": "designated",
-   "stage_gap": false
+   "stage_gap": false,
+   "update": null
   },
   {
    "biz_type": "공동주택재건축",
@@ -16278,7 +16847,8 @@
    ],
    "source": "status",
    "stage": "designated",
-   "stage_gap": false
+   "stage_gap": false,
+   "update": null
   },
   {
    "biz_type": "공동주택재건축",
@@ -16315,7 +16885,8 @@
    ],
    "source": "status",
    "stage": "association",
-   "stage_gap": false
+   "stage_gap": false,
+   "update": null
   },
   {
    "biz_type": "공동주택재건축",
@@ -16353,7 +16924,8 @@
    ],
    "source": "status",
    "stage": "association",
-   "stage_gap": false
+   "stage_gap": false,
+   "update": null
   },
   {
    "biz_type": "도시정비형 재개발",
@@ -16386,7 +16958,8 @@
    "sintong": [],
    "source": "status",
    "stage": "association",
-   "stage_gap": false
+   "stage_gap": false,
+   "update": null
   },
   {
    "biz_type": "도시정비형 재개발",
@@ -16422,7 +16995,8 @@
    ],
    "source": "status",
    "stage": "designated",
-   "stage_gap": false
+   "stage_gap": false,
+   "update": null
   },
   {
    "biz_type": "도시정비형 재개발",
@@ -16455,7 +17029,8 @@
    "sintong": [],
    "source": "status",
    "stage": "committee",
-   "stage_gap": false
+   "stage_gap": false,
+   "update": null
   },
   {
    "biz_type": "주택정비형 재개발",
@@ -16492,7 +17067,8 @@
    ],
    "source": "status",
    "stage": "association",
-   "stage_gap": false
+   "stage_gap": false,
+   "update": null
   },
   {
    "biz_type": "주택정비형 재개발",
@@ -16529,7 +17105,8 @@
    ],
    "source": "status",
    "stage": "association",
-   "stage_gap": false
+   "stage_gap": false,
+   "update": null
   },
   {
    "biz_type": "공동주택재건축",
@@ -16563,7 +17140,8 @@
    "sintong": [],
    "source": "status",
    "stage": "association",
-   "stage_gap": false
+   "stage_gap": false,
+   "update": null
   },
   {
    "biz_type": "공동주택재건축",
@@ -16594,7 +17172,8 @@
    "sintong": [],
    "source": "status",
    "stage": "committee",
-   "stage_gap": false
+   "stage_gap": false,
+   "update": null
   },
   {
    "biz_type": "공동주택재건축",
@@ -16631,7 +17210,8 @@
    ],
    "source": "status",
    "stage": "committee",
-   "stage_gap": false
+   "stage_gap": false,
+   "update": null
   },
   {
    "biz_type": "주택정비형 재개발",
@@ -16669,7 +17249,8 @@
    ],
    "source": "status",
    "stage": "association",
-   "stage_gap": false
+   "stage_gap": false,
+   "update": null
   },
   {
    "biz_type": "주택정비형 재개발",
@@ -16706,7 +17287,8 @@
    ],
    "source": "status",
    "stage": "committee",
-   "stage_gap": false
+   "stage_gap": false,
+   "update": null
   },
   {
    "biz_type": "주택정비형 재개발",
@@ -16744,7 +17326,8 @@
    ],
    "source": "status",
    "stage": "design_review",
-   "stage_gap": false
+   "stage_gap": false,
+   "update": null
   },
   {
    "biz_type": "주택정비형 재개발",
@@ -16781,7 +17364,8 @@
    ],
    "source": "status",
    "stage": "committee",
-   "stage_gap": false
+   "stage_gap": false,
+   "update": null
   },
   {
    "biz_type": "주택정비형 재개발",
@@ -16818,7 +17402,8 @@
    ],
    "source": "status",
    "stage": "committee",
-   "stage_gap": false
+   "stage_gap": false,
+   "update": null
   },
   {
    "biz_type": "주택정비형 재개발",
@@ -16849,7 +17434,8 @@
    "sintong": [],
    "source": "status",
    "stage": "designated",
-   "stage_gap": false
+   "stage_gap": false,
+   "update": null
   },
   {
    "biz_type": "주택정비형 재개발",
@@ -16886,7 +17472,8 @@
    ],
    "source": "status",
    "stage": "committee",
-   "stage_gap": false
+   "stage_gap": false,
+   "update": null
   },
   {
    "biz_type": "주택정비형 재개발",
@@ -16922,7 +17509,8 @@
    ],
    "source": "status",
    "stage": "designated",
-   "stage_gap": false
+   "stage_gap": false,
+   "update": null
   },
   {
    "biz_type": "주택정비형 재개발",
@@ -16959,7 +17547,8 @@
    ],
    "source": "status",
    "stage": "association",
-   "stage_gap": false
+   "stage_gap": false,
+   "update": null
   },
   {
    "biz_type": "주택정비형 재개발",
@@ -16995,7 +17584,8 @@
    ],
    "source": "status",
    "stage": "designated",
-   "stage_gap": false
+   "stage_gap": false,
+   "update": null
   },
   {
    "biz_type": "주택정비형 재개발",
@@ -17031,7 +17621,8 @@
    ],
    "source": "status",
    "stage": "designated",
-   "stage_gap": false
+   "stage_gap": false,
+   "update": null
   },
   {
    "biz_type": "주택정비형 재개발",
@@ -17068,7 +17659,8 @@
    ],
    "source": "status",
    "stage": "association",
-   "stage_gap": false
+   "stage_gap": false,
+   "update": null
   },
   {
    "biz_type": "도시정비형 재개발",
@@ -17104,7 +17696,8 @@
    "sintong": [],
    "source": "status",
    "stage": "disposal",
-   "stage_gap": false
+   "stage_gap": false,
+   "update": null
   },
   {
    "biz_type": "공동주택재건축",
@@ -17141,7 +17734,8 @@
    ],
    "source": "status",
    "stage": "designated",
-   "stage_gap": false
+   "stage_gap": false,
+   "update": null
   },
   {
    "biz_type": "주택정비형 재개발",
@@ -17178,7 +17772,8 @@
    ],
    "source": "status",
    "stage": "committee",
-   "stage_gap": false
+   "stage_gap": false,
+   "update": null
   },
   {
    "biz_type": "도시정비형 재개발",
@@ -17209,7 +17804,8 @@
    "sintong": [],
    "source": "status",
    "stage": "committee",
-   "stage_gap": false
+   "stage_gap": false,
+   "update": null
   },
   {
    "biz_type": "주택정비형 재개발",
@@ -17246,7 +17842,8 @@
    ],
    "source": "status",
    "stage": "committee",
-   "stage_gap": false
+   "stage_gap": false,
+   "update": null
   },
   {
    "biz_type": "공동주택재건축",
@@ -17282,7 +17879,8 @@
    ],
    "source": "status",
    "stage": "designated",
-   "stage_gap": false
+   "stage_gap": false,
+   "update": null
   },
   {
    "biz_type": "공동주택재건축",
@@ -17313,7 +17911,8 @@
    "sintong": [],
    "source": "status",
    "stage": "committee",
-   "stage_gap": false
+   "stage_gap": false,
+   "update": null
   },
   {
    "biz_type": "공동주택재건축",
@@ -17349,7 +17948,8 @@
    ],
    "source": "status",
    "stage": "committee",
-   "stage_gap": false
+   "stage_gap": false,
+   "update": null
   },
   {
    "biz_type": "공동주택재건축",
@@ -17386,7 +17986,8 @@
    ],
    "source": "status",
    "stage": "committee",
-   "stage_gap": false
+   "stage_gap": false,
+   "update": null
   },
   {
    "biz_type": "도시정비형 재개발",
@@ -17420,7 +18021,8 @@
    "sintong": [],
    "source": "status",
    "stage": "project",
-   "stage_gap": false
+   "stage_gap": false,
+   "update": null
   },
   {
    "biz_type": "공동주택재건축",
@@ -17456,7 +18058,8 @@
    ],
    "source": "status",
    "stage": "committee",
-   "stage_gap": false
+   "stage_gap": false,
+   "update": null
   },
   {
    "biz_type": "공동주택재건축",
@@ -17492,7 +18095,8 @@
    ],
    "source": "status",
    "stage": "committee",
-   "stage_gap": false
+   "stage_gap": false,
+   "update": null
   },
   {
    "biz_type": "도시정비형 재개발",
@@ -17525,7 +18129,8 @@
    "sintong": [],
    "source": "status",
    "stage": "committee",
-   "stage_gap": false
+   "stage_gap": false,
+   "update": null
   },
   {
    "biz_type": "주택정비형 재개발",
@@ -17558,7 +18163,8 @@
    "sintong": [],
    "source": "status",
    "stage": "association",
-   "stage_gap": false
+   "stage_gap": false,
+   "update": null
   },
   {
    "biz_type": "도시정비형 재개발",
@@ -17593,7 +18199,8 @@
    "sintong": [],
    "source": "status",
    "stage": "design_review",
-   "stage_gap": false
+   "stage_gap": false,
+   "update": null
   },
   {
    "biz_type": "도시정비형 재개발",
@@ -17635,7 +18242,8 @@
    "sintong": [],
    "source": "status",
    "stage": "construction",
-   "stage_gap": false
+   "stage_gap": false,
+   "update": null
   },
   {
    "biz_type": "도시정비형 재개발",
@@ -17674,7 +18282,8 @@
    "sintong": [],
    "source": "status",
    "stage": "construction",
-   "stage_gap": false
+   "stage_gap": false,
+   "update": null
   },
   {
    "biz_type": "도시정비형 재개발",
@@ -17716,7 +18325,8 @@
    "sintong": [],
    "source": "status",
    "stage": "construction",
-   "stage_gap": false
+   "stage_gap": false,
+   "update": null
   },
   {
    "biz_type": "도시정비형 재개발",
@@ -17758,7 +18368,8 @@
    "sintong": [],
    "source": "status",
    "stage": "construction",
-   "stage_gap": false
+   "stage_gap": false,
+   "update": null
   },
   {
    "biz_type": "도시정비형 재개발",
@@ -17800,7 +18411,8 @@
    "sintong": [],
    "source": "status",
    "stage": "construction",
-   "stage_gap": false
+   "stage_gap": false,
+   "update": null
   },
   {
    "biz_type": "도시정비형 재개발",
@@ -17837,7 +18449,8 @@
    "sintong": [],
    "source": "status",
    "stage": "disposal",
-   "stage_gap": false
+   "stage_gap": false,
+   "update": null
   },
   {
    "biz_type": "공동주택재건축",
@@ -17874,7 +18487,8 @@
    ],
    "source": "status",
    "stage": "committee",
-   "stage_gap": false
+   "stage_gap": false,
+   "update": null
   },
   {
    "biz_type": "주택정비형 재개발",
@@ -17908,7 +18522,8 @@
    "sintong": [],
    "source": "status",
    "stage": "association",
-   "stage_gap": false
+   "stage_gap": false,
+   "update": null
   },
   {
    "biz_type": "주택정비형 재개발",
@@ -17946,7 +18561,14 @@
    ],
    "source": "status",
    "stage": "committee",
-   "stage_gap": false
+   "stage_gap": false,
+   "update": {
+    "checked_on": "2026-12-04",
+    "date": "2026-12-04",
+    "record_id": "2026-12-04-01",
+    "source_url": "https://www.sdm.go.kr/news/news/masscom.do?mode=view&sdmBoardSeq=318394",
+    "stage": "association"
+   }
   },
   {
    "biz_type": "도시정비형 재개발",
@@ -17977,7 +18599,8 @@
    "sintong": [],
    "source": "status",
    "stage": "designated",
-   "stage_gap": false
+   "stage_gap": false,
+   "update": null
   },
   {
    "biz_type": "도시정비형 재개발",
@@ -18013,7 +18636,8 @@
    "sintong": [],
    "source": "status",
    "stage": "project",
-   "stage_gap": false
+   "stage_gap": false,
+   "update": null
   },
   {
    "biz_type": "주택정비형 재개발",
@@ -18050,7 +18674,8 @@
    ],
    "source": "status",
    "stage": "association",
-   "stage_gap": false
+   "stage_gap": false,
+   "update": null
   },
   {
    "biz_type": "주택정비형 재개발",
@@ -18087,7 +18712,8 @@
    ],
    "source": "status",
    "stage": "committee",
-   "stage_gap": false
+   "stage_gap": false,
+   "update": null
   },
   {
    "biz_type": "도시정비형 재개발",
@@ -18120,7 +18746,8 @@
    "sintong": [],
    "source": "status",
    "stage": "committee",
-   "stage_gap": false
+   "stage_gap": false,
+   "update": null
   },
   {
    "biz_type": "주택정비형 재개발",
@@ -18157,7 +18784,8 @@
    ],
    "source": "status",
    "stage": "committee",
-   "stage_gap": false
+   "stage_gap": false,
+   "update": null
   },
   {
    "biz_type": "공동주택재건축",
@@ -18188,7 +18816,8 @@
    "sintong": [],
    "source": "status",
    "stage": "designated",
-   "stage_gap": false
+   "stage_gap": false,
+   "update": null
   },
   {
    "biz_type": "도시정비형 재개발",
@@ -18230,7 +18859,8 @@
    "sintong": [],
    "source": "status",
    "stage": "construction",
-   "stage_gap": false
+   "stage_gap": false,
+   "update": null
   },
   {
    "biz_type": "도시정비형 재개발",
@@ -18266,7 +18896,8 @@
    "sintong": [],
    "source": "status",
    "stage": "project",
-   "stage_gap": false
+   "stage_gap": false,
+   "update": null
   },
   {
    "biz_type": "도시정비형 재개발",
@@ -18306,7 +18937,8 @@
    "sintong": [],
    "source": "status",
    "stage": "construction",
-   "stage_gap": false
+   "stage_gap": false,
+   "update": null
   },
   {
    "biz_type": "도시정비형 재개발",
@@ -18343,7 +18975,8 @@
    "sintong": [],
    "source": "status",
    "stage": "disposal",
-   "stage_gap": false
+   "stage_gap": false,
+   "update": null
   },
   {
    "biz_type": "주택정비형 재개발",
@@ -18382,7 +19015,8 @@
    "sintong": [],
    "source": "status",
    "stage": "disposal",
-   "stage_gap": false
+   "stage_gap": false,
+   "update": null
   },
   {
    "biz_type": "주택정비형 재개발",
@@ -18423,7 +19057,8 @@
    "sintong": [],
    "source": "status",
    "stage": "disposal",
-   "stage_gap": false
+   "stage_gap": false,
+   "update": null
   },
   {
    "biz_type": "주택정비형 재개발",
@@ -18459,7 +19094,8 @@
    "sintong": [],
    "source": "status",
    "stage": "project",
-   "stage_gap": false
+   "stage_gap": false,
+   "update": null
   },
   {
    "biz_type": "주택정비형 재개발",
@@ -18495,7 +19131,8 @@
    "sintong": [],
    "source": "status",
    "stage": "project",
-   "stage_gap": false
+   "stage_gap": false,
+   "update": null
   },
   {
    "biz_type": "주택정비형 재개발",
@@ -18528,7 +19165,8 @@
    "sintong": [],
    "source": "status",
    "stage": "association",
-   "stage_gap": false
+   "stage_gap": false,
+   "update": null
   },
   {
    "biz_type": "주택정비형 재개발",
@@ -18565,7 +19203,8 @@
    ],
    "source": "status",
    "stage": "association",
-   "stage_gap": false
+   "stage_gap": false,
+   "update": null
   },
   {
    "biz_type": "주택정비형 재개발",
@@ -18602,7 +19241,8 @@
    ],
    "source": "status",
    "stage": "committee",
-   "stage_gap": false
+   "stage_gap": false,
+   "update": null
   },
   {
    "biz_type": "공동주택재건축",
@@ -18633,7 +19273,8 @@
    "sintong": [],
    "source": "status",
    "stage": "committee",
-   "stage_gap": false
+   "stage_gap": false,
+   "update": null
   },
   {
    "biz_type": "단독주택재건축",
@@ -18666,7 +19307,8 @@
    "sintong": [],
    "source": "status",
    "stage": "association",
-   "stage_gap": false
+   "stage_gap": false,
+   "update": null
   },
   {
    "biz_type": "도시정비형 재개발",
@@ -18702,7 +19344,8 @@
    "sintong": [],
    "source": "status",
    "stage": "project",
-   "stage_gap": false
+   "stage_gap": false,
+   "update": null
   },
   {
    "biz_type": "도시정비형 재개발",
@@ -18742,7 +19385,8 @@
    "sintong": [],
    "source": "status",
    "stage": "disposal",
-   "stage_gap": false
+   "stage_gap": false,
+   "update": null
   },
   {
    "biz_type": "도시정비형 재개발",
@@ -18784,7 +19428,8 @@
    "sintong": [],
    "source": "status",
    "stage": "construction",
-   "stage_gap": false
+   "stage_gap": false,
+   "update": null
   },
   {
    "biz_type": "도시정비형 재개발",
@@ -18824,7 +19469,8 @@
    "sintong": [],
    "source": "status",
    "stage": "construction",
-   "stage_gap": false
+   "stage_gap": false,
+   "update": null
   },
   {
    "biz_type": "도시정비형 재개발",
@@ -18866,7 +19512,8 @@
    "sintong": [],
    "source": "status",
    "stage": "construction",
-   "stage_gap": false
+   "stage_gap": false,
+   "update": null
   },
   {
    "biz_type": "도시정비형 재개발",
@@ -18898,7 +19545,8 @@
    "sintong": [],
    "source": "status",
    "stage": "designated",
-   "stage_gap": false
+   "stage_gap": false,
+   "update": null
   },
   {
    "biz_type": "도시정비형 재개발",
@@ -18931,7 +19579,8 @@
    "sintong": [],
    "source": "status",
    "stage": "design_review",
-   "stage_gap": false
+   "stage_gap": false,
+   "update": null
   },
   {
    "biz_type": "도시정비형 재개발",
@@ -18968,7 +19617,8 @@
    "sintong": [],
    "source": "status",
    "stage": "disposal",
-   "stage_gap": false
+   "stage_gap": false,
+   "update": null
   },
   {
    "biz_type": "도시정비형 재개발",
@@ -19008,7 +19658,8 @@
    "sintong": [],
    "source": "status",
    "stage": "disposal",
-   "stage_gap": false
+   "stage_gap": false,
+   "update": null
   },
   {
    "biz_type": "도시정비형 재개발",
@@ -19049,7 +19700,8 @@
    "sintong": [],
    "source": "status",
    "stage": "construction",
-   "stage_gap": false
+   "stage_gap": false,
+   "update": null
   },
   {
    "biz_type": "도시정비형 재개발",
@@ -19083,7 +19735,8 @@
    "sintong": [],
    "source": "status",
    "stage": "project",
-   "stage_gap": false
+   "stage_gap": false,
+   "update": null
   },
   {
    "biz_type": "도시정비형 재개발",
@@ -19115,7 +19768,8 @@
    "sintong": [],
    "source": "status",
    "stage": "designated",
-   "stage_gap": false
+   "stage_gap": false,
+   "update": null
   },
   {
    "biz_type": "도시정비형 재개발",
@@ -19151,7 +19805,8 @@
    "sintong": [],
    "source": "status",
    "stage": "disposal",
-   "stage_gap": false
+   "stage_gap": false,
+   "update": null
   },
   {
    "biz_type": "도시정비형 재개발",
@@ -19183,7 +19838,8 @@
    "sintong": [],
    "source": "status",
    "stage": "designated",
-   "stage_gap": false
+   "stage_gap": false,
+   "update": null
   },
   {
    "biz_type": "도시정비형 재개발",
@@ -19220,7 +19876,8 @@
    "sintong": [],
    "source": "status",
    "stage": "disposal",
-   "stage_gap": false
+   "stage_gap": false,
+   "update": null
   },
   {
    "biz_type": "공동주택재건축",
@@ -19252,7 +19909,8 @@
    "sintong": [],
    "source": "status",
    "stage": "designated",
-   "stage_gap": false
+   "stage_gap": false,
+   "update": null
   },
   {
    "biz_type": "도시정비형 재개발",
@@ -19285,7 +19943,8 @@
    "sintong": [],
    "source": "status",
    "stage": "association",
-   "stage_gap": false
+   "stage_gap": false,
+   "update": null
   },
   {
    "biz_type": "주택정비형 재개발",
@@ -19321,7 +19980,8 @@
    ],
    "source": "status",
    "stage": "designated",
-   "stage_gap": false
+   "stage_gap": false,
+   "update": null
   },
   {
    "biz_type": "주택정비형 재개발",
@@ -19357,7 +20017,8 @@
    ],
    "source": "status",
    "stage": "designated",
-   "stage_gap": false
+   "stage_gap": false,
+   "update": null
   },
   {
    "biz_type": "도시정비형 재개발",
@@ -19391,7 +20052,8 @@
    "sintong": [],
    "source": "status",
    "stage": "project",
-   "stage_gap": false
+   "stage_gap": false,
+   "update": null
   },
   {
    "biz_type": "주택정비형 재개발",
@@ -19428,7 +20090,8 @@
    ],
    "source": "status",
    "stage": "committee",
-   "stage_gap": false
+   "stage_gap": false,
+   "update": null
   },
   {
    "biz_type": "도시정비형 재개발",
@@ -19460,7 +20123,8 @@
    "sintong": [],
    "source": "status",
    "stage": "designated",
-   "stage_gap": false
+   "stage_gap": false,
+   "update": null
   },
   {
    "biz_type": "주택정비형 재개발",
@@ -19498,7 +20162,8 @@
    ],
    "source": "status",
    "stage": "association",
-   "stage_gap": false
+   "stage_gap": false,
+   "update": null
   },
   {
    "biz_type": "주택정비형 재개발",
@@ -19535,7 +20200,8 @@
    ],
    "source": "status",
    "stage": "committee",
-   "stage_gap": false
+   "stage_gap": false,
+   "update": null
   },
   {
    "biz_type": "주택정비형 재개발",
@@ -19571,7 +20237,8 @@
    ],
    "source": "status",
    "stage": "designated",
-   "stage_gap": false
+   "stage_gap": false,
+   "update": null
   },
   {
    "biz_type": "도시정비형 재개발",
@@ -19605,7 +20272,8 @@
    "sintong": [],
    "source": "status",
    "stage": "association",
-   "stage_gap": false
+   "stage_gap": false,
+   "update": null
   },
   {
    "biz_type": "도시정비형 재개발",
@@ -19637,7 +20305,8 @@
    "sintong": [],
    "source": "status",
    "stage": "designated",
-   "stage_gap": false
+   "stage_gap": false,
+   "update": null
   },
   {
    "biz_type": "도시정비형 재개발",
@@ -19669,7 +20338,8 @@
    "sintong": [],
    "source": "status",
    "stage": "designated",
-   "stage_gap": false
+   "stage_gap": false,
+   "update": null
   },
   {
    "biz_type": "도시정비형 재개발",
@@ -19701,7 +20371,8 @@
    "sintong": [],
    "source": "status",
    "stage": "designated",
-   "stage_gap": true
+   "stage_gap": true,
+   "update": null
   },
   {
    "biz_type": "공동주택재건축",
@@ -19732,7 +20403,8 @@
    "sintong": [],
    "source": "status",
    "stage": "committee",
-   "stage_gap": false
+   "stage_gap": false,
+   "update": null
   },
   {
    "biz_type": "주택정비형 재개발",
@@ -19768,7 +20440,8 @@
    ],
    "source": "status",
    "stage": "designated",
-   "stage_gap": false
+   "stage_gap": false,
+   "update": null
   },
   {
    "biz_type": "주택정비형 재개발",
@@ -19804,7 +20477,8 @@
    ],
    "source": "status",
    "stage": "committee",
-   "stage_gap": false
+   "stage_gap": false,
+   "update": null
   },
   {
    "biz_type": "도시정비형 재개발",
@@ -19837,7 +20511,8 @@
    "sintong": [],
    "source": "status",
    "stage": "design_review",
-   "stage_gap": false
+   "stage_gap": false,
+   "update": null
   },
   {
    "biz_type": "주택정비형 재개발",
@@ -19873,7 +20548,8 @@
    ],
    "source": "status",
    "stage": "designated",
-   "stage_gap": false
+   "stage_gap": false,
+   "update": null
   },
   {
    "biz_type": "주택정비형 재개발",
@@ -19909,7 +20585,8 @@
    ],
    "source": "status",
    "stage": "designated",
-   "stage_gap": false
+   "stage_gap": false,
+   "update": null
   },
   {
    "biz_type": "주택정비형 재개발",
@@ -19949,7 +20626,8 @@
    ],
    "source": "status",
    "stage": "designated",
-   "stage_gap": false
+   "stage_gap": false,
+   "update": null
   },
   {
    "biz_type": "주택정비형 재개발",
@@ -19985,7 +20663,8 @@
    ],
    "source": "status",
    "stage": "designated",
-   "stage_gap": false
+   "stage_gap": false,
+   "update": null
   },
   {
    "biz_type": "도시정비형 재개발",
@@ -20020,7 +20699,8 @@
    "sintong": [],
    "source": "status",
    "stage": "project",
-   "stage_gap": false
+   "stage_gap": false,
+   "update": null
   },
   {
    "biz_type": "도시정비형 재개발",
@@ -20052,7 +20732,8 @@
    "sintong": [],
    "source": "status",
    "stage": "committee",
-   "stage_gap": true
+   "stage_gap": true,
+   "update": null
   },
   {
    "biz_type": "공동주택재건축",
@@ -20091,7 +20772,8 @@
    ],
    "source": "status",
    "stage": "design_review",
-   "stage_gap": false
+   "stage_gap": false,
+   "update": null
   },
   {
    "biz_type": "도시정비형 재개발",
@@ -20123,7 +20805,8 @@
    "sintong": [],
    "source": "status",
    "stage": "committee",
-   "stage_gap": false
+   "stage_gap": false,
+   "update": null
   },
   {
    "biz_type": "도시정비형 재개발",
@@ -20158,7 +20841,8 @@
    "sintong": [],
    "source": "status",
    "stage": "disposal",
-   "stage_gap": false
+   "stage_gap": false,
+   "update": null
   },
   {
    "biz_type": "도시정비형 재개발",
@@ -20193,7 +20877,8 @@
    "sintong": [],
    "source": "status",
    "stage": "disposal",
-   "stage_gap": false
+   "stage_gap": false,
+   "update": null
   },
   {
    "biz_type": "도시정비형 재개발",
@@ -20226,7 +20911,8 @@
    "sintong": [],
    "source": "status",
    "stage": "committee",
-   "stage_gap": false
+   "stage_gap": false,
+   "update": null
   },
   {
    "biz_type": "공동주택재건축",
@@ -20257,7 +20943,8 @@
    "sintong": [],
    "source": "status",
    "stage": "committee",
-   "stage_gap": false
+   "stage_gap": false,
+   "update": null
   },
   {
    "biz_type": "공동주택재건축",
@@ -20294,7 +20981,8 @@
    ],
    "source": "status",
    "stage": "designated",
-   "stage_gap": false
+   "stage_gap": false,
+   "update": null
   },
   {
    "biz_type": "공동주택재건축",
@@ -20333,7 +21021,8 @@
    ],
    "source": "status",
    "stage": "association",
-   "stage_gap": false
+   "stage_gap": false,
+   "update": null
   },
   {
    "biz_type": "공동주택재건축",
@@ -20372,7 +21061,8 @@
    ],
    "source": "status",
    "stage": "association",
-   "stage_gap": false
+   "stage_gap": false,
+   "update": null
   },
   {
    "biz_type": "공동주택재건축",
@@ -20410,7 +21100,8 @@
    ],
    "source": "status",
    "stage": "association",
-   "stage_gap": false
+   "stage_gap": false,
+   "update": null
   },
   {
    "biz_type": "공동주택재건축",
@@ -20448,7 +21139,8 @@
    ],
    "source": "status",
    "stage": "association",
-   "stage_gap": false
+   "stage_gap": false,
+   "update": null
   },
   {
    "biz_type": "도시정비형 재개발",
@@ -20482,7 +21174,8 @@
    "sintong": [],
    "source": "status",
    "stage": "association",
-   "stage_gap": false
+   "stage_gap": false,
+   "update": null
   },
   {
    "biz_type": "공동주택재건축",
@@ -20521,7 +21214,8 @@
    ],
    "source": "status",
    "stage": "association",
-   "stage_gap": false
+   "stage_gap": false,
+   "update": null
   },
   {
    "biz_type": "공동주택재건축",
@@ -20559,7 +21253,8 @@
    ],
    "source": "status",
    "stage": "committee",
-   "stage_gap": false
+   "stage_gap": false,
+   "update": null
   },
   {
    "biz_type": "도시정비형 재개발",
@@ -20593,7 +21288,8 @@
    "sintong": [],
    "source": "status",
    "stage": "project",
-   "stage_gap": false
+   "stage_gap": false,
+   "update": null
   },
   {
    "biz_type": "도시정비형 재개발",
@@ -20626,7 +21322,8 @@
    "sintong": [],
    "source": "status",
    "stage": "design_review",
-   "stage_gap": false
+   "stage_gap": false,
+   "update": null
   },
   {
    "biz_type": "도시정비형 재개발",
@@ -20658,7 +21355,8 @@
    "sintong": [],
    "source": "status",
    "stage": "designated",
-   "stage_gap": false
+   "stage_gap": false,
+   "update": null
   },
   {
    "biz_type": "도시정비형 재개발",
@@ -20693,7 +21391,8 @@
    "sintong": [],
    "source": "status",
    "stage": "disposal",
-   "stage_gap": false
+   "stage_gap": false,
+   "update": null
   },
   {
    "biz_type": "도시정비형 재개발",
@@ -20724,7 +21423,14 @@
    "sintong": [],
    "source": "status",
    "stage": "designated",
-   "stage_gap": false
+   "stage_gap": false,
+   "update": {
+    "checked_on": "2026-12-04",
+    "date": "2026-11-12",
+    "record_id": "2026-12-04-05",
+    "source_url": "https://www.sdm.go.kr/news/news/masscom.do?mode=view&sdmBoardSeq=318394",
+    "stage": "association"
+   }
   },
   {
    "biz_type": "주택정비형 재개발",
@@ -20760,7 +21466,8 @@
    ],
    "source": "status",
    "stage": "designated",
-   "stage_gap": false
+   "stage_gap": false,
+   "update": null
   },
   {
    "biz_type": "공동주택재건축",
@@ -20798,7 +21505,8 @@
    ],
    "source": "status",
    "stage": "association",
-   "stage_gap": false
+   "stage_gap": false,
+   "update": null
   },
   {
    "biz_type": "공동주택재건축",
@@ -20836,7 +21544,8 @@
    ],
    "source": "status",
    "stage": "association",
-   "stage_gap": false
+   "stage_gap": false,
+   "update": null
   },
   {
    "biz_type": "공동주택재건축",
@@ -20874,7 +21583,8 @@
    ],
    "source": "status",
    "stage": "association",
-   "stage_gap": false
+   "stage_gap": false,
+   "update": null
   },
   {
    "biz_type": "공동주택재건축",
@@ -20911,7 +21621,8 @@
    ],
    "source": "status",
    "stage": "association",
-   "stage_gap": false
+   "stage_gap": false,
+   "update": null
   },
   {
    "biz_type": "공동주택재건축",
@@ -20950,7 +21661,8 @@
    ],
    "source": "status",
    "stage": "association",
-   "stage_gap": false
+   "stage_gap": false,
+   "update": null
   },
   {
    "biz_type": "주택정비형 재개발",
@@ -20983,7 +21695,8 @@
    "sintong": [],
    "source": "status",
    "stage": "association",
-   "stage_gap": false
+   "stage_gap": false,
+   "update": null
   },
   {
    "biz_type": "주택정비형 재개발",
@@ -21014,7 +21727,8 @@
    "sintong": [],
    "source": "status",
    "stage": "designated",
-   "stage_gap": false
+   "stage_gap": false,
+   "update": null
   },
   {
    "biz_type": "공동주택재건축",
@@ -21052,7 +21766,8 @@
    ],
    "source": "status",
    "stage": "association",
-   "stage_gap": false
+   "stage_gap": false,
+   "update": null
   },
   {
    "biz_type": "공동주택재건축",
@@ -21090,7 +21805,8 @@
    ],
    "source": "status",
    "stage": "association",
-   "stage_gap": false
+   "stage_gap": false,
+   "update": null
   },
   {
    "biz_type": "공동주택재건축",
@@ -21128,7 +21844,8 @@
    ],
    "source": "status",
    "stage": "association",
-   "stage_gap": false
+   "stage_gap": false,
+   "update": null
   },
   {
    "biz_type": "공동주택재건축",
@@ -21166,7 +21883,8 @@
    ],
    "source": "status",
    "stage": "committee",
-   "stage_gap": false
+   "stage_gap": false,
+   "update": null
   },
   {
    "biz_type": "도시정비형 재개발",
@@ -21199,7 +21917,8 @@
    "sintong": [],
    "source": "status",
    "stage": "design_review",
-   "stage_gap": false
+   "stage_gap": false,
+   "update": null
   },
   {
    "biz_type": "도시정비형 재개발",
@@ -21232,7 +21951,8 @@
    "sintong": [],
    "source": "status",
    "stage": "association",
-   "stage_gap": false
+   "stage_gap": false,
+   "update": null
   },
   {
    "biz_type": "주택정비형 재개발",
@@ -21269,7 +21989,8 @@
    ],
    "source": "status",
    "stage": "committee",
-   "stage_gap": false
+   "stage_gap": false,
+   "update": null
   },
   {
    "biz_type": "공동주택재건축",
@@ -21305,7 +22026,8 @@
    ],
    "source": "status",
    "stage": "committee",
-   "stage_gap": false
+   "stage_gap": false,
+   "update": null
   },
   {
    "biz_type": "도시정비형 재개발",
@@ -21337,7 +22059,8 @@
    "sintong": [],
    "source": "status",
    "stage": "committee",
-   "stage_gap": false
+   "stage_gap": false,
+   "update": null
   },
   {
    "biz_type": "도시정비형 재개발",
@@ -21368,7 +22091,8 @@
    "sintong": [],
    "source": "status",
    "stage": "designated",
-   "stage_gap": false
+   "stage_gap": false,
+   "update": null
   },
   {
    "biz_type": "도시정비형 재개발",
@@ -21400,7 +22124,8 @@
    "sintong": [],
    "source": "status",
    "stage": "designated",
-   "stage_gap": false
+   "stage_gap": false,
+   "update": null
   },
   {
    "biz_type": "주택정비형 재개발",
@@ -21432,7 +22157,8 @@
    "sintong": [],
    "source": "status",
    "stage": "committee",
-   "stage_gap": false
+   "stage_gap": false,
+   "update": null
   },
   {
    "biz_type": "도시정비형 재개발",
@@ -21465,7 +22191,8 @@
    "sintong": [],
    "source": "status",
    "stage": "committee",
-   "stage_gap": false
+   "stage_gap": false,
+   "update": null
   },
   {
    "biz_type": "도시정비형 재개발",
@@ -21496,7 +22223,8 @@
    "sintong": [],
    "source": "status",
    "stage": "designated",
-   "stage_gap": false
+   "stage_gap": false,
+   "update": null
   },
   {
    "biz_type": "공동주택재건축",
@@ -21532,7 +22260,8 @@
    ],
    "source": "status",
    "stage": "designated",
-   "stage_gap": false
+   "stage_gap": false,
+   "update": null
   }
  ]
 }

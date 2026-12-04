@@ -16,10 +16,10 @@
   },
   "conflicts": 0,
   "excel_rows": 496,
-  "excel_zones": 496,
+  "excel_zones": 495,
   "excluded_completed": 10,
   "geo": {
-   "boundary": 696,
+   "boundary": 695,
    "building": 12,
    "dong_center": 2,
    "none": 1
@@ -27,9 +27,9 @@
   "matched": {
    "alias": 13,
    "lot": 6,
-   "name": 462
+   "name": 461
   },
-  "matched_total": 481,
+  "matched_total": 480,
   "merged_sintong": 127,
   "stage_gap": 3,
   "unmatched": {
@@ -88,6 +88,170 @@
    "sgg": "동대문구"
   }
  ],
+ "items": {
+  "news": {
+   "items": 10,
+   "leads": 33,
+   "rejected": {
+    "domain": 18,
+    "zone": 1
+   }
+  },
+  "rejected_zone_samples": [
+   {
+    "name": "도곡삼호아파트(래미안 레벤투스)",
+    "sgg": "강남구",
+    "type": "news"
+   },
+   {
+    "name": "[🏠정비사업] 서울 중랑구 망우동 509번지 일대 모아타운 관리계획 승인 고시! 최고 25층·450세대 대변신 집중 분석",
+    "sgg": null,
+    "type": "video"
+   },
+   {
+    "name": "모아타운 통과한 곳과 백지화된 곳의 차이 | ‘확정’이라던 자양2동 681, 심의 99일 뒤 취소",
+    "sgg": null,
+    "type": "video"
+   },
+   {
+    "name": "구로동 모아타운 총정리, 3,066세대 대변신… 시공사 선정 경쟁은 어디까지 왔을까?",
+    "sgg": null,
+    "type": "video"
+   },
+   {
+    "name": "잠실동329번지 모아타운, SH 현장지원단 운영시작! 2035년 준공 가능할까?",
+    "sgg": null,
+    "type": "video"
+   },
+   {
+    "name": "강동구 둔촌동 모아타운 총정리, 포레온 옆 빌라촌의 반전, 2031년 입주 가능할까?",
+    "sgg": null,
+    "type": "video"
+   },
+   {
+    "name": "광장동 모아타운 총정리｜264-1 일대, 착공은 언제?",
+    "sgg": null,
+    "type": "video"
+   },
+   {
+    "name": "송파구 풍납동 모아타운 총정리, 930세대 계획에 남은 고비는?",
+    "sgg": null,
+    "type": "video"
+   },
+   {
+    "name": "서대문구 홍제동 모아타운 총정리, 883세대 조합설립인가 후 입주까지 얼마나 남았을까?",
+    "sgg": null,
+    "type": "video"
+   },
+   {
+    "name": "서울시, 재개발 신통기획 후보지 6곳 추가 선정 [서울]",
+    "sgg": null,
+    "type": "video"
+   },
+   {
+    "name": "지금 주목해야 할 서울 신속통합기획 재개발 후보지 6곳: 독산, 대림, 쌍문, 천호, 대조, 용두동 부동산 뉴스 정보",
+    "sgg": null,
+    "type": "video"
+   },
+   {
+    "name": "모아타운 vs 신속통합기획, 뭐가 다를까? 동의율·최소면적·기간 한 번에 비교 (2026.11.30 개정판)",
+    "sgg": null,
+    "type": "video"
+   },
+   {
+    "name": "구청장이 재개발 심의까지? 국회에 올라온 법안에 서울시는 \"철회하라\"",
+    "sgg": null,
+    "type": "video"
+   },
+   {
+    "name": "서울 재개발 6곳, 정비구역 지정(안) 주민 공람 | 우리가 브리핑",
+    "sgg": null,
+    "type": "video"
+   },
+   {
+    "name": "모아타운 17곳 무더기 취소! 지금 '여기' 사면 실패, '이 구역'은 4.5년 만에 초고속 착공합니다",
+    "sgg": null,
+    "type": "video"
+   },
+   {
+    "name": "신통기획 5년, 약 5년 걸리던 정비구역 지정이 2년 안팎으로 줄어든 이유 | 우리가 브리핑",
+    "sgg": null,
+    "type": "video"
+   },
+   {
+    "name": "\"재개발 된대!\" 언제부터 진짜? 정비구역 지정 고시 다음 날부터 달라지는 3가지 (재개발·재건축 시리즈 5편)",
+    "sgg": null,
+    "type": "video"
+   },
+   {
+    "name": "서울 재건축은 사업시행인가를 받아야 시공사를 뽑을 수 있다? | 우리가 팩트체크",
+    "sgg": null,
+    "type": "video"
+   },
+   {
+    "name": "재개발 새 아파트까지 몇 년? 평균 8년 9개월! 전체 계단 지도 한 장으로 끝 (재개발·재건축 시리즈 4편)",
+    "sgg": null,
+    "type": "video"
+   },
+   {
+    "name": "[7가지 예외 · 재건축 조합원 지위양도] \"인가 났다길래 샀는데 조합원 아니래요?\" 조합설립인가·관리처분인가",
+    "sgg": null,
+    "type": "video"
+   },
+   {
+    "name": "서울 재개발·재건축 358곳, 우리 동네는 어디까지 왔나｜여의도·목동·잠실·노량진·한남·장위",
+    "sgg": null,
+    "type": "video"
+   },
+   {
+    "name": "[정비사업: 서울 가로주택] 중랑구 면목본동1구역 가로주택정비사업 조합설립인가 확정 고시! 약 3,175평 본격 정비 & 행위제한 총정리",
+    "sgg": null,
+    "type": "video"
+   },
+   {
+    "name": "서대문구 재개발 총정리, 마포구 상승세는 서대문구로 이어집니다.",
+    "sgg": null,
+    "type": "video"
+   },
+   {
+    "name": "홍제동 신통기획 재개발｜2,520세대 30층인데 아직 시작 전?",
+    "sgg": null,
+    "type": "video"
+   },
+   {
+    "name": "이런 재개발 구역 투자 조심하세요! 실패하는 구역의 3가지 특징",
+    "sgg": null,
+    "type": "video"
+   },
+   {
+    "name": "서대문구, 완충구역 경계 조정 서울시에 요구 [서울]",
+    "sgg": null,
+    "type": "video"
+   },
+   {
+    "name": "서울 집 함부로 팔면 안된다. 특급 라인타기! 5년 뒤 상승지역 총정리(재개발 큰 판 벌어집니다)",
+    "sgg": null,
+    "type": "video"
+   },
+   {
+    "name": "온라인총회·전자투표 비용, 서울시가 지원 | 우리가 브리핑",
+    "sgg": null,
+    "type": "video"
+   },
+   {
+    "name": "[북아현 재개발] 같은 해 인가받은 두 구역, 관리처분은 2010년과 2026년이었다",
+    "sgg": null,
+    "type": "video"
+   }
+  ],
+  "videos": {
+   "found": 29,
+   "items": 1,
+   "rejected": {
+    "zone": 28
+   }
+  }
+ },
  "merged_sintong": [
   {
    "into": [
@@ -2013,5 +2177,116 @@
    "reason": "no_candidate",
    "sgg": "동작구"
   }
- ]
+ ],
+ "verify": {
+  "absorbed": [
+   {
+    "official_stage": "committee",
+    "record_id": "2026-12-04-02",
+    "stage": "committee",
+    "zone_id": "x2439"
+   },
+   {
+    "official_stage": "committee",
+    "record_id": "2026-12-04-03",
+    "stage": "designated",
+    "zone_id": "x2439"
+   }
+  ],
+  "completed_confirmed": [
+   {
+    "date": "2026-10-26",
+    "name": "도곡삼호",
+    "record_id": "2026-12-04-12",
+    "zone_id": "x1016"
+   }
+  ],
+  "updates": [
+   {
+    "date": "2026-11-19",
+    "from": "selected",
+    "name": "불광미성",
+    "record_id": "2026-12-04-13",
+    "to": "designated",
+    "zone_id": "b11000UQ120PS202407010944"
+   },
+   {
+    "date": "2026-10-15",
+    "from": "planned",
+    "name": "올림픽훼미리타운",
+    "record_id": "2026-12-04-14",
+    "to": "designated",
+    "zone_id": "b11000UQ120PS202411014526"
+   },
+   {
+    "date": "2026-10-15",
+    "from": "planned",
+    "name": "상계보람",
+    "record_id": "2026-12-04-15",
+    "to": "designated",
+    "zone_id": "b11000UQ120PS202502050004"
+   },
+   {
+    "date": "2026-10-15",
+    "from": "project",
+    "name": "개포주공6,7단지",
+    "record_id": "2026-12-04-11",
+    "to": "disposal",
+    "zone_id": "x1009"
+   },
+   {
+    "date": "2026-11-23",
+    "from": "disposal",
+    "name": "홍제3",
+    "record_id": "2026-12-04-06",
+    "to": "construction",
+    "zone_id": "x1215"
+   },
+   {
+    "date": "2026-11-19",
+    "from": "design_review",
+    "name": "길음5",
+    "record_id": "2026-12-04-08",
+    "to": "project",
+    "zone_id": "x1258"
+   },
+   {
+    "date": "2026-10-22",
+    "from": "association",
+    "name": "여의도공작아파트",
+    "record_id": "2026-12-04-09",
+    "to": "project",
+    "zone_id": "x1803"
+   },
+   {
+    "date": "2026-10-15",
+    "from": "design_review",
+    "name": "여의도시범아파트",
+    "record_id": "2026-12-04-10",
+    "to": "project",
+    "zone_id": "x1822"
+   },
+   {
+    "date": "2026-12-04",
+    "from": "committee",
+    "name": "홍제4",
+    "record_id": "2026-12-04-01",
+    "to": "association",
+    "zone_id": "x2439"
+   },
+   {
+    "date": "2026-11-12",
+    "from": "designated",
+    "name": "북아현4",
+    "record_id": "2026-12-04-05",
+    "to": "association",
+    "zone_id": "x2777"
+   }
+  ],
+  "verdict_counts": {
+   "confirmed": 14,
+   "conflict": 0,
+   "pending": 1
+  }
+ }
 }

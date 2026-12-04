@@ -28,12 +28,27 @@ SCOPE_SCLAS: Final = {
 }
 # 경계 자료의 추진 단계 코드 → 단계 (재개발·재건축 단계는 zones.STAGES 와 같은 이름)
 PROPEL_STAGE: Final = {
-    "PP0101": "selected", "PP0102": "selected", "PP0103": "planned", "PP0104": "on_hold",  # 신속통합기획
-    "PP0201": "proposed", "PP0202": "proposed", "PP0203": "proposed", "PP0204": "designated",
-    "PP0205": "committee", "PP0206": "association", "PP0207": "design_review", "PP0208": "project",
-    "PP0209": "disposal", "PP0210": "construction", "PP0211": "completed",  # 재개발·재건축
-    "PP0401": "planning", "PP0402": "selected", "PP0403": "notified", "PP0404": "planning",
-    "PP0405": "planning", "PP0406": "notified",  # 모아타운
+    "PP0101": "selected",
+    "PP0102": "selected",
+    "PP0103": "planned",
+    "PP0104": "on_hold",  # 신속통합기획
+    "PP0201": "proposed",
+    "PP0202": "proposed",
+    "PP0203": "proposed",
+    "PP0204": "designated",
+    "PP0205": "committee",
+    "PP0206": "association",
+    "PP0207": "design_review",
+    "PP0208": "project",
+    "PP0209": "disposal",
+    "PP0210": "construction",
+    "PP0211": "completed",  # 재개발·재건축
+    "PP0401": "planning",
+    "PP0402": "selected",
+    "PP0403": "notified",
+    "PP0404": "planning",
+    "PP0405": "planning",
+    "PP0406": "notified",  # 모아타운
     # 다른 사업군의 코드가 붙은 경우 — 뜻을 확인한 것만 하나씩 적는다(2026-12-04, SPEC §1.2 v0.2.1).
     # 중곡2구역 역세권 장기전세주택 재개발사업: 유형은 재개발(도시정비형), 단계는 역세권 장기전세 「사전검토」
     # → 구역지정 전이므로 「입안 중」.

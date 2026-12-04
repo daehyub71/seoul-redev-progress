@@ -130,11 +130,13 @@ def test_real_geojson_size_after_simplify(scope_polygons: list) -> None:
     features = []
     for poly in scope_polygons:
         rings = simplify_rings(poly.rings, tolerance_m=5.0)
-        features.append({
-            "type": "Feature",
-            "properties": {"pid": poly.pid, "kind": poly.kind, "stage": poly.stage},
-            "geometry": {"type": "Polygon", "coordinates": [[list(p) for p in r] for r in rings]},
-        })
+        features.append(
+            {
+                "type": "Feature",
+                "properties": {"pid": poly.pid, "kind": poly.kind, "stage": poly.stage},
+                "geometry": {"type": "Polygon", "coordinates": [[list(p) for p in r] for r in rings]},
+            }
+        )
     collection = {"type": "FeatureCollection", "features": features}
     text = json.dumps(collection, ensure_ascii=False, separators=(",", ":"))
     assert len(text.encode("utf-8")) <= 600_000
@@ -210,7 +212,8 @@ def test_real_build_has_all_496_excel_zones(built: dict[str, object]) -> None:
     out = built["outputs"]
     assert isinstance(out, Outputs)
     excel = [d for d in out.zones_doc["zones"] if d["source"] == "status"]
-    assert len(excel) == 496
+    removed = out.report["verify"]["completed_confirmed"]
+    assert len(excel) + len(removed) == 496
     assert {d["id"] for d in excel} == {f"x{d['id'][1:]}" for d in excel}
 
 
@@ -300,8 +303,13 @@ def test_real_build_sintong_merged_into_partner(built: dict[str, object]) -> Non
     by_id = {d["id"]: d for d in docs}
     merged = out.report["merged_sintong"]
     counts = out.report["counts"]
-    alias_sintong = sum(1 for d in docs if d["source"] == "status" and d["match"] == "alias"
-                        and any(e["pid"] == d["pid"] for e in d["sintong"]))
+    alias_sintong = sum(
+        1
+        for d in docs
+        if d["source"] == "status"
+        and d["match"] == "alias"
+        and any(e["pid"] == d["pid"] for e in d["sintong"])
+    )
     # 신통 231 = 경계만 + 합침 + 엑셀 구역에 직접 맞춤
     assert counts["boundary_only"]["sintong"] + len(merged) + alias_sintong == 231
     assert len(merged) >= 120
@@ -323,3 +331,87 @@ def test_real_build_main_stops_without_geocoder(monkeypatch: pytest.MonkeyPatch,
     assert build.main(["--out", str(tmp_path)]) == 2
     assert not (tmp_path / "zones.json").exists()
     assert build.main(["--out", str(tmp_path), "--allow-no-geocoder"]) == 0
+
+
+# ---- T3: 소식 · 영상 파일럿 원문 (research/*-pilot-2026-12-04.*, 저장소에 들어 있다) ----
+
+PILOT_NEWS = Path(__file__).resolve().parent.parent / "research" / "news-pilot-2026-12-04.md"
+PILOT_YOUTUBE = Path(__file__).resolve().parent.parent / "research" / "youtube-pilot-2026-12-04.json"
+DATA_ZONES = Path(__file__).resolve().parent.parent / "data" / "zones.json"
+
+
+@pytest.fixture(scope="module")
+def pilot_zones() -> list[dict[str, object]]:
+    if not DATA_ZONES.exists() or not PILOT_NEWS.exists():
+        pytest.skip("데이터 또는 파일럿 원문 없음")
+    doc = json.loads(DATA_ZONES.read_text(encoding="utf-8"))
+    return list(doc["zones"])
+
+
+@pytest.fixture(scope="module")
+def pilot_leads() -> list[object]:
+    from pipeline.items import parse_news_markdown
+
+    if not PILOT_NEWS.exists():
+        pytest.skip(f"파일럿 원문 없음: {PILOT_NEWS}")
+    return list(parse_news_markdown(PILOT_NEWS.read_text(encoding="utf-8"), PILOT_NEWS.name))
+
+
+def test_pilot_news_reads_at_least_25_leads(pilot_leads: list[object]) -> None:
+    assert len(pilot_leads) >= 25
+
+
+def test_pilot_key_leads_resolve_to_one_zone(
+    pilot_leads: list[object], pilot_zones: list[dict[str, object]]
+) -> None:
+    from pipeline.items import resolve_zone
+
+    wanted = {
+        "하월곡1구역": "하월곡1",
+        "북아현4재정비촉진구역": "북아현4",
+        "홍제3구역": "홍제3",
+        "불광미성아파트": "불광미성",
+    }
+    for prefix, label in wanted.items():
+        lead = next(lead for lead in pilot_leads if lead.zone_name.startswith(prefix))  # type: ignore[attr-defined]
+        zid = resolve_zone(lead.zone_name, lead.sgg, pilot_zones)  # type: ignore[attr-defined]
+        print(f"{label} -> {zid}")
+        assert zid is not None, label
+
+
+def test_pilot_hongje4_sintong_name_does_not_resolve_to_x2439(
+    pilot_leads: list[object], pilot_zones: list[dict[str, object]]
+) -> None:
+    from pipeline.items import resolve_zone
+
+    lead = next(lead for lead in pilot_leads if lead.zone_name.startswith("홍제동 9-81"))  # type: ignore[attr-defined]
+    assert resolve_zone(lead.zone_name, lead.sgg, pilot_zones) != "x2439"  # type: ignore[attr-defined]
+
+
+def test_pilot_hongje4_name_resolves_to_x2439(
+    pilot_leads: list[object], pilot_zones: list[dict[str, object]]
+) -> None:
+    from pipeline.items import resolve_zone
+
+    lead = next(lead for lead in pilot_leads if lead.zone_name.startswith("홍제4구역"))  # type: ignore[attr-defined]
+    assert resolve_zone(lead.zone_name, lead.sgg, pilot_zones) == "x2439"  # type: ignore[attr-defined]
+
+
+def test_pilot_hongje_video_not_attached_to_x2439(pilot_zones: list[dict[str, object]]) -> None:
+    from pipeline.items import video_zone
+
+    if not PILOT_YOUTUBE.exists():
+        pytest.skip("파일럿 영상 원문 없음")
+    doc = json.loads(PILOT_YOUTUBE.read_text(encoding="utf-8"))
+    target = "홍제동 신통기획 재개발｜2,520세대 30층인데 아직 시작 전?"
+    videos = [
+        v for result in doc["results"].values() for v in result.get("videos", []) if v["title"] == target
+    ]
+    assert videos, "파일럿 영상이 바뀌었다"
+    assert video_zone(videos[0]["title"], videos[0].get("description", ""), pilot_zones) != "x2439"
+
+
+def test_pilot_jaegebal_link_is_rejected_as_domain() -> None:
+    from pipeline.items import host_allowed
+
+    assert host_allowed("https://jaegebal.com/gnotices/seoul-gs-2026-644") is False

@@ -93,7 +93,7 @@ def _dbf_rows(data: bytes) -> list[tuple[bool, dict[str, str]]]:
             break
         if pos + 32 > len(data):
             raise ShpError("DBF 필드 머리글이 잘렸다")
-        name = data[pos:pos + 11].split(b"\0")[0].decode("ascii", errors="replace")
+        name = data[pos : pos + 11].split(b"\0")[0].decode("ascii", errors="replace")
         fields.append((name, data[pos + 16]))
         pos += 32
     if header_len + count * rec_len > len(data):
@@ -102,12 +102,12 @@ def _dbf_rows(data: bytes) -> list[tuple[bool, dict[str, str]]]:
     flags: list[bool] = []
     for i in range(count):
         base = header_len + i * rec_len
-        rec = data[base:base + rec_len]
+        rec = data[base : base + rec_len]
         flags.append(rec[:1] == b"*")
         cursor = 1
         row: list[bytes] = []
         for _name, length in fields:
-            row.append(rec[cursor:cursor + length])
+            row.append(rec[cursor : cursor + length])
             cursor += length
         raw_rows.append(row)
     enc = _decode_dbf_text(raw_rows)
@@ -202,6 +202,7 @@ def _read_polygon(data: bytes, start: int, end: int) -> tuple[tuple[tuple[float,
 
 # ---------------------------------------------------------------- 코드정의표
 
+
 def _norm(text: str) -> str:
     """머리글 비교용: 공백을 모두 뗀다."""
     return "".join(text.split())
@@ -271,6 +272,7 @@ def read_codebook(xlsx_path: Path) -> CodeBook:
 
 
 # ---------------------------------------------------------------- 묶음 zip
+
 
 def _real_name(info: zipfile.ZipInfo) -> str:
     """zip 안 이름을 실제 이름으로 되살린다(cp437 로 읽힌 cp949 바이트 → cp949)."""

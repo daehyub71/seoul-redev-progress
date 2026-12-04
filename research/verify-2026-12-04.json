@@ -1,0 +1,262 @@
+{
+ "checked_on": "2026-12-04",
+ "checker": "claude-main",
+ "records": [
+  {
+   "id": "2026-12-04-01",
+   "zone_id": "x2439",
+   "claim": "조합설립인가",
+   "stage": "association",
+   "date": "2026-12-04",
+   "households": 877,
+   "floors": 28,
+   "lead_urls": [
+    "https://biz.heraldcorp.com/article/10958813"
+   ],
+   "primary_url": "https://www.sdm.go.kr/news/news/masscom.do?mode=view&sdmBoardSeq=318394",
+   "verdict": "confirmed",
+   "note": "서대문구 보도자료(2026-12-04 08:27 등록): 홍제동 267-1 일대 홍제4구역 조합설립 12월 4일 인가, 동의율 84.49%(361명 중 305명), 지하 3층~최고 28층 877세대(임대 185).",
+   "checked_on": "2026-12-04",
+   "checker": "claude-main"
+  },
+  {
+   "id": "2026-12-04-02",
+   "zone_id": "x2439",
+   "claim": "조합설립 추진위원회 구성 승인",
+   "stage": "committee",
+   "date": "2025-12-19",
+   "households": null,
+   "floors": null,
+   "lead_urls": [
+    "https://biz.heraldcorp.com/article/10958813"
+   ],
+   "primary_url": "https://www.sdm.go.kr/news/notice/notice.do?mode=view&sdmBoardSeq=307786",
+   "verdict": "confirmed",
+   "note": "서대문구 고시 제2025-179호. 공식 엑셀 추진위 날짜와 같음(공식 자료가 이미 담음).",
+   "checked_on": "2026-12-04",
+   "checker": "claude-main"
+  },
+  {
+   "id": "2026-12-04-03",
+   "zone_id": "x2439",
+   "claim": "정비구역 지정 고시",
+   "stage": "designated",
+   "date": "2025-12-26",
+   "households": null,
+   "floors": null,
+   "lead_urls": [
+    "https://biz.heraldcorp.com/article/10958813"
+   ],
+   "primary_url": "https://www.sdm.go.kr/news/news/masscom.do?mode=view&sdmBoardSeq=318394",
+   "verdict": "confirmed",
+   "note": "서울시 고시 제2025-766호(M0에서 토지이음 대조). 구 보도자료에도 '같은 달 26일 정비구역으로 지정'. 공식 엑셀 구역지정일과 같음.",
+   "checked_on": "2026-12-04",
+   "checker": "claude-main"
+  },
+  {
+   "id": "2026-12-04-04",
+   "zone_id": "x2439",
+   "claim": "조합설립 동의서 징구 2026-07-09 → 창립총회 10-27 → 인가 신청 11-09",
+   "stage": null,
+   "date": "2026-11-09",
+   "households": null,
+   "floors": null,
+   "lead_urls": [
+    "https://biz.heraldcorp.com/article/10958813"
+   ],
+   "primary_url": "https://www.sdm.go.kr/news/news/masscom.do?mode=view&sdmBoardSeq=318394",
+   "verdict": "confirmed",
+   "note": "구 보도자료 본문에 세 날짜 모두 있음. 단계 변화가 아니라 경과라 stage 없음.",
+   "checked_on": "2026-12-04",
+   "checker": "claude-main"
+  },
+  {
+   "id": "2026-12-04-05",
+   "zone_id": "x2777",
+   "claim": "조합설립인가",
+   "stage": "association",
+   "date": "2026-11-12",
+   "households": null,
+   "floors": null,
+   "lead_urls": [
+    "https://www.mt.co.kr/amp/estate/2026/11/13/2026111313541880612"
+   ],
+   "primary_url": "https://www.sdm.go.kr/news/news/masscom.do?mode=view&sdmBoardSeq=318394",
+   "verdict": "confirmed",
+   "note": "서대문구 보도자료(홍제4, 2026-12-04) 본문: '지난 11월 12일 북아현4구역이 정비구역 지정 1년 4개월 만에 조합설립인가'. 세대수 · 층수(359세대 · 30층)는 1차 출처에 없어 넣지 않음. 공식 엑셀은 구역지정 단계(추진위 날짜 없음).",
+   "checked_on": "2026-12-04",
+   "checker": "claude-main"
+  },
+  {
+   "id": "2026-12-04-06",
+   "zone_id": "x1215",
+   "claim": "착공신고 수리",
+   "stage": "construction",
+   "date": "2026-11-23",
+   "households": null,
+   "floors": null,
+   "lead_urls": [
+    "https://www.yna.co.kr/view/AKR20261124071000004"
+   ],
+   "primary_url": "https://www.sdm.go.kr/news/news/masscom.do?mode=view&sdmBoardSeq=318394",
+   "verdict": "confirmed",
+   "note": "서대문구 보도자료(홍제4, 2026-12-04) 본문: '같은 달 23일에는 약 20년간 사업을 추진해 온 홍제3구역 재건축사업의 착공신고가 수리'. 홍제3(재촉) x2363 재개발과는 다른 구역 — 재건축이라 x1215.",
+   "checked_on": "2026-12-04",
+   "checker": "claude-main"
+  },
+  {
+   "id": "2026-12-04-07",
+   "zone_id": "x2078",
+   "claim": "조합설립인가",
+   "stage": "association",
+   "date": "2026-11-24",
+   "households": null,
+   "floors": null,
+   "lead_urls": [
+    "https://www.yna.co.kr/view/AKR20261126153400004?section=culture/all"
+   ],
+   "primary_url": null,
+   "verdict": "pending",
+   "note": "1차 출처 못 찾음. 재게시 사이트(성북구 고시 제2026-174호)는 1차 출처가 아님. 이 고시가 실릴 서울시 시보 11월 4주가 12-04 현재 없음 — 다음 주 다시 대조.",
+   "checked_on": "2026-12-04",
+   "checker": "claude-main"
+  },
+  {
+   "id": "2026-12-04-08",
+   "zone_id": "x1258",
+   "claim": "사업시행계획인가",
+   "stage": "project",
+   "date": "2026-11-19",
+   "households": null,
+   "floors": null,
+   "lead_urls": [
+    "https://www.yna.co.kr/amp/view/AKR20261113145600004",
+    "https://jaegebal.com/gnotices/sb-gz-2026-2931"
+   ],
+   "primary_url": "https://news.seoul.go.kr/citybuild/archives/544265",
+   "verdict": "confirmed",
+   "note": "서울시 시보 11월 3주(2026-11-24 등록): [성북구 고시 제2026-164호] 길음5재정비촉진구역 주택재개발사업 사업시행계획인가 고시. 날짜는 수집 쪽이 적은 고시일 — 시보 주차와 맞음, 고시문 원문 날짜는 미대조.",
+   "checked_on": "2026-12-04",
+   "checker": "claude-main"
+  },
+  {
+   "id": "2026-12-04-09",
+   "zone_id": "x1803",
+   "claim": "사업시행계획인가 고시",
+   "stage": "project",
+   "date": "2026-10-22",
+   "households": null,
+   "floors": null,
+   "lead_urls": [
+    "https://jaegebal.com/gnotices/ydp-gs-2026-169"
+   ],
+   "primary_url": "https://news.seoul.go.kr/citybuild/archives/543626",
+   "verdict": "confirmed",
+   "note": "서울시 시보 10월 4주: [영등포구 고시 제2026-169호] 여의도 공작아파트 재건축정비사업 사업시행계획인가 고시. 날짜는 주차까지만 대조.",
+   "checked_on": "2026-12-04",
+   "checker": "claude-main"
+  },
+  {
+   "id": "2026-12-04-10",
+   "zone_id": "x1822",
+   "claim": "사업시행계획인가 고시",
+   "stage": "project",
+   "date": "2026-10-15",
+   "households": null,
+   "floors": null,
+   "lead_urls": [
+    "https://jaegebal.com/gnotices/ydp-gs-2026-165"
+   ],
+   "primary_url": "https://news.seoul.go.kr/citybuild/archives/543191",
+   "verdict": "confirmed",
+   "note": "서울시 시보 10월 3주: [영등포구 고시 제2026-165호] 여의도 시범아파트 재건축정비사업 사업시행계획인가 고시. 날짜는 주차까지만 대조.",
+   "checked_on": "2026-12-04",
+   "checker": "claude-main"
+  },
+  {
+   "id": "2026-12-04-11",
+   "zone_id": "x1009",
+   "claim": "관리처분계획인가 고시",
+   "stage": "disposal",
+   "date": "2026-10-15",
+   "households": null,
+   "floors": null,
+   "lead_urls": [
+    "https://jaegebal.com/gnotices/gn-gs-2026-191?develop=2815&from=develop"
+   ],
+   "primary_url": "https://www.gangnam.go.kr/notice/view.do?mid=ID05_040&not_ancmt_mgt_no=65540",
+   "verdict": "confirmed",
+   "note": "강남구 고시 제2026-191호(2026-10-15) 개포주공6,7단지 재건축정비사업 관리처분계획인가 고시 — 고시 게시판 원문.",
+   "checked_on": "2026-12-04",
+   "checker": "claude-main"
+  },
+  {
+   "id": "2026-12-04-12",
+   "zone_id": "x1016",
+   "claim": "준공인가",
+   "stage": "completed",
+   "date": "2026-10-26",
+   "households": 308,
+   "floors": 18,
+   "lead_urls": [
+    "https://jaegebal.com/gnotices/gn-gs-2026-204"
+   ],
+   "primary_url": "https://www.gangnam.go.kr/board/B_000031/1075539/view.do?mid=ID01_0313",
+   "verdict": "confirmed",
+   "note": "강남구 보도자료: 도곡삼호아파트(래미안 레벤투스) 10월 26일 준공인가, 18층 · 308세대. 준공은 지도에서 뺀다(D13).",
+   "checked_on": "2026-12-04",
+   "checker": "claude-main"
+  },
+  {
+   "id": "2026-12-04-13",
+   "zone_id": "b11000UQ120PS202407010944",
+   "claim": "정비구역 지정 고시",
+   "stage": "designated",
+   "date": "2026-11-19",
+   "households": null,
+   "floors": null,
+   "lead_urls": [
+    "https://jaegebal.com/gnotices/seoul-gs-2026-644"
+   ],
+   "primary_url": "https://news.seoul.go.kr/citybuild/archives/544265",
+   "verdict": "confirmed",
+   "note": "서울시 시보 11월 3주: [서울특별시 고시 제2026-644호] 불광미성아파트 재건축사업 정비구역 지정 및 정비계획 결정. 경계 자료(9월 판)에는 신통 '선정' 도형만 있음. 날짜는 주차까지만 대조.",
+   "checked_on": "2026-12-04",
+   "checker": "claude-main"
+  },
+  {
+   "id": "2026-12-04-14",
+   "zone_id": "b11000UQ120PS202411014526",
+   "claim": "정비구역 지정 고시",
+   "stage": "designated",
+   "date": "2026-10-15",
+   "households": null,
+   "floors": null,
+   "lead_urls": [
+    "https://www.newspim.com/news/view/20261015001216"
+   ],
+   "primary_url": "https://news.seoul.go.kr/citybuild/archives/543191",
+   "verdict": "confirmed",
+   "note": "서울시 시보 10월 3주: [서울특별시 고시 제2026-567호] 올림픽훼밀리타운 재건축사업 정비계획 결정 및 정비구역 지정. 세대수 · 층수는 1차 출처에서 대조 안 함.",
+   "checked_on": "2026-12-04",
+   "checker": "claude-main"
+  },
+  {
+   "id": "2026-12-04-15",
+   "zone_id": "b11000UQ120PS202502050004",
+   "claim": "정비구역 지정 고시",
+   "stage": "designated",
+   "date": "2026-10-15",
+   "households": null,
+   "floors": null,
+   "lead_urls": [
+    "https://jaegebal.com/gnotices/seoul-gs-2026-570?develop=2688&from=develop"
+   ],
+   "primary_url": "https://news.seoul.go.kr/citybuild/archives/543191",
+   "verdict": "confirmed",
+   "note": "서울시 시보 10월 3주: [서울특별시 고시 제2026-570호] 상계보람아파트 재건축사업 정비구역 지정 및 정비계획 결정. 세대수 · 층수는 대조 안 함.",
+   "checked_on": "2026-12-04",
+   "checker": "claude-main"
+  }
+ ]
+}

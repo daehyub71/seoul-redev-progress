@@ -14,12 +14,13 @@ import json
 import sys
 from collections import Counter
 from collections.abc import Mapping, Sequence
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Any, Final
 
 from pipeline.boundary import PROPEL_STAGE, Polygon, centroid, contains, select_scope, simplify_rings
 from pipeline.fetch import DEFAULT_CACHE, VERSIONS_FILE
+from pipeline.items import build_items, host_allowed
 from pipeline.match import (
     DEFAULT_INDEX_PATH,
     LINK_KINDS,
@@ -33,6 +34,7 @@ from pipeline.match import (
     match_zones,
 )
 from pipeline.shp import load_bundle
+from pipeline.verify import apply_updates, is_primary_url, load_records
 from pipeline.xlsx import read_sheet
 from pipeline.zones import DATA_FIRST_ROW, STAGES, Zone, dump_json, parse_as_of, parse_zones
 
@@ -42,6 +44,8 @@ ALIASES_PATH: Final = ROOT / "data" / "aliases.json"
 ZONES_NAME: Final = "zones.json"
 GEOJSON_NAME: Final = "zones.geojson"
 REPORT_NAME: Final = "build_report.json"
+ITEMS_NAME: Final = "items.json"
+RESEARCH_DIR: Final = ROOT / "research"
 SIMPLIFY_M: Final = 5.0
 SIZE_LIMIT_BYTES: Final = 3 * 1024 * 1024
 # 서울 범위(검사 ②). 위도 · 경도.
@@ -66,6 +70,8 @@ class Outputs:
         report: data/build_report.json 문서.
         report_text: 그 본문.
         excel_rows: 엑셀 데이터 행 수(검사 ① 기준).
+        items_doc: data/items.json 문서(소식 · 영상 항목).
+        items_text: 그 본문(항목 문서를 만들지 않은 결과면 빈 문자열).
     """
 
     zones_doc: dict[str, Any]
@@ -75,6 +81,8 @@ class Outputs:
     report: dict[str, Any]
     report_text: str
     excel_rows: int
+    items_doc: dict[str, Any] = field(default_factory=dict)
+    items_text: str = ""
 
 
 def _load_json(path: Path) -> dict[str, Any]:
@@ -135,11 +143,7 @@ def polygon_geometry(rings: Sequence[Ring]) -> dict[str, Any]:
     standalone: list[list[list[list[float]]]] = []
     for h in hole_idx:
         probe = usable[h][0]
-        holders = [
-            o
-            for o in outer_idx
-            if contains((usable[o],), probe[0], probe[1])
-        ]
+        holders = [o for o in outer_idx if contains((usable[o],), probe[0], probe[1])]
         if holders:
             owner = min(holders, key=lambda o: abs(areas[o]))
             parts[owner].append(_close(usable[h]))
@@ -221,13 +225,19 @@ def _excel_doc(
     }
 
 
-def build_outputs(cache_dir: Path, link_threshold: float, aliases_path: Path = ALIASES_PATH) -> Outputs:
+def build_outputs(
+    cache_dir: Path,
+    link_threshold: float,
+    aliases_path: Path = ALIASES_PATH,
+    research_dir: Path = RESEARCH_DIR,
+) -> Outputs:
     """캐시 원본으로 세 파일의 내용을 만든다(쓰지 않는다).
 
     Args:
         cache_dir: 원본 캐시 폴더(versions.json 이 있어야 한다).
         link_threshold: 신통·모아타운 ↔ 재개발 연결 기준 겹침 비율.
         aliases_path: 수동 맞춤 파일.
+        research_dir: 연구 폴더(verify-*.json · news-*.md · youtube-*.json).
 
     Returns:
         Outputs.
@@ -255,11 +265,7 @@ def build_outputs(cache_dir: Path, link_threshold: float, aliases_path: Path = A
 
     matched_pids = set(result.pid_by_code.values())
     code_by_pid = {pid: code for code, pid in result.pid_by_code.items()}
-    kept = [
-        p
-        for p in polygons
-        if p.pid not in matched_pids and p.kind in (*TARGET_KINDS, *LINK_KINDS)
-    ]
+    kept = [p for p in polygons if p.pid not in matched_pids and p.kind in (*TARGET_KINDS, *LINK_KINDS)]
     kept = [p for p in kept if p.stage != "completed"]
     excluded = [
         p
@@ -334,6 +340,16 @@ def build_outputs(cache_dir: Path, link_threshold: float, aliases_path: Path = A
         doc["sintong"] = sorted(sintong_of.get(doc["id"], []), key=lambda e: e["pid"])
     docs.sort(key=lambda d: str(d["id"]))
 
+    # 팩트체크 반영: 확인된 단계 갱신(update) · 확인된 준공은 구역에서 뺀다(D13).
+    verify_records = load_records(research_dir, {str(d["id"]) for d in docs}, set(KNOWN_STAGES))
+    verify_report = apply_updates(docs, verify_records, as_of.isoformat())
+    kept_ids = {d["id"] for d in docs}
+    for doc in docs:
+        doc["linked"] = [x for x in doc["linked"] if x in kept_ids]
+    geo_sources = {k: v for k, v in geo_sources.items() if k in kept_ids}
+    items_doc, items_report = build_items(research_dir, docs, verify_records)
+    items_text = dump_json(items_doc)
+
     zones_doc: dict[str, Any] = {
         "official_as_of": as_of.isoformat(),
         "boundary_version": boundary_version,
@@ -363,6 +379,8 @@ def build_outputs(cache_dir: Path, link_threshold: float, aliases_path: Path = A
         boundary_version,
         poly_by_pid,
     )
+    report["verify"] = verify_report
+    report["items"] = items_report
     report_text = dump_json(report)
     return Outputs(
         zones_doc=zones_doc,
@@ -372,6 +390,8 @@ def build_outputs(cache_dir: Path, link_threshold: float, aliases_path: Path = A
         report=report,
         report_text=report_text,
         excel_rows=excel_rows,
+        items_doc=items_doc,
+        items_text=items_text,
     )
 
 
@@ -443,8 +463,12 @@ def check_outputs(outputs: Outputs, out_dir: Path) -> list[str]:
     excel_docs = [d for d in docs if d["source"] == "status"]
 
     # ① 엑셀 구역 수 == 엑셀 행 수
-    if len(excel_docs) != outputs.excel_rows:
-        failures.append(f"① 엑셀 구역 수 {len(excel_docs)} != 엑셀 행 수 {outputs.excel_rows}")
+    # 확인된 준공으로 빠진 구역(verify 보고서)은 더한다(D13).
+    removed = len(outputs.report.get("verify", {}).get("completed_confirmed", []))
+    if len(excel_docs) + removed != outputs.excel_rows:
+        failures.append(
+            f"① 엑셀 구역 수 {len(excel_docs)} + 준공 제외 {removed} != 엑셀 행 수 {outputs.excel_rows}"
+        )
     # ② 중심 좌표가 서울 범위 안
     for d in docs:
         c = d["center"]
@@ -480,6 +504,24 @@ def check_outputs(outputs: Outputs, out_dir: Path) -> list[str]:
     total = len(outputs.zones_text.encode("utf-8")) + len(outputs.geojson_text.encode("utf-8"))
     if total > SIZE_LIMIT_BYTES:
         failures.append(f"⑦ 두 파일 합 {total} 바이트 > {SIZE_LIMIT_BYTES}")
+    if outputs.items_text:
+        # ⑧ items.json 재현(항목 문서를 만든 결과에만 검사한다)
+        path = out_dir / ITEMS_NAME
+        if not path.is_file() or path.read_bytes() != outputs.items_text.encode("utf-8"):
+            failures.append(f"⑧ {ITEMS_NAME} 재현 안 됨 (파일 없음 또는 내용 다름)")
+    items = outputs.items_doc.get("items", [])
+    # ⑨ 모든 항목의 zone_id 가 zones.json 에 있다
+    for item in items:
+        if item["zone_id"] not in ids:
+            failures.append(f"⑨ 항목 {item['id']} 의 zone_id 가 zones.json 에 없음: {item['zone_id']}")
+    # ⑩ 확인된 항목은 1차 출처가 go.kr 이다
+    for item in items:
+        if item["verdict"] == "confirmed" and not is_primary_url(item["primary_url"]):
+            failures.append(f"⑩ 확인된 항목 {item['id']} 의 1차 출처가 go.kr 이 아니다")
+    # ⑪ 소식 주소는 허용 도메인이다
+    for item in items:
+        if item["type"] == "news" and not host_allowed(item["url"]):
+            failures.append(f"⑪ 소식 항목 {item['id']} 의 주소가 허용 도메인 밖이다")
     return failures
 
 
@@ -496,13 +538,16 @@ def main(argv: Sequence[str] | None = None) -> int:
     parser.add_argument("--cache", type=Path, default=DEFAULT_CACHE, help="원본 캐시 폴더")
     parser.add_argument("--out", type=Path, default=DEFAULT_OUT, help="출력 폴더")
     parser.add_argument("--link-threshold", type=float, default=0.5, help="연결 기준 겹침 비율")
+    parser.add_argument(
+        "--research", type=Path, default=RESEARCH_DIR, help="연구 폴더(검증 기록 · 소식 · 영상)"
+    )
     parser.add_argument("--check", action="store_true", help="쓰지 않고 검사만 한다")
     parser.add_argument(
         "--allow-no-geocoder", action="store_true", help="주소 색인 없이 돌린다(맞춤 · 좌표가 달라진다)"
     )
     args = parser.parse_args(argv)
 
-    outputs = build_outputs(args.cache, args.link_threshold)
+    outputs = build_outputs(args.cache, args.link_threshold, research_dir=args.research)
     if outputs.zones_doc["geocoder_month"] is None and not args.allow_no_geocoder:
         # 색인이 없으면 지번 맞춤 · 11000 도형 확인 · 점 좌표가 빠져 결과가 조용히 달라진다.
         print(
@@ -529,6 +574,7 @@ def main(argv: Sequence[str] | None = None) -> int:
         ZONES_NAME: outputs.zones_text,
         GEOJSON_NAME: outputs.geojson_text,
         REPORT_NAME: outputs.report_text,
+        ITEMS_NAME: outputs.items_text,
     }
     changed = [name for name, text in texts.items() if write_if_changed(args.out / name, text)]
     state = "갱신: " + ", ".join(changed) if changed else "내용 같음(다시 쓰지 않음)"

@@ -117,8 +117,12 @@ def test_select_scope_area_is_outer_minus_hole() -> None:
 
 def test_simplify_removes_collinear_point() -> None:
     ring = [
-        (127.0, 37.5), (127.0005, 37.5), (127.001, 37.5),
-        (127.001, 37.501), (127.0, 37.501), (127.0, 37.5),
+        (127.0, 37.5),
+        (127.0005, 37.5),
+        (127.001, 37.5),
+        (127.001, 37.501),
+        (127.0, 37.501),
+        (127.0, 37.5),
     ]
     out = simplify_rings([ring])[0]
     assert (127.0005, 37.5) not in out
@@ -235,8 +239,12 @@ def test_polygon_rings_are_wgs84_rounded_to_seven_decimals() -> None:
 
 def test_scope_sclas_table_is_the_contract() -> None:
     assert SCOPE_SCLAS == {
-        "BZ101": "sintong", "BZ102": "redev", "BZ103": "redev",
-        "BZ104": "rebuild", "BZ105": "rebuild", "BZ201": "moatown",
+        "BZ101": "sintong",
+        "BZ102": "redev",
+        "BZ103": "redev",
+        "BZ104": "rebuild",
+        "BZ105": "rebuild",
+        "BZ201": "moatown",
     }
     assert PROPEL_STAGE["PP0206"] == "association"
     assert PROPEL_STAGE["PP0211"] == "completed"
@@ -245,7 +253,14 @@ def test_scope_sclas_table_is_the_contract() -> None:
 
 def test_module_exposes_public_names() -> None:
     for name in (
-        "Polygon", "BoundaryError", "select_scope", "scope_report", "simplify_rings",
-        "centroid", "contains", "overlap_ratio", "distance_m",
+        "Polygon",
+        "BoundaryError",
+        "select_scope",
+        "scope_report",
+        "simplify_rings",
+        "centroid",
+        "contains",
+        "overlap_ratio",
+        "distance_m",
     ):
         assert hasattr(boundary, name)
