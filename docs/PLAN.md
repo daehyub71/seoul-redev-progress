@@ -1,0 +1,95 @@
+# PLAN — seoul-redev-progress
+
+> v0.1 · 2026-12-04 · SPEC v0.2 기준
+
+## 1. 구조
+
+```
+~/.cache/seoul-redev-progress/raw/     원본 (엑셀 · SHP 묶음) — 저장소 밖
+        │ pipeline.fetch
+        ▼
+pipeline.xlsx ─▶ pipeline.zones ─┐
+pipeline.shp ─▶ pipeline.proj ─▶ pipeline.boundary ─┤─▶ pipeline.match ─▶ data/zones.json
+                                 data/aliases.json ─┘                    data/zones.geojson
+research/news-*.md · youtube-*.json ─▶ pipeline.items (기계 검사) ─▶ data/items.json
+research/verify-*.json ─▶ pipeline.verify (판정 반영) ─────────────▶ zones.update · items.verdict
+        │
+        ▼  web/scripts/prepare.ts (빌드 때)
+철도 /data/* · 공매 items.json ─▶ web/public/data/site.json ─▶ Next.js 정적 export ─▶ Cloudflare Workers
+```
+
+저장소 하나. 파이프라인은 루트(`pipeline/` · `tests/`), 웹은 `web/`.
+
+## 2. 모듈
+
+| 모듈 | 맡는 일 | 요구사항 |
+|---|---|---|
+| `pipeline/fetch.py` | 열린데이터광장 파일 목록 읽기 · 최신 판 내려받기 · 판 기록 | F1 |
+| `pipeline/xlsx.py` | 표준 라이브러리 XLSX 읽기(sharedStrings · 병합 머리글 · 날짜 일련번호) | F2 |
+| `pipeline/zones.py` | 엑셀 행 → 구역, 단계 · 유형 정규화, 지번 파싱 | F2 |
+| `pipeline/shp.py` | SHP 다각형 · DBF 읽기(파일 단위 글자 판정) · 코드정의표 | F3 |
+| `pipeline/proj.py` | EPSG:5174 → WGS84 (TM 역변환 + 7매개변수) | F3 |
+| `pipeline/boundary.py` | 범위 유형 고르기 · 단순화 · 중심 · 점-다각형 · 겹침 넓이 | F3 · F5 |
+| `pipeline/match.py` | 이름 정규화 · 구역 ↔ 경계 맞춤 · 별칭 표 · 지번 좌표 대체 · 못 맞춘 목록 | F4 · F5 |
+| `pipeline/items.py` | 수집 원문 → 소식 · 영상 후보, 허용 도메인 · 구역 맞춤 검사 | F6~F8 |
+| `pipeline/verify.py` | 팩트체크 기록 검사 · 판정 반영 · 공식 판에 흡수 | F9 · F10 |
+| `pipeline/collect.py` | Codex 지시문 만들기 · ego lite 검색 호출 · 주장 목록 만들기 | F6 · F7 · F20 |
+| `pipeline/build.py` | 전체를 묶어 `data/*.json` 쓰기 · 데이터 검사 | N5 · F22 |
+| `web/` | prepare(받기 · 겹침 계산) · 지도 · 필터 · 상세 · 최근 변화 | F11~F19 |
+
+주소 색인은 `sudogwon-onbid/feed/addr_index.py`를 경로로 읽어 쓴다(복사하지 않음). 색인이 없으면 지번 좌표 대체만 건너뛴다.
+
+## 3. 마일스톤
+
+| | 범위 | 완료 기준 |
+|---|---|---|
+| M0 | 실측 | ✅ `docs/MEASURE.md` |
+| M1 | 수집 · 구역 표 (fetch · xlsx · zones) | AC1 · 검증 스크립트 통과 |
+| M2 | 경계 · 맞춤 (shp · proj · boundary · match) | AC2 · 못 맞춘 목록 · F5 기준 실측 |
+| M3 | 소식 · 영상 · 팩트체크 (items · verify · collect) | AC3 · AC4 · 12-04 시험 수집분이 흐름대로 반영 |
+| M4 | DESIGN — Claude Design 캔버스 시안 | 사용자 합의 · DESIGN.md |
+| M5 | 웹 | AC5 · 화면 점검 |
+| M6 | 주간 실행 · 배포 · 공개 | AC6 · 보안 점검 · README 2종 |
+
+M1~M3은 화면이 없어 M4 합의 전에 진행한다. M4 시안은 M2가 끝나 실제 경계가 나오면 그 자료로 만든다.
+
+## 4. 테스트 전략
+
+- 로직 모듈은 테스트 먼저(TDD). 픽스처는 손으로 만든 작은 XLSX · SHP · DBF 바이트(원본 자료를 저장소에 넣지 않는다)와 원본에서 뽑은 몇 줄짜리 표본.
+- 좌표 변환: 알려진 기준점 몇 개 + "지번 좌표가 그 구역 다각형 안" 교차 검사(원본이 캐시에 있을 때만 도는 통합 테스트).
+- 수집 도구(Codex · ego lite)는 호출부를 얇게 두고 테스트에서는 고정 응답으로 바꾼다.
+- 데이터 검사(`pipeline.build --check`): 구역 수 급변(±10%) · 서울 밖 좌표 · 판정 없는 항목 · 1차 출처 없는 "확인됨" · 허용 도메인 밖 링크 · 같은 입력 두 번 돌려 바이트 동일.
+- 웹: 순수 로직(필터 · 겹침 계산 · 주소창 쿼리) Vitest, 핵심 컴포넌트 렌더 테스트, 빌드.
+- `scripts/verify.sh [py|web|all]` — 단계별 한 줄 요약. 에이전트도 주 세션도 이것으로 먼저 확인한다.
+
+## 5. 에이전트 운영
+
+- 마일스톤마다: 주 세션이 계약(타입 · 시그니처 · 파일 범위)을 정함 → Haiku 구현(모듈 묶음별, 테스트 먼저) → `verify.sh` → 실패 출력만 들고 Haiku 수정 1회 → Opus 검증 한 번(검증 출력 · 변경분 · 표본 대조 · 보안).
+- 팩트체크: 주 세션이 1차 출처를 열어 판정, Opus가 표본을 독립 대조.
+- 실행 기록은 TASKS 끝의 "에이전트 작업 기록" 표에.
+
+## 6. 주간 운영 (F20 · F21)
+
+금요일 10:00 `scripts/weekly_update.sh`:
+1. 작업 트리에 커밋 안 된 변경이 있으면 건너뛴다
+2. 공식 자료 판 확인 · 바뀌었으면 내려받아 다시 만들기
+3. Codex 웹 검색 → `research/news-YYYY-MM-DD.md` (읽기 전용 · 빈 임시 폴더)
+4. 그 소식에 나온 구역 + 확인된 변경이 있는 구역을 ego lite로 유튜브 검색 → `research/youtube-YYYY-MM-DD.json`
+5. 기계 검사 → `data/items.json`("확인 중") · `research/claims-YYYY-MM-DD.md`(팩트체크할 주장 목록)
+6. `verify.sh py` 통과 시 커밋 · 푸시(자동 배포), 실패하면 되돌리고 맥 알림
+7. 맥 알림: "팩트체크할 주장 N건"
+
+세션에서: 주장 목록을 1차 출처와 대조 → `research/verify-YYYY-MM-DD.json` → `pipeline.verify` → 커밋 · 푸시.
+
+## 7. 리스크
+
+| 리스크 | 대응 |
+|---|---|
+| 엑셀 머리글 · 파일 이름이 분기마다 바뀜 | 머리글 문자열로 열 찾기, 못 찾으면 멈추고 알림. 이전 판 자료는 그대로 둔다 |
+| 경계와 엑셀의 기준일이 다름(9월 판 vs 6월 말) | 단계는 엑셀 우선, 경계의 단계 코드가 더 뒤 단계면 목록으로 내고 화면에 둘 다 표시 |
+| 이름이 비슷한 구역 혼동 | 지번 · 동 · 경계로 가르기, 맞춤 불확실은 싣지 않음 |
+| 자치구 사이트 EUC-KR · 스크립트 링크 | `curl` + 글자 변환, 그래도 안 되면 ego lite |
+| Codex · ego lite 실패 | 그 단계만 건너뛰고 나머지는 진행, 알림 |
+| 유튜브 로그인 · 사람 확인 화면 | 우회하지 않고 멈춘다(철도 프로젝트와 같음) |
+| 팩트체크가 밀림 | "확인 중"으로 남을 뿐 단계는 틀리지 않는다. 4주 넘게 "확인 중"인 주장은 목록 맨 위로 |
+| 철도 · 공매 자료 형식 변경 | prepare가 필드를 검사하고 그 레이어만 뺀다 |

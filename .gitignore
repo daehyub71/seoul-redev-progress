@@ -1,0 +1,15 @@
+node_modules/
+.next/
+out/
+venv/
+__pycache__/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.env*
+.DS_Store
+*.tsbuildinfo
+data/raw/
+.vercel
+.wrangler/
+.daily.lock/
