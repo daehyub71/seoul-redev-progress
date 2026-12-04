@@ -3,7 +3,7 @@
 워크스페이스 규칙(`../CLAUDE.md`) 위에 이 프로젝트 고유 규칙을 덧붙인다. 충돌 시 이 문서가 우선한다.
 
 **작업 시작 전 `docs/SPEC.md` → `docs/PLAN.md` → `docs/DESIGN.md` → `docs/TASKS.md` 순으로 읽는다.**
-현재 상태: **SPEC v0.2.2 · PLAN v0.1 · TASKS (2026-12-04)** — M0 실측 · M1 수집 · 구역 표 완료(`data/zones_status.json` 496구역), M2 경계 · 맞춤 완료(`data/zones.json` 711구역 · `zones.geojson`, 신통은 겹치는 재개발 · 재건축에 합침 D15, 테스트 162). 다음 M3. 실행: `venv/bin/python -m pipeline.fetch` → `pipeline.zones` → `pipeline.build`(주소 색인 필요). 실행: `venv/bin/python -m pipeline.fetch`(최신 판 받기) → `venv/bin/python -m pipeline.zones`(구역 표).
+현재 상태: **SPEC v0.3 · PLAN v0.2 · TASKS (2026-12-04)** — M0 실측 · M1 수집 · 구역 표 완료(`data/zones_status.json` 496구역), M2 경계 · 맞춤 완료(`data/zones.json` 711구역 · `zones.geojson`, 신통은 겹치는 재개발 · 재건축에 합침 D15, 테스트 162). 다음 M3. 실행: `venv/bin/python -m pipeline.fetch` → `pipeline.zones` → `pipeline.build`(주소 색인 필요). 실행: `venv/bin/python -m pipeline.fetch`(최신 판 받기) → `venv/bin/python -m pipeline.zones`(구역 표).
 
 ---
 
@@ -29,9 +29,12 @@
 | 서울플랜+ 도시계획사업 구역 경계 (SHP, EPSG:5174) | 서울 열린데이터광장 OA-22712 | 반기 | 이용허락범위 제한 없음 · 법적 효력 없는 참고 자료 |
 | 철도 새 노선 · 새 역 | `https://seoul-rail-progress.vercel.app/data/` | 매일 | 자체 (선형은 OSM, ODbL) |
 | 공매 물건 피드 | `sudogwon-onbid` 의 `data` 브랜치 `items.json` | 평일 | 자체 |
+| 서울시 시보 (도시계획 열람공고 · 결정고시) | news.seoul.go.kr/citybuild 주차 글 | 주 1회 | 공식 게시물 — 정비 고시 단서(F23) |
+| 서울시 부동산 실거래가 정보 | 서울 열린데이터광장 OA-21275 오픈API(인증키, `.env.local`) | 매일 | 이용허락 제한 없음 — 구역별 요약만 커밋(F25) |
 
 - 원본은 저장소 밖 `~/.cache/seoul-redev-progress/raw/` 에 받는다. **원본 파일을 커밋하지 않는다.**
 - 정보몽땅(cleanup.seoul.go.kr)은 자동 수집하지 않는다(공개 API 없음 · 저작권 표기) — 손으로 확인할 때의 출처로만 쓴다.
+- **재개발닷컴(jaegebal.com) 등 재게시 사이트는 수집하지 않는다** — 이용약관이 크롤링 · 헤드리스 브라우저 · 내부 API 호출을 금지하고 데이터베이스 권리를 주장한다(2026-12-04 확인). 원본 고시와 공개 API로 대신한다.
 - 지번 → 좌표는 `sudogwon-onbid/feed/addr_index.py` 의 주소 색인(`~/.cache/sudogwon-onbid/addr_index.sqlite`)을 읽는다. 카카오 · 브이월드 좌표는 저장하지 않는다.
 - 화면에는 공식 자료 기준일을 늘 표시하고, 그 뒤 확인된 변경은 출처 링크와 함께 구분해 보인다.
 

@@ -1,6 +1,6 @@
 # PLAN — seoul-redev-progress
 
-> v0.1 · 2026-12-04 · SPEC v0.2 기준
+> v0.2 · 2026-12-04 · SPEC v0.3 기준 (v0.1 → v0.2: 고시 직접 수집 · 새 구역 · 실거래가 추가, 마일스톤 M4 실거래가 신설로 DESIGN · 웹 · 배포가 M5 · M6 · M7로 밀림)
 
 ## 1. 구조
 
@@ -13,6 +13,9 @@ pipeline.shp ─▶ pipeline.proj ─▶ pipeline.boundary ─┤─▶ pipeline
                                  data/aliases.json ─┘                    data/zones.geojson
 research/news-*.md · youtube-*.json ─▶ pipeline.items (기계 검사) ─▶ data/items.json
 research/verify-*.json ─▶ pipeline.verify (판정 반영) ─────────────▶ zones.update · items.verdict
+서울시 시보 · 구 고시 API ─▶ pipeline.gosi ─▶ research/gosi-*.json (단서) ─▶ claims
+data/new_zones.json (손으로, F24) ─▶ pipeline.build ─▶ zones (new_zone 표식)
+서울 실거래 API ─▶ ~/.cache/…/trades/ ─▶ pipeline.trades (경계 안 · 해제 제외 · 요약) ─▶ data/trades.json
         │
         ▼  web/scripts/prepare.ts (빌드 때)
 철도 /data/* · 공매 items.json ─▶ web/public/data/site.json ─▶ Next.js 정적 export ─▶ Cloudflare Workers
@@ -38,7 +41,9 @@ research/verify-*.json ─▶ pipeline.verify (판정 반영) ──────
 | `pipeline/items.py` | 수집 원문 → 소식 · 영상 후보, 허용 도메인 · 구역 맞춤 검사 | F6~F8 |
 | `pipeline/verify.py` | 팩트체크 기록 검사 · 판정 반영 · 공식 판에 흡수 | F9 · F10 |
 | `pipeline/collect.py` | Codex 지시문 만들기 · ego lite 검색 호출 · 주장 목록 만들기 | F6 · F7 · F20 |
-| `pipeline/build.py` | 전체를 묶어 `data/*.json` 쓰기 · 데이터 검사 | N5 · F22 |
+| `pipeline/gosi.py` | 서울시 시보 · 구 고시 API → 정비 관련 고시 단서, 구역 맞춤 후보 (v0.2) | F23 |
+| `pipeline/trades.py` | 실거래 API 받기(월 · 구 단위 캐시) · 해제 제외 · 지번 → 좌표 → 경계 안 · 구역별 요약 (v0.2) | F25 · N9 |
+| `pipeline/build.py` | 전체를 묶어 `data/*.json` 쓰기 · 새 구역(`data/new_zones.json`) 합치기 · 데이터 검사 | N5 · F22 · F24 |
 | `web/` | prepare(받기 · 겹침 계산) · 지도 · 필터 · 상세 · 최근 변화 | F11~F19 |
 
 주소 색인은 `sudogwon-onbid/feed/addr_index.py`를 경로로 읽어 쓴다(복사하지 않음). 색인이 없으면 지번 좌표 대체만 건너뛴다.
@@ -50,12 +55,13 @@ research/verify-*.json ─▶ pipeline.verify (판정 반영) ──────
 | M0 | 실측 | ✅ `docs/MEASURE.md` |
 | M1 | 수집 · 구역 표 (fetch · xlsx · zones) | AC1 · 검증 스크립트 통과 |
 | M2 | 경계 · 맞춤 (shp · proj · boundary · match) | AC2 · 못 맞춘 목록 · F5 기준 실측 |
-| M3 | 소식 · 영상 · 팩트체크 (items · verify · collect) | AC3 · AC4 · 12-04 시험 수집분이 흐름대로 반영 |
-| M4 | DESIGN — Claude Design 캔버스 시안 | 사용자 합의 · DESIGN.md |
-| M5 | 웹 | AC5 · 화면 점검 |
-| M6 | 주간 실행 · 배포 · 공개 | AC6 · 보안 점검 · README 2종 |
+| M3 | 소식 · 영상 · 팩트체크 (items · verify · collect) + 고시 직접 수집 (gosi) + 새 구역 | AC3 · AC4 · AC7 · 12-04 시험 수집분이 흐름대로 반영 |
+| M4 | 실거래가 (trades) (v0.2 신설) | AC8 |
+| M5 | DESIGN — Claude Design 캔버스 시안 (실거래가 표시 포함) | 사용자 합의 · DESIGN.md |
+| M6 | 웹 | AC5 · 화면 점검 |
+| M7 | 주간 실행 · 배포 · 공개 | AC6 · 보안 점검 · README 2종 |
 
-M1~M3은 화면이 없어 M4 합의 전에 진행한다. M4 시안은 M2가 끝나 실제 경계가 나오면 그 자료로 만든다.
+M1~M4는 화면이 없어 M5 합의 전에 진행한다. M5 시안은 실제 경계 · 실거래 요약 자료로 만든다.
 
 ## 4. 테스트 전략
 
@@ -78,6 +84,8 @@ M1~M3은 화면이 없어 M4 합의 전에 진행한다. M4 시안은 M2가 끝�
 1. 작업 트리에 커밋 안 된 변경이 있으면 건너뛴다
 2. 공식 자료 판 확인 · 바뀌었으면 내려받아 다시 만들기
 3. Codex 웹 검색 → `research/news-YYYY-MM-DD.md` (읽기 전용 · 빈 임시 폴더)
+3-1. 서울시 시보(지난주 분) · 구 고시 API → `research/gosi-YYYY-MM-DD.json` (v0.2)
+3-2. 실거래 API — 이번 달 · 지난달만 다시 받고 이전 달은 캐시 → `data/trades.json` (v0.2)
 4. 그 소식에 나온 구역 + 확인된 변경이 있는 구역을 ego lite로 유튜브 검색 → `research/youtube-YYYY-MM-DD.json`
 5. 기계 검사 → `data/items.json`("확인 중") · `research/claims-YYYY-MM-DD.md`(팩트체크할 주장 목록)
 6. `verify.sh py` 통과 시 커밋 · 푸시(자동 배포), 실패하면 되돌리고 맥 알림
@@ -101,3 +109,6 @@ M1~M3은 화면이 없어 M4 합의 전에 진행한다. M4 시안은 M2가 끝�
 | 유튜브 로그인 · 사람 확인 화면 | 우회하지 않고 멈춘다(철도 프로젝트와 같음) |
 | 팩트체크가 밀림 | "확인 중"으로 남을 뿐 단계는 틀리지 않는다. 4주 넘게 "확인 중"인 주장은 목록 맨 위로 |
 | 철도 · 공매 자료 형식 변경 | prepare가 필드를 검사하고 그 레이어만 뺀다 |
+| 시보 페이지 형식이 바뀜 · 주차 글이 늦게 올라옴 | 고시 줄을 못 뽑으면 그 주는 건너뛰고 알림. 날짜는 고시문 원문(토지이음 · 구 게시판)으로 대조 |
+| 실거래 API 한도 · 키 만료 | 월 · 구 단위 캐시, 한도 초과 시 이전 요약 유지(N9). 키는 `.env.local`, 출력에서 가림 |
+| 실거래 지번이 좌표로 안 바뀜(신규 필지 · 산) | 좌표화 실패 건수를 보고서에 내고 그 거래는 세지 않는다. 표본 대조(AC8) |
