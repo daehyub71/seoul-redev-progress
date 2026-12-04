@@ -1,0 +1,2017 @@
+{
+ "boundary_version": "532_UQ120_도시계획사업(서울플랜+)_202609.zip",
+ "conflicts": [],
+ "counts": {
+  "boundary_only": {
+   "moatown": 107,
+   "rebuild": 7,
+   "redev": 9,
+   "sintong": 92
+  },
+  "boundary_scope": {
+   "moatown": 107,
+   "rebuild": 198,
+   "redev": 297,
+   "sintong": 231
+  },
+  "conflicts": 0,
+  "excel_rows": 496,
+  "excel_zones": 496,
+  "excluded_completed": 10,
+  "geo": {
+   "boundary": 696,
+   "building": 12,
+   "dong_center": 2,
+   "none": 1
+  },
+  "matched": {
+   "alias": 13,
+   "lot": 6,
+   "name": 462
+  },
+  "matched_total": 481,
+  "merged_sintong": 127,
+  "stage_gap": 3,
+  "unmatched": {
+   "no_candidate": 15
+  }
+ },
+ "excluded_completed": [
+  {
+   "name": "미성크로바",
+   "pid": "11000UQ120PS202408313210",
+   "sgg": "송파구"
+  },
+  {
+   "name": "방배6",
+   "pid": "11000UQ120PS202411014097",
+   "sgg": "서초구"
+  },
+  {
+   "name": "천호3",
+   "pid": "11000UQ120PS202411014115",
+   "sgg": "강동구"
+  },
+  {
+   "name": "청담삼익아파트",
+   "pid": "11000UQ120PS202411014177",
+   "sgg": "강남구"
+  },
+  {
+   "name": "잠실진주",
+   "pid": "11000UQ120PS202411014235",
+   "sgg": "송파구"
+  },
+  {
+   "name": "양평12",
+   "pid": "11000UQ120PS202411014260",
+   "sgg": "영등포구"
+  },
+  {
+   "name": "가재울8",
+   "pid": "11000UQ120PS202411014308",
+   "sgg": "서대문구"
+  },
+  {
+   "name": "천호4",
+   "pid": "11000UQ120PS202411014338",
+   "sgg": "강동구"
+  },
+  {
+   "name": "도봉제2",
+   "pid": "11000UQ120PS202411014436",
+   "sgg": "도봉구"
+  },
+  {
+   "name": "이문3",
+   "pid": "11000UQ120PS202411014462",
+   "sgg": "동대문구"
+  }
+ ],
+ "merged_sintong": [
+  {
+   "into": [
+    "x1103"
+   ],
+   "name": "상계주공5단지",
+   "pid": "11000UQ120PS202407010855"
+  },
+  {
+   "into": [
+    "x2063"
+   ],
+   "name": "금호21구역",
+   "pid": "11000UQ120PS202407010857"
+  },
+  {
+   "into": [
+    "x1075"
+   ],
+   "name": "신림1구역",
+   "pid": "11000UQ120PS202407010858"
+  },
+  {
+   "into": [
+    "x1843"
+   ],
+   "name": "천호3-2",
+   "pid": "11000UQ120PS202407010859"
+  },
+  {
+   "into": [
+    "x2068"
+   ],
+   "name": "천호3-3",
+   "pid": "11000UQ120PS202407010860"
+  },
+  {
+   "into": [
+    "x1658"
+   ],
+   "name": "을지로3가구역 6지구",
+   "pid": "11000UQ120PS202407010863"
+  },
+  {
+   "into": [
+    "x2066"
+   ],
+   "name": "신정1-5",
+   "pid": "11000UQ120PS202407010864"
+  },
+  {
+   "into": [
+    "x2065"
+   ],
+   "name": "舊 신당10",
+   "pid": "11000UQ120PS202407010865"
+  },
+  {
+   "into": [
+    "x2345"
+   ],
+   "name": "궁동 우신빌라",
+   "pid": "11000UQ120PS202407010866"
+  },
+  {
+   "into": [
+    "x1045"
+   ],
+   "name": "미아4-1",
+   "pid": "11000UQ120PS202407010867"
+  },
+  {
+   "into": [
+    "x1822"
+   ],
+   "name": "여의도 시범",
+   "pid": "11000UQ120PS202407010868"
+  },
+  {
+   "into": [
+    "x1824"
+   ],
+   "name": "여의도 한양",
+   "pid": "11000UQ120PS202407010869"
+  },
+  {
+   "into": [
+    "x1341"
+   ],
+   "name": "송파 한양2차",
+   "pid": "11000UQ120PS202407010872"
+  },
+  {
+   "into": [
+    "x2194"
+   ],
+   "name": "명일동고덕현대",
+   "pid": "11000UQ120PS202407010873"
+  },
+  {
+   "into": [
+    "x1308"
+   ],
+   "name": "서초 진흥",
+   "pid": "11000UQ120PS202407010874"
+  },
+  {
+   "into": [
+    "x1004"
+   ],
+   "name": "압구정3",
+   "pid": "11000UQ120PS202407010876"
+  },
+  {
+   "into": [
+    "x1005"
+   ],
+   "name": "압구정4",
+   "pid": "11000UQ120PS202407010877"
+  },
+  {
+   "into": [
+    "x1006"
+   ],
+   "name": "압구정5",
+   "pid": "11000UQ120PS202407010878"
+  },
+  {
+   "into": [
+    "x1320"
+   ],
+   "name": "신반포2차",
+   "pid": "11000UQ120PS202407010879"
+  },
+  {
+   "into": [
+    "x1220"
+   ],
+   "name": "성수전략정비지구1",
+   "pid": "11000UQ120PS202407010880"
+  },
+  {
+   "into": [
+    "x1221"
+   ],
+   "name": "성수전략정비지구2",
+   "pid": "11000UQ120PS202407010881"
+  },
+  {
+   "into": [
+    "x1222"
+   ],
+   "name": "성수전략정비지구3",
+   "pid": "11000UQ120PS202407010882"
+  },
+  {
+   "into": [
+    "x1223"
+   ],
+   "name": "성수전략정비지구4",
+   "pid": "11000UQ120PS202407010883"
+  },
+  {
+   "into": [
+    "x1992"
+   ],
+   "name": "개포 경남,우성3,현대1",
+   "pid": "11000UQ120PS202407010884"
+  },
+  {
+   "into": [
+    "x2481"
+   ],
+   "name": "청파 2구역",
+   "pid": "11000UQ120PS202407010885"
+  },
+  {
+   "into": [
+    "x2075"
+   ],
+   "name": "마장동 382 일대",
+   "pid": "11000UQ120PS202407010886"
+  },
+  {
+   "into": [
+    "x2077"
+   ],
+   "name": "면목7구역",
+   "pid": "11000UQ120PS202407010887"
+  },
+  {
+   "into": [
+    "x2078"
+   ],
+   "name": "하월곡동1",
+   "pid": "11000UQ120PS202407010888"
+  },
+  {
+   "into": [
+    "x2304"
+   ],
+   "name": "쌍문3구역",
+   "pid": "11000UQ120PS202407010890"
+  },
+  {
+   "into": [
+    "x2082"
+   ],
+   "name": "상계5동 일대",
+   "pid": "11000UQ120PS202407010891"
+  },
+  {
+   "into": [
+    "x2084"
+   ],
+   "name": "홍은동 8-400 일대",
+   "pid": "11000UQ120PS202407010893"
+  },
+  {
+   "into": [
+    "x2111"
+   ],
+   "name": "공덕8구역",
+   "pid": "11000UQ120PS202407010894"
+  },
+  {
+   "into": [
+    "x2086"
+   ],
+   "name": "신월7동 1구역",
+   "pid": "11000UQ120PS202407010895"
+  },
+  {
+   "into": [
+    "x2088"
+   ],
+   "name": "방화2구역",
+   "pid": "11000UQ120PS202407010896"
+  },
+  {
+   "into": [
+    "x2031"
+   ],
+   "name": "시흥1구역",
+   "pid": "11000UQ120PS202407010898"
+  },
+  {
+   "into": [
+    "x2091"
+   ],
+   "name": "당산1구역",
+   "pid": "11000UQ120PS202407010899"
+  },
+  {
+   "into": [
+    "x2112"
+   ],
+   "name": "상도14구역",
+   "pid": "11000UQ120PS202407010900"
+  },
+  {
+   "into": [
+    "x2093"
+   ],
+   "name": "신림7구역",
+   "pid": "11000UQ120PS202407010901"
+  },
+  {
+   "into": [
+    "x2094"
+   ],
+   "name": "마천5구역",
+   "pid": "11000UQ120PS202407010902"
+  },
+  {
+   "into": [
+    "x2095"
+   ],
+   "name": "천호A1-2구역",
+   "pid": "11000UQ120PS202407010903"
+  },
+  {
+   "into": [
+    "x1825"
+   ],
+   "name": "여의도 삼부",
+   "pid": "11000UQ120PS202407010904"
+  },
+  {
+   "into": [
+    "x2349"
+   ],
+   "name": "상봉13구역",
+   "pid": "11000UQ120PS202407010905"
+  },
+  {
+   "into": [
+    "x2061"
+   ],
+   "name": "석관4구역",
+   "pid": "11000UQ120PS202407010906"
+  },
+  {
+   "into": [
+    "x2165"
+   ],
+   "name": "번동 441-3일대",
+   "pid": "11000UQ120PS202407010907"
+  },
+  {
+   "into": [
+    "x1769"
+   ],
+   "name": "마천2구역",
+   "pid": "11000UQ120PS202407010910"
+  },
+  {
+   "into": [
+    "x2608"
+   ],
+   "name": "목동6단지",
+   "pid": "11000UQ120PS202407010911"
+  },
+  {
+   "into": [
+    "x2595",
+    "x2597"
+   ],
+   "name": "창신동 23",
+   "pid": "11000UQ120PS202407010912"
+  },
+  {
+   "into": [
+    "x2076"
+   ],
+   "name": "청량리동 19 일대",
+   "pid": "11000UQ120PS202407010913"
+  },
+  {
+   "into": [
+    "x2291",
+    "x2593"
+   ],
+   "name": "창신9구역",
+   "pid": "11000UQ120PS202407010915"
+  },
+  {
+   "into": [
+    "x2339"
+   ],
+   "name": "사근동 293 일대",
+   "pid": "11000UQ120PS202407010916"
+  },
+  {
+   "into": [
+    "x2302"
+   ],
+   "name": "방학3구역",
+   "pid": "11000UQ120PS202407010920"
+  },
+  {
+   "into": [
+    "x2191"
+   ],
+   "name": "독산시흥구역",
+   "pid": "11000UQ120PS202407010921"
+  },
+  {
+   "into": [
+    "x2364"
+   ],
+   "name": "대림1구역",
+   "pid": "11000UQ120PS202407010922"
+  },
+  {
+   "into": [
+    "x2323"
+   ],
+   "name": "상도15구역",
+   "pid": "11000UQ120PS202407010923"
+  },
+  {
+   "into": [
+    "x2326"
+   ],
+   "name": "종암8구역",
+   "pid": "11000UQ120PS202407010926"
+  },
+  {
+   "into": [
+    "x2332"
+   ],
+   "name": "목2동232 일대",
+   "pid": "11000UQ120PS202407010927"
+  },
+  {
+   "into": [
+    "x2538"
+   ],
+   "name": "공덕7구역",
+   "pid": "11000UQ120PS202407010930"
+  },
+  {
+   "into": [
+    "x2321"
+   ],
+   "name": "고척동253일대",
+   "pid": "11000UQ120PS202407010935"
+  },
+  {
+   "into": [
+    "x1342"
+   ],
+   "name": "잠실주공5",
+   "pid": "11000UQ120PS202407010936"
+  },
+  {
+   "into": [
+    "x1821"
+   ],
+   "name": "여의도 광장(1~2동 제외)",
+   "pid": "11000UQ120PS202407010937"
+  },
+  {
+   "into": [
+    "x2594"
+   ],
+   "name": "창신10구역",
+   "pid": "11000UQ120PS202407010940"
+  },
+  {
+   "into": [
+    "x2439"
+   ],
+   "name": "홍제4",
+   "pid": "11000UQ120PS202407010943"
+  },
+  {
+   "into": [
+    "x2149"
+   ],
+   "name": "번동148번지일대",
+   "pid": "11000UQ120PS202407010948"
+  },
+  {
+   "into": [
+    "x2790"
+   ],
+   "name": "목동4단지",
+   "pid": "11000UQ120PS202407010951"
+  },
+  {
+   "into": [
+    "x2786"
+   ],
+   "name": "목동5단지",
+   "pid": "11000UQ120PS202407010952"
+  },
+  {
+   "into": [
+    "x2722"
+   ],
+   "name": "목동7단지",
+   "pid": "11000UQ120PS202407010953"
+  },
+  {
+   "into": [
+    "x2784"
+   ],
+   "name": "목동9단지",
+   "pid": "11000UQ120PS202407010954"
+  },
+  {
+   "into": [
+    "x2787"
+   ],
+   "name": "목동10단지",
+   "pid": "11000UQ120PS202407010955"
+  },
+  {
+   "into": [
+    "x2667"
+   ],
+   "name": "목동12단지",
+   "pid": "11000UQ120PS202407010956"
+  },
+  {
+   "into": [
+    "x2668"
+   ],
+   "name": "목동13단지",
+   "pid": "11000UQ120PS202407010957"
+  },
+  {
+   "into": [
+    "x2669"
+   ],
+   "name": "목동14단지",
+   "pid": "11000UQ120PS202407010958"
+  },
+  {
+   "into": [
+    "x2665"
+   ],
+   "name": "목동8단지",
+   "pid": "11000UQ120PS202407010959"
+  },
+  {
+   "into": [
+    "x2370"
+   ],
+   "name": "명일신동아",
+   "pid": "11000UQ120PS202407010960"
+  },
+  {
+   "into": [
+    "x2259"
+   ],
+   "name": "창동상아1차",
+   "pid": "11000UQ120PS202407010961"
+  },
+  {
+   "into": [
+    "x2260"
+   ],
+   "name": "쌍문한양1차",
+   "pid": "11000UQ120PS202407010962"
+  },
+  {
+   "into": [
+    "x2257"
+   ],
+   "name": "방학신동아1차",
+   "pid": "11000UQ120PS202407010966"
+  },
+  {
+   "into": [
+    "x2789"
+   ],
+   "name": "신월시영",
+   "pid": "11000UQ120PS202407010969"
+  },
+  {
+   "into": [
+    "x2664"
+   ],
+   "name": "구로우성",
+   "pid": "11000UQ120PS202407010972"
+  },
+  {
+   "into": [
+    "x1105"
+   ],
+   "name": "삼환도봉",
+   "pid": "11000UQ120PS202411014518"
+  },
+  {
+   "into": [
+    "x1347"
+   ],
+   "name": "이촌1",
+   "pid": "11000UQ120PS202411014527"
+  },
+  {
+   "into": [
+    "x2312"
+   ],
+   "name": "방배 임광3차",
+   "pid": "11000UQ120PS202502050008"
+  },
+  {
+   "into": [
+    "x2209"
+   ],
+   "name": "반포미도2차",
+   "pid": "11000UQ120PS202502050009"
+  },
+  {
+   "into": [
+    "x1313"
+   ],
+   "name": "신반포19차,25차",
+   "pid": "11000UQ120PS202502050010"
+  },
+  {
+   "into": [
+    "x2237"
+   ],
+   "name": "풍납미성",
+   "pid": "11000UQ120PS202502050012"
+  },
+  {
+   "into": [
+    "x2718"
+   ],
+   "name": "가락우창",
+   "pid": "11000UQ120PS202502050013"
+  },
+  {
+   "into": [
+    "x2803"
+   ],
+   "name": "목동11단지",
+   "pid": "11000UQ120PS202502050016"
+  },
+  {
+   "into": [
+    "x2812"
+   ],
+   "name": "목동1단지",
+   "pid": "11000UQ120PS202502050017"
+  },
+  {
+   "into": [
+    "x2813"
+   ],
+   "name": "목동2단지",
+   "pid": "11000UQ120PS202502050018"
+  },
+  {
+   "into": [
+    "x2814"
+   ],
+   "name": "목동3단지",
+   "pid": "11000UQ120PS202502050019"
+  },
+  {
+   "into": [
+    "x1358"
+   ],
+   "name": "청화",
+   "pid": "11000UQ120PS202502050020"
+  },
+  {
+   "into": [
+    "x1007"
+   ],
+   "name": "대치은마",
+   "pid": "11000UQ120PS202505310002"
+  },
+  {
+   "into": [
+    "x1010",
+    "x1015"
+   ],
+   "name": "대치우성1,쌍용2",
+   "pid": "11000UQ120PS202505310003"
+  },
+  {
+   "into": [
+    "x2427"
+   ],
+   "name": "일원가람",
+   "pid": "11000UQ120PS202505310004"
+  },
+  {
+   "into": [
+    "x1299"
+   ],
+   "name": "방배삼호",
+   "pid": "11000UQ120PS202505310020"
+  },
+  {
+   "into": [
+    "x1820"
+   ],
+   "name": "여의도 광장 38(1~2동)",
+   "pid": "11000UQ120PS202505310029"
+  },
+  {
+   "into": [
+    "x1815"
+   ],
+   "name": "여의도 은하",
+   "pid": "11000UQ120PS202505310030"
+  },
+  {
+   "into": [
+    "b11680UQ120PS202607300002"
+   ],
+   "name": "대치선경",
+   "pid": "11000UQ120PS202601310001"
+  },
+  {
+   "into": [
+    "x2367"
+   ],
+   "name": "상록수아파트",
+   "pid": "11000UQ120PS202601310002"
+  },
+  {
+   "into": [
+    "b11680UQ120PS202608280001"
+   ],
+   "name": "일원한",
+   "pid": "11000UQ120PS202601310003"
+  },
+  {
+   "into": [
+    "x2369"
+   ],
+   "name": "상일동우성타운",
+   "pid": "11000UQ120PS202601310008"
+  },
+  {
+   "into": [
+    "x1087"
+   ],
+   "name": "고척동 산업인",
+   "pid": "11000UQ120PS202601310013"
+  },
+  {
+   "into": [
+    "x1776"
+   ],
+   "name": "마장세림",
+   "pid": "11000UQ120PS202601310024"
+  },
+  {
+   "into": [
+    "x2595"
+   ],
+   "name": "숭인동 56",
+   "pid": "11000UQ120PS202601310032"
+  },
+  {
+   "into": [
+    "b11000UQ120PS202411014384"
+   ],
+   "name": "공평15,16지구",
+   "pid": "11110UQ120PS202604010003"
+  },
+  {
+   "into": [
+    "x1354"
+   ],
+   "name": "서빙고 신동아",
+   "pid": "11170UQ120PS202603120002"
+  },
+  {
+   "into": [
+    "x2482"
+   ],
+   "name": "서계동통합",
+   "pid": "11170UQ120PS202604100001"
+  },
+  {
+   "into": [
+    "x2333"
+   ],
+   "name": "용두3",
+   "pid": "11230UQ120PS202603310001"
+  },
+  {
+   "into": [
+    "x2456"
+   ],
+   "name": "면목8구역",
+   "pid": "11260UQ120PS202604140003"
+  },
+  {
+   "into": [
+    "x2526"
+   ],
+   "name": "종암9구역",
+   "pid": "11290UQ120PS202604140001"
+  },
+  {
+   "into": [
+    "x2060"
+   ],
+   "name": "갈현동 12-248일대",
+   "pid": "11380UQ120PS202603100001"
+  },
+  {
+   "into": [
+    "x2083"
+   ],
+   "name": "불광8구역",
+   "pid": "11380UQ120PS202604150001"
+  },
+  {
+   "into": [
+    "x2338"
+   ],
+   "name": "신사동200번지일대",
+   "pid": "11380UQ120PS202604150002"
+  },
+  {
+   "into": [
+    "x2336"
+   ],
+   "name": "신사동237번지일대",
+   "pid": "11380UQ120PS202604150003"
+  },
+  {
+   "into": [
+    "x2320"
+   ],
+   "name": "가리봉1구역",
+   "pid": "11530UQ120PS202603110001"
+  },
+  {
+   "into": [
+    "x2089"
+   ],
+   "name": "가리봉2구역",
+   "pid": "11530UQ120PS202603110002"
+  },
+  {
+   "into": [
+    "x1826"
+   ],
+   "name": "여의도 목화",
+   "pid": "11560UQ120PS202602230002"
+  },
+  {
+   "into": [
+    "x1818"
+   ],
+   "name": "여의도 대교",
+   "pid": "11560UQ120PS202603100002"
+  },
+  {
+   "into": [
+    "x2324"
+   ],
+   "name": "사당동 288",
+   "pid": "11590UQ120PS202603050001"
+  },
+  {
+   "into": [
+    "x2851"
+   ],
+   "name": "사당17구역",
+   "pid": "11590UQ120PS202603090001"
+  },
+  {
+   "into": [
+    "x1142"
+   ],
+   "name": "흑석11",
+   "pid": "11590UQ120PS202604100001"
+  },
+  {
+   "into": [
+    "x2551"
+   ],
+   "name": "신림8구역",
+   "pid": "11620UQ120PS202603030001"
+  },
+  {
+   "into": [
+    "x2340"
+   ],
+   "name": "신림5구역",
+   "pid": "11620UQ120PS202603160001"
+  },
+  {
+   "into": [
+    "x1003"
+   ],
+   "name": "압구정2",
+   "pid": "11680UQ120PS202603090001"
+  },
+  {
+   "into": [
+    "x1000"
+   ],
+   "name": "개포현대2차",
+   "pid": "11680UQ120PS202603100001"
+  },
+  {
+   "into": [
+    "x1990"
+   ],
+   "name": "대치 미도",
+   "pid": "11680UQ120PS202604020001"
+  },
+  {
+   "into": [
+    "x1340"
+   ],
+   "name": "장미1,2,3차",
+   "pid": "11710UQ120PS202607230001"
+  },
+  {
+   "into": [
+    "x2070"
+   ],
+   "name": "천호3-1",
+   "pid": "11740UQ120PS202604100001"
+  }
+ ],
+ "official_as_of": "2026-06-30",
+ "overlaps": [
+  {
+   "kind": "sintong",
+   "linked": true,
+   "other_pid": "11000UQ120PS202411014188",
+   "pid": "11000UQ120PS202407010855",
+   "ratio": 1.0
+  },
+  {
+   "kind": "sintong",
+   "linked": true,
+   "other_pid": "11000UQ120PS202411014498",
+   "pid": "11000UQ120PS202407010857",
+   "ratio": 1.0
+  },
+  {
+   "kind": "sintong",
+   "linked": true,
+   "other_pid": "11000UQ120PS202411014454",
+   "pid": "11000UQ120PS202407010858",
+   "ratio": 0.998
+  },
+  {
+   "kind": "sintong",
+   "linked": true,
+   "other_pid": "11000UQ120PS202411014499",
+   "pid": "11000UQ120PS202407010859",
+   "ratio": 1.0
+  },
+  {
+   "kind": "sintong",
+   "linked": true,
+   "other_pid": "11000UQ120PS202411014500",
+   "pid": "11000UQ120PS202407010860",
+   "ratio": 0.998
+  },
+  {
+   "kind": "sintong",
+   "linked": true,
+   "other_pid": "11000UQ120PS202411014370",
+   "pid": "11000UQ120PS202407010863",
+   "ratio": 0.993
+  },
+  {
+   "kind": "sintong",
+   "linked": true,
+   "other_pid": "11000UQ120PS202411014501",
+   "pid": "11000UQ120PS202407010864",
+   "ratio": 1.0
+  },
+  {
+   "kind": "sintong",
+   "linked": true,
+   "other_pid": "11140UQ120PS202607060001",
+   "pid": "11000UQ120PS202407010865",
+   "ratio": 0.996
+  },
+  {
+   "kind": "sintong",
+   "linked": true,
+   "other_pid": "11000UQ120PS202411014190",
+   "pid": "11000UQ120PS202407010866",
+   "ratio": 0.994
+  },
+  {
+   "kind": "sintong",
+   "linked": true,
+   "other_pid": "11000UQ120PS202411014116",
+   "pid": "11000UQ120PS202407010867",
+   "ratio": 1.0
+  },
+  {
+   "kind": "sintong",
+   "linked": true,
+   "other_pid": "11000UQ120PS202411014191",
+   "pid": "11000UQ120PS202407010868",
+   "ratio": 1.0
+  },
+  {
+   "kind": "sintong",
+   "linked": true,
+   "other_pid": "11000UQ120PS202411014192",
+   "pid": "11000UQ120PS202407010869",
+   "ratio": 0.999
+  },
+  {
+   "kind": "sintong",
+   "linked": true,
+   "other_pid": "11000UQ120PS202411014194",
+   "pid": "11000UQ120PS202407010872",
+   "ratio": 1.0
+  },
+  {
+   "kind": "sintong",
+   "linked": true,
+   "other_pid": "11740UQ120PS202605200001",
+   "pid": "11000UQ120PS202407010873",
+   "ratio": 1.0
+  },
+  {
+   "kind": "sintong",
+   "linked": true,
+   "other_pid": "11000UQ120PS202411014195",
+   "pid": "11000UQ120PS202407010874",
+   "ratio": 1.0
+  },
+  {
+   "kind": "sintong",
+   "linked": true,
+   "other_pid": "11000UQ120PS202411014197",
+   "pid": "11000UQ120PS202407010876",
+   "ratio": 1.0
+  },
+  {
+   "kind": "sintong",
+   "linked": true,
+   "other_pid": "11000UQ120PS202411014198",
+   "pid": "11000UQ120PS202407010877",
+   "ratio": 1.0
+  },
+  {
+   "kind": "sintong",
+   "linked": true,
+   "other_pid": "11000UQ120PS202411014199",
+   "pid": "11000UQ120PS202407010878",
+   "ratio": 1.0
+  },
+  {
+   "kind": "sintong",
+   "linked": true,
+   "other_pid": "11000UQ120PS202411014200",
+   "pid": "11000UQ120PS202407010879",
+   "ratio": 0.998
+  },
+  {
+   "kind": "sintong",
+   "linked": true,
+   "other_pid": "11000UQ120PS202411014503",
+   "pid": "11000UQ120PS202407010880",
+   "ratio": 1.0
+  },
+  {
+   "kind": "sintong",
+   "linked": true,
+   "other_pid": "11000UQ120PS202411014504",
+   "pid": "11000UQ120PS202407010881",
+   "ratio": 0.999
+  },
+  {
+   "kind": "sintong",
+   "linked": true,
+   "other_pid": "11000UQ120PS202411014505",
+   "pid": "11000UQ120PS202407010882",
+   "ratio": 1.0
+  },
+  {
+   "kind": "sintong",
+   "linked": true,
+   "other_pid": "11000UQ120PS202411014506",
+   "pid": "11000UQ120PS202407010883",
+   "ratio": 1.0
+  },
+  {
+   "kind": "sintong",
+   "linked": true,
+   "other_pid": "11000UQ120PS202601310069",
+   "pid": "11000UQ120PS202407010884",
+   "ratio": 1.0
+  },
+  {
+   "kind": "sintong",
+   "linked": true,
+   "other_pid": "11000UQ120PS202601310065",
+   "pid": "11000UQ120PS202407010885",
+   "ratio": 1.0
+  },
+  {
+   "kind": "sintong",
+   "linked": true,
+   "other_pid": "11000UQ120PS202601310056",
+   "pid": "11000UQ120PS202407010886",
+   "ratio": 0.959
+  },
+  {
+   "kind": "sintong",
+   "linked": true,
+   "other_pid": "11000UQ120PS202411014507",
+   "pid": "11000UQ120PS202407010887",
+   "ratio": 1.0
+  },
+  {
+   "kind": "sintong",
+   "linked": true,
+   "other_pid": "11000UQ120PS202601310060",
+   "pid": "11000UQ120PS202407010888",
+   "ratio": 1.0
+  },
+  {
+   "kind": "sintong",
+   "linked": true,
+   "other_pid": "11000UQ120PS202411014508",
+   "pid": "11000UQ120PS202407010890",
+   "ratio": 1.0
+  },
+  {
+   "kind": "sintong",
+   "linked": true,
+   "other_pid": "11000UQ120PS202505310058",
+   "pid": "11000UQ120PS202407010891",
+   "ratio": 1.0
+  },
+  {
+   "kind": "sintong",
+   "linked": true,
+   "other_pid": "11000UQ120PS202601310055",
+   "pid": "11000UQ120PS202407010893",
+   "ratio": 0.99
+  },
+  {
+   "kind": "sintong",
+   "linked": true,
+   "other_pid": "11000UQ120PS202503310005",
+   "pid": "11000UQ120PS202407010894",
+   "ratio": 1.0
+  },
+  {
+   "kind": "sintong",
+   "linked": true,
+   "other_pid": "11000UQ120PS202505310059",
+   "pid": "11000UQ120PS202407010895",
+   "ratio": 0.998
+  },
+  {
+   "kind": "sintong",
+   "linked": true,
+   "other_pid": "11000UQ120PS202411014476",
+   "pid": "11000UQ120PS202407010896",
+   "ratio": 1.0
+  },
+  {
+   "kind": "sintong",
+   "linked": true,
+   "other_pid": "11000UQ120PS202505310056",
+   "pid": "11000UQ120PS202407010898",
+   "ratio": 0.999
+  },
+  {
+   "kind": "sintong",
+   "linked": true,
+   "other_pid": "11000UQ120PS202601310062",
+   "pid": "11000UQ120PS202407010899",
+   "ratio": 0.975
+  },
+  {
+   "kind": "sintong",
+   "linked": true,
+   "other_pid": "11000UQ120PS202601310053",
+   "pid": "11000UQ120PS202407010900",
+   "ratio": 0.995
+  },
+  {
+   "kind": "sintong",
+   "linked": true,
+   "other_pid": "11000UQ120PS202601310047",
+   "pid": "11000UQ120PS202407010901",
+   "ratio": 1.0
+  },
+  {
+   "kind": "sintong",
+   "linked": true,
+   "other_pid": "11000UQ120PS202503310008",
+   "pid": "11000UQ120PS202407010902",
+   "ratio": 0.987
+  },
+  {
+   "kind": "sintong",
+   "linked": true,
+   "other_pid": "11000UQ120PS202411014509",
+   "pid": "11000UQ120PS202407010903",
+   "ratio": 0.995
+  },
+  {
+   "kind": "sintong",
+   "linked": true,
+   "other_pid": "11000UQ120PS202411014201",
+   "pid": "11000UQ120PS202407010904",
+   "ratio": 0.999
+  },
+  {
+   "kind": "sintong",
+   "linked": true,
+   "other_pid": "11000UQ120PS202505310060",
+   "pid": "11000UQ120PS202407010905",
+   "ratio": 1.0
+  },
+  {
+   "kind": "sintong",
+   "linked": true,
+   "other_pid": "11000UQ120PS202601310057",
+   "pid": "11000UQ120PS202407010906",
+   "ratio": 1.0
+  },
+  {
+   "kind": "sintong",
+   "linked": true,
+   "other_pid": "11000UQ120PS202601310046",
+   "pid": "11000UQ120PS202407010907",
+   "ratio": 1.0
+  },
+  {
+   "kind": "sintong",
+   "linked": true,
+   "other_pid": "11000UQ120PS202503310007",
+   "pid": "11000UQ120PS202407010910",
+   "ratio": 1.0
+  },
+  {
+   "kind": "sintong",
+   "linked": true,
+   "other_pid": "11000UQ120PS202408313170",
+   "pid": "11000UQ120PS202407010911",
+   "ratio": 0.998
+  },
+  {
+   "kind": "sintong",
+   "linked": true,
+   "other_pid": "11000UQ120PS202503310000",
+   "pid": "11000UQ120PS202407010912",
+   "ratio": 0.976
+  },
+  {
+   "kind": "sintong",
+   "linked": true,
+   "other_pid": "11000UQ120PS202503310010",
+   "pid": "11000UQ120PS202407010912",
+   "ratio": 0.945
+  },
+  {
+   "kind": "sintong",
+   "linked": true,
+   "other_pid": "11000UQ120PS202601310052",
+   "pid": "11000UQ120PS202407010913",
+   "ratio": 1.0
+  },
+  {
+   "kind": "sintong",
+   "linked": true,
+   "other_pid": "11000UQ120PS202407232705",
+   "pid": "11000UQ120PS202407010915",
+   "ratio": 1.0
+  },
+  {
+   "kind": "sintong",
+   "linked": true,
+   "other_pid": "11110UQ120PS202605210001",
+   "pid": "11000UQ120PS202407010915",
+   "ratio": 0.964
+  },
+  {
+   "kind": "sintong",
+   "linked": true,
+   "other_pid": "11200UQ120PS202607220001",
+   "pid": "11000UQ120PS202407010916",
+   "ratio": 0.991
+  },
+  {
+   "kind": "sintong",
+   "linked": true,
+   "other_pid": "11000UQ120PS202601310051",
+   "pid": "11000UQ120PS202407010920",
+   "ratio": 1.0
+  },
+  {
+   "kind": "sintong",
+   "linked": true,
+   "other_pid": "11000UQ120PS202505310057",
+   "pid": "11000UQ120PS202407010921",
+   "ratio": 1.0
+  },
+  {
+   "kind": "sintong",
+   "linked": true,
+   "other_pid": "11000UQ120PS202601310063",
+   "pid": "11000UQ120PS202407010922",
+   "ratio": 0.999
+  },
+  {
+   "kind": "sintong",
+   "linked": true,
+   "other_pid": "11000UQ120PS202601310054",
+   "pid": "11000UQ120PS202407010923",
+   "ratio": 1.0
+  },
+  {
+   "kind": "sintong",
+   "linked": true,
+   "other_pid": "11000UQ120PS202601310058",
+   "pid": "11000UQ120PS202407010926",
+   "ratio": 0.996
+  },
+  {
+   "kind": "sintong",
+   "linked": true,
+   "other_pid": "11000UQ120PS202601310061",
+   "pid": "11000UQ120PS202407010927",
+   "ratio": 0.996
+  },
+  {
+   "kind": "sintong",
+   "linked": true,
+   "other_pid": "11000UQ120PS202411014510",
+   "pid": "11000UQ120PS202407010930",
+   "ratio": 1.0
+  },
+  {
+   "kind": "sintong",
+   "linked": true,
+   "other_pid": "11000UQ120PS202601310050",
+   "pid": "11000UQ120PS202407010935",
+   "ratio": 1.0
+  },
+  {
+   "kind": "sintong",
+   "linked": true,
+   "other_pid": "11000UQ120PS202408313211",
+   "pid": "11000UQ120PS202407010936",
+   "ratio": 0.997
+  },
+  {
+   "kind": "sintong",
+   "linked": true,
+   "other_pid": "11000UQ120PS202411014205",
+   "pid": "11000UQ120PS202407010937",
+   "ratio": 1.0
+  },
+  {
+   "kind": "sintong",
+   "linked": true,
+   "other_pid": "11110UQ120PS202605210002",
+   "pid": "11000UQ120PS202407010940",
+   "ratio": 0.981
+  },
+  {
+   "kind": "sintong",
+   "linked": true,
+   "other_pid": "11410UQ120PS202605210002",
+   "pid": "11000UQ120PS202407010943",
+   "ratio": 0.999
+  },
+  {
+   "kind": "sintong",
+   "linked": true,
+   "other_pid": "11305UQ120PS202607060001",
+   "pid": "11000UQ120PS202407010948",
+   "ratio": 1.0
+  },
+  {
+   "kind": "sintong",
+   "linked": true,
+   "other_pid": "11000UQ120PS202601310076",
+   "pid": "11000UQ120PS202407010951",
+   "ratio": 1.0
+  },
+  {
+   "kind": "sintong",
+   "linked": true,
+   "other_pid": "11000UQ120PS202601310077",
+   "pid": "11000UQ120PS202407010952",
+   "ratio": 0.996
+  },
+  {
+   "kind": "sintong",
+   "linked": true,
+   "other_pid": "11000UQ120PS202601310078",
+   "pid": "11000UQ120PS202407010953",
+   "ratio": 0.885
+  },
+  {
+   "kind": "sintong",
+   "linked": true,
+   "other_pid": "11000UQ120PS202601310079",
+   "pid": "11000UQ120PS202407010954",
+   "ratio": 0.993
+  },
+  {
+   "kind": "sintong",
+   "linked": true,
+   "other_pid": "11000UQ120PS202601310075",
+   "pid": "11000UQ120PS202407010955",
+   "ratio": 0.991
+  },
+  {
+   "kind": "sintong",
+   "linked": true,
+   "other_pid": "11000UQ120PS202505310066",
+   "pid": "11000UQ120PS202407010956",
+   "ratio": 0.999
+  },
+  {
+   "kind": "sintong",
+   "linked": true,
+   "other_pid": "11000UQ120PS202505310065",
+   "pid": "11000UQ120PS202407010957",
+   "ratio": 0.998
+  },
+  {
+   "kind": "sintong",
+   "linked": true,
+   "other_pid": "11000UQ120PS202505310064",
+   "pid": "11000UQ120PS202407010958",
+   "ratio": 0.971
+  },
+  {
+   "kind": "sintong",
+   "linked": true,
+   "other_pid": "11000UQ120PS202505310063",
+   "pid": "11000UQ120PS202407010959",
+   "ratio": 0.994
+  },
+  {
+   "kind": "sintong",
+   "linked": true,
+   "other_pid": "11740UQ120PS202605200002",
+   "pid": "11000UQ120PS202407010960",
+   "ratio": 1.0
+  },
+  {
+   "kind": "sintong",
+   "linked": true,
+   "other_pid": "11000UQ120PS202601310073",
+   "pid": "11000UQ120PS202407010961",
+   "ratio": 1.0
+  },
+  {
+   "kind": "sintong",
+   "linked": true,
+   "other_pid": "11000UQ120PS202601310072",
+   "pid": "11000UQ120PS202407010962",
+   "ratio": 0.994
+  },
+  {
+   "kind": "sintong",
+   "linked": true,
+   "other_pid": "11320UQ120PS202605210001",
+   "pid": "11000UQ120PS202407010966",
+   "ratio": 0.985
+  },
+  {
+   "kind": "sintong",
+   "linked": true,
+   "other_pid": "11000UQ120PS202601310080",
+   "pid": "11000UQ120PS202407010969",
+   "ratio": 0.973
+  },
+  {
+   "kind": "sintong",
+   "linked": true,
+   "other_pid": "11000UQ120PS202505310061",
+   "pid": "11000UQ120PS202407010972",
+   "ratio": 1.0
+  },
+  {
+   "kind": "sintong",
+   "linked": true,
+   "other_pid": "11000UQ120PS202601310071",
+   "pid": "11000UQ120PS202411014518",
+   "ratio": 0.994
+  },
+  {
+   "kind": "sintong",
+   "linked": true,
+   "other_pid": "11000UQ120PS202411014120",
+   "pid": "11000UQ120PS202411014527",
+   "ratio": 0.981
+  },
+  {
+   "kind": "sintong",
+   "linked": true,
+   "other_pid": "11000UQ120PS202601310074",
+   "pid": "11000UQ120PS202502050008",
+   "ratio": 1.0
+  },
+  {
+   "kind": "sintong",
+   "linked": true,
+   "other_pid": "11000UQ120PS202411014243",
+   "pid": "11000UQ120PS202502050009",
+   "ratio": 0.995
+  },
+  {
+   "kind": "sintong",
+   "linked": true,
+   "other_pid": "11000UQ120PS202408313122",
+   "pid": "11000UQ120PS202502050010",
+   "ratio": 1.0
+  },
+  {
+   "kind": "sintong",
+   "linked": true,
+   "other_pid": "11710UQ120PS202605210002",
+   "pid": "11000UQ120PS202502050012",
+   "ratio": 1.0
+  },
+  {
+   "kind": "sintong",
+   "linked": true,
+   "other_pid": "11710UQ120PS202605210001",
+   "pid": "11000UQ120PS202502050013",
+   "ratio": 1.0
+  },
+  {
+   "kind": "sintong",
+   "linked": true,
+   "other_pid": "11470UQ120PS202605210002",
+   "pid": "11000UQ120PS202502050016",
+   "ratio": 0.997
+  },
+  {
+   "kind": "sintong",
+   "linked": true,
+   "other_pid": "11470UQ120PS202605210003",
+   "pid": "11000UQ120PS202502050017",
+   "ratio": 0.995
+  },
+  {
+   "kind": "sintong",
+   "linked": true,
+   "other_pid": "11470UQ120PS202605210004",
+   "pid": "11000UQ120PS202502050018",
+   "ratio": 1.0
+  },
+  {
+   "kind": "sintong",
+   "linked": true,
+   "other_pid": "11470UQ120PS202605210005",
+   "pid": "11000UQ120PS202502050019",
+   "ratio": 1.0
+  },
+  {
+   "kind": "sintong",
+   "linked": true,
+   "other_pid": "11170UQ120PS202607200001",
+   "pid": "11000UQ120PS202502050020",
+   "ratio": 1.0
+  },
+  {
+   "kind": "sintong",
+   "linked": true,
+   "other_pid": "11680UQ120PS202604280001",
+   "pid": "11000UQ120PS202505310002",
+   "ratio": 1.0
+  },
+  {
+   "kind": "sintong",
+   "linked": true,
+   "other_pid": "11000UQ120PS202411014157",
+   "pid": "11000UQ120PS202505310003",
+   "ratio": 1.0
+  },
+  {
+   "kind": "sintong",
+   "linked": true,
+   "other_pid": "11680UQ120PS202606300001",
+   "pid": "11000UQ120PS202505310003",
+   "ratio": 1.0
+  },
+  {
+   "kind": "sintong",
+   "linked": true,
+   "other_pid": "11680UQ120PS202605200003",
+   "pid": "11000UQ120PS202505310004",
+   "ratio": 1.0
+  },
+  {
+   "kind": "sintong",
+   "linked": true,
+   "other_pid": "11000UQ120PS202411014208",
+   "pid": "11000UQ120PS202505310020",
+   "ratio": 0.991
+  },
+  {
+   "kind": "sintong",
+   "linked": false,
+   "other_pid": "11000UQ120PS202411014227",
+   "pid": "11000UQ120PS202505310028",
+   "ratio": 0.142
+  },
+  {
+   "kind": "sintong",
+   "linked": true,
+   "other_pid": "11000UQ120PS202411014228",
+   "pid": "11000UQ120PS202505310029",
+   "ratio": 0.988
+  },
+  {
+   "kind": "sintong",
+   "linked": true,
+   "other_pid": "11560UQ120PS202607220001",
+   "pid": "11000UQ120PS202505310030",
+   "ratio": 0.996
+  },
+  {
+   "kind": "sintong",
+   "linked": true,
+   "other_pid": "11680UQ120PS202607300002",
+   "pid": "11000UQ120PS202601310001",
+   "ratio": 0.998
+  },
+  {
+   "kind": "sintong",
+   "linked": true,
+   "other_pid": "11680UQ120PS202607300001",
+   "pid": "11000UQ120PS202601310002",
+   "ratio": 0.997
+  },
+  {
+   "kind": "sintong",
+   "linked": true,
+   "other_pid": "11680UQ120PS202608280001",
+   "pid": "11000UQ120PS202601310003",
+   "ratio": 1.0
+  },
+  {
+   "kind": "sintong",
+   "linked": true,
+   "other_pid": "11740UQ120PS202605200005",
+   "pid": "11000UQ120PS202601310008",
+   "ratio": 1.0
+  },
+  {
+   "kind": "sintong",
+   "linked": true,
+   "other_pid": "11000UQ120PS202411014173",
+   "pid": "11000UQ120PS202601310013",
+   "ratio": 1.0
+  },
+  {
+   "kind": "sintong",
+   "linked": true,
+   "other_pid": "11000UQ120PS202411014180",
+   "pid": "11000UQ120PS202601310024",
+   "ratio": 0.992
+  },
+  {
+   "kind": "sintong",
+   "linked": true,
+   "other_pid": "11000UQ120PS202503310000",
+   "pid": "11000UQ120PS202601310032",
+   "ratio": 0.989
+  },
+  {
+   "kind": "sintong",
+   "linked": true,
+   "other_pid": "11000UQ120PS202411014384",
+   "pid": "11110UQ120PS202604010003",
+   "ratio": 1.0
+  },
+  {
+   "kind": "sintong",
+   "linked": true,
+   "other_pid": "11170UQ120PS202603120001",
+   "pid": "11170UQ120PS202603120002",
+   "ratio": 1.0
+  },
+  {
+   "kind": "sintong",
+   "linked": true,
+   "other_pid": "11000UQ120PS202601310064",
+   "pid": "11170UQ120PS202604100001",
+   "ratio": 1.0
+  },
+  {
+   "kind": "sintong",
+   "linked": true,
+   "other_pid": "11230UQ120PS202605210001",
+   "pid": "11230UQ120PS202603310001",
+   "ratio": 0.989
+  },
+  {
+   "kind": "sintong",
+   "linked": true,
+   "other_pid": "11260UQ120PS202605210001",
+   "pid": "11260UQ120PS202604140003",
+   "ratio": 1.0
+  },
+  {
+   "kind": "sintong",
+   "linked": true,
+   "other_pid": "11000UQ120PS202601310059",
+   "pid": "11290UQ120PS202604140001",
+   "ratio": 1.0
+  },
+  {
+   "kind": "sintong",
+   "linked": true,
+   "other_pid": "11380UQ120PS202605210001",
+   "pid": "11380UQ120PS202603100001",
+   "ratio": 0.995
+  },
+  {
+   "kind": "sintong",
+   "linked": true,
+   "other_pid": "11000UQ120PS202503310009",
+   "pid": "11380UQ120PS202604150001",
+   "ratio": 1.0
+  },
+  {
+   "kind": "sintong",
+   "linked": true,
+   "other_pid": "11380UQ120PS202605210002",
+   "pid": "11380UQ120PS202604150002",
+   "ratio": 0.998
+  },
+  {
+   "kind": "sintong",
+   "linked": true,
+   "other_pid": "11380UQ120PS202605210003",
+   "pid": "11380UQ120PS202604150003",
+   "ratio": 0.999
+  },
+  {
+   "kind": "sintong",
+   "linked": true,
+   "other_pid": "11000UQ120PS202601310049",
+   "pid": "11530UQ120PS202603110001",
+   "ratio": 1.0
+  },
+  {
+   "kind": "sintong",
+   "linked": true,
+   "other_pid": "11000UQ120PS202505317005",
+   "pid": "11530UQ120PS202603110002",
+   "ratio": 1.0
+  },
+  {
+   "kind": "sintong",
+   "linked": true,
+   "other_pid": "11560UQ120PS202602230001",
+   "pid": "11560UQ120PS202602230002",
+   "ratio": 0.983
+  },
+  {
+   "kind": "sintong",
+   "linked": true,
+   "other_pid": "11560UQ120PS202603100001",
+   "pid": "11560UQ120PS202603100002",
+   "ratio": 0.994
+  },
+  {
+   "kind": "sintong",
+   "linked": true,
+   "other_pid": "11590UQ120PS202605210001",
+   "pid": "11590UQ120PS202603050001",
+   "ratio": 0.998
+  },
+  {
+   "kind": "sintong",
+   "linked": true,
+   "other_pid": "11590UQ120PS202605210002",
+   "pid": "11590UQ120PS202603090001",
+   "ratio": 0.997
+  },
+  {
+   "kind": "sintong",
+   "linked": true,
+   "other_pid": "11000UQ120PS202411014483",
+   "pid": "11590UQ120PS202604100001",
+   "ratio": 1.0
+  },
+  {
+   "kind": "sintong",
+   "linked": true,
+   "other_pid": "11620UQ120PS202605200002",
+   "pid": "11620UQ120PS202603030001",
+   "ratio": 1.0
+  },
+  {
+   "kind": "sintong",
+   "linked": true,
+   "other_pid": "11620UQ120PS202605200001",
+   "pid": "11620UQ120PS202603160001",
+   "ratio": 1.0
+  },
+  {
+   "kind": "sintong",
+   "linked": true,
+   "other_pid": "11680UQ120PS202603090002",
+   "pid": "11680UQ120PS202603090001",
+   "ratio": 0.999
+  },
+  {
+   "kind": "sintong",
+   "linked": true,
+   "other_pid": "11680UQ120PS202605200001",
+   "pid": "11680UQ120PS202603100001",
+   "ratio": 1.0
+  },
+  {
+   "kind": "sintong",
+   "linked": true,
+   "other_pid": "11000UQ120PS202601310070",
+   "pid": "11680UQ120PS202604020001",
+   "ratio": 1.0
+  },
+  {
+   "kind": "sintong",
+   "linked": true,
+   "other_pid": "11710UQ120PS202607230002",
+   "pid": "11710UQ120PS202607230001",
+   "ratio": 1.0
+  },
+  {
+   "kind": "sintong",
+   "linked": true,
+   "other_pid": "11000UQ120PS202601310045",
+   "pid": "11740UQ120PS202604100001",
+   "ratio": 1.0
+  }
+ ],
+ "stage_gap_zones": [
+  {
+   "boundary_stage": "project",
+   "id": "x1007",
+   "name": "은마아파트",
+   "stage": "design_review"
+  },
+  {
+   "boundary_stage": "committee",
+   "id": "x2564",
+   "name": "수색12",
+   "stage": "designated"
+  },
+  {
+   "boundary_stage": "association",
+   "id": "x2603",
+   "name": "대방역세권",
+   "stage": "committee"
+  }
+ ],
+ "unmatched": [
+  {
+   "code": 1817,
+   "name": "여의도장미아파트",
+   "reason": "no_candidate",
+   "sgg": "영등포구"
+  },
+  {
+   "code": 2007,
+   "name": "청담삼성진흥",
+   "reason": "no_candidate",
+   "sgg": "강남구"
+  },
+  {
+   "code": 2022,
+   "name": "아현1",
+   "reason": "no_candidate",
+   "sgg": "마포구"
+  },
+  {
+   "code": 2025,
+   "name": "자양5재정비촉진구역",
+   "reason": "no_candidate",
+   "sgg": "광진구"
+  },
+  {
+   "code": 2117,
+   "name": "응암동101번지일대",
+   "reason": "no_candidate",
+   "sgg": "은평구"
+  },
+  {
+   "code": 2241,
+   "name": "한강로1가(삼각맨션일대)",
+   "reason": "no_candidate",
+   "sgg": "용산구"
+  },
+  {
+   "code": 2311,
+   "name": "반포미도2차",
+   "reason": "no_candidate",
+   "sgg": "서초구"
+  },
+  {
+   "code": 2610,
+   "name": "여의대방역세권",
+   "reason": "no_candidate",
+   "sgg": "영등포구"
+  },
+  {
+   "code": 2643,
+   "name": "대우효령",
+   "reason": "no_candidate",
+   "sgg": "서초구"
+  },
+  {
+   "code": 2863,
+   "name": "신설동역세권",
+   "reason": "no_candidate",
+   "sgg": "동대문구"
+  },
+  {
+   "code": 2869,
+   "name": "신이문2역세권",
+   "reason": "no_candidate",
+   "sgg": "동대문구"
+  },
+  {
+   "code": 2886,
+   "name": "효제1,2,3구역",
+   "reason": "no_candidate",
+   "sgg": "종로구"
+  },
+  {
+   "code": 2887,
+   "name": "쌍문2구역",
+   "reason": "no_candidate",
+   "sgg": "도봉구"
+  },
+  {
+   "code": 2890,
+   "name": "효창공원앞역세권",
+   "reason": "no_candidate",
+   "sgg": "용산구"
+  },
+  {
+   "code": 2891,
+   "name": "남성역A 역세권 활성화",
+   "reason": "no_candidate",
+   "sgg": "동작구"
+  }
+ ]
+}

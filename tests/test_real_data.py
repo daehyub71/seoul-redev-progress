@@ -11,6 +11,7 @@ from pathlib import Path
 import pytest
 
 from pipeline.boundary import centroid, contains, scope_report, select_scope, simplify_rings
+from pipeline.match import SGG_CODES
 from pipeline.shp import load_bundle
 from pipeline.xlsx import read_sheet
 from pipeline.zones import Zone, dump_json, parse_as_of, parse_lot, parse_zones, zones_document
@@ -84,14 +85,6 @@ BOUNDARY_ZIP = Path.home() / ".cache" / "seoul-redev-progress" / "raw" / "bounda
 ZONES_JSON = Path(__file__).resolve().parent.parent / "data" / "zones_status.json"
 ONBID_DIR = Path("/Users/sunchulkim/youtube_src/sudogwon-onbid")
 ADDR_INDEX = Path.home() / ".cache" / "sudogwon-onbid" / "addr_index.sqlite"
-# 자치구 코드(시군구 5자리) → 이름. 서울 25개 구.
-SGG_NAMES: dict[str, str] = {
-    "11110": "종로구", "11140": "중구", "11170": "용산구", "11200": "성동구", "11215": "광진구",
-    "11230": "동대문구", "11260": "중랑구", "11290": "성북구", "11305": "강북구", "11320": "도봉구",
-    "11350": "노원구", "11380": "은평구", "11410": "서대문구", "11440": "마포구", "11470": "양천구",
-    "11500": "강서구", "11530": "구로구", "11545": "금천구", "11560": "영등포구", "11590": "동작구",
-    "11620": "관악구", "11650": "서초구", "11680": "강남구", "11710": "송파구", "11740": "강동구",
-}
 # 다른 사업군 코드(PP0802 역세권 장기전세 사전검토)가 붙은 재개발 도형 — 표에 「입안 중」으로 명시했다.
 CROSS_FAMILY_PID: str = "11215UQ120PS202609020004"
 
@@ -167,7 +160,7 @@ def test_real_zone_lots_fall_inside_boundary_polygons(scope_polygons: list) -> N
     by_key: dict[tuple[str, str], list] = {}
     for poly in scope_polygons:
         if poly.kind in ("redev", "rebuild"):
-            by_key.setdefault((SGG_NAMES[poly.sgg_code], poly.name), []).append(poly)
+            by_key.setdefault((SGG_CODES[poly.sgg_code], poly.name), []).append(poly)
 
     resolved = inside = 0
     with AddrIndex(DEFAULT_INDEX_PATH) as index:
@@ -193,3 +186,140 @@ def test_real_zone_lots_fall_inside_boundary_polygons(scope_polygons: list) -> N
 
     assert resolved >= 250
     assert inside / resolved >= 0.90
+
+
+# ---------------------------------------------------------------- T2-6 빌드 통합 (원본 없으면 건너뜀)
+
+BUILD_OUT = Path(__file__).resolve().parent.parent / "data"
+
+
+@pytest.fixture(scope="module")
+def built(tmp_path_factory: pytest.TempPathFactory) -> dict[str, object]:
+    """빌드를 임시 폴더에 한 번 돌리고 결과 문서를 돌려준다."""
+    if not BOUNDARY_ZIP.exists() or not RAW_XLSX.exists():
+        pytest.skip("원본 캐시 없음")
+    from pipeline.build import build_outputs
+
+    out = build_outputs(RAW_XLSX.parent, 0.5)
+    return {"outputs": out, "dir": tmp_path_factory.mktemp("build")}
+
+
+def test_real_build_has_all_496_excel_zones(built: dict[str, object]) -> None:
+    from pipeline.build import Outputs
+
+    out = built["outputs"]
+    assert isinstance(out, Outputs)
+    excel = [d for d in out.zones_doc["zones"] if d["source"] == "status"]
+    assert len(excel) == 496
+    assert {d["id"] for d in excel} == {f"x{d['id'][1:]}" for d in excel}
+
+
+def test_real_build_match_counts(built: dict[str, object]) -> None:
+    from pipeline.build import Outputs
+
+    out = built["outputs"]
+    assert isinstance(out, Outputs)
+    counts = out.report["counts"]
+    print("\n맞춤 method:", counts["matched"], "unmatched:", counts["unmatched"])
+    print("conflicts:", counts["conflicts"], "geo:", counts["geo"])
+    assert counts["matched_total"] >= 440
+    assert counts["conflicts"] >= 0
+
+
+def test_real_build_known_zone_hongje4(built: dict[str, object]) -> None:
+    from pipeline.build import Outputs
+
+    out = built["outputs"]
+    assert isinstance(out, Outputs)
+    zone = next(d for d in out.zones_doc["zones"] if d["id"] == "x2439")
+    assert zone["pid"] == "11410UQ120PS202605210002"
+    assert zone["stage"] == "committee"
+
+
+def test_real_build_sintong_9_81_is_not_hongje4(built: dict[str, object]) -> None:
+    from pipeline.build import Outputs
+
+    out = built["outputs"]
+    assert isinstance(out, Outputs)
+    sintong_pid = "11000UQ120PS202502050006"
+    for d in out.zones_doc["zones"]:
+        if d.get("pid") == sintong_pid:
+            assert d["id"] != "x2439"
+
+
+def test_real_build_excluded_completed_is_ten(built: dict[str, object]) -> None:
+    from pipeline.build import Outputs
+
+    out = built["outputs"]
+    assert isinstance(out, Outputs)
+    assert len(out.report["excluded_completed"]) == 10
+    assert out.report["counts"]["excluded_completed"] == 10
+
+
+def test_real_build_is_byte_stable(built: dict[str, object]) -> None:
+    from pipeline.build import Outputs, build_outputs
+
+    out = built["outputs"]
+    assert isinstance(out, Outputs)
+    again = build_outputs(RAW_XLSX.parent, 0.5)
+    assert again.zones_text == out.zones_text
+    assert again.geojson_text == out.geojson_text
+    assert again.report_text == out.report_text
+
+
+def test_real_build_check_passes_on_data_dir() -> None:
+    from pipeline.build import build_outputs, check_outputs
+
+    if not BOUNDARY_ZIP.exists() or not RAW_XLSX.exists():
+        pytest.skip("원본 캐시 없음")
+    outputs = build_outputs(RAW_XLSX.parent, 0.5)
+    assert check_outputs(outputs, BUILD_OUT) == []
+
+
+def test_real_build_main_writes_twice_identical(tmp_path: Path) -> None:
+    from pipeline.build import main
+
+    if not BOUNDARY_ZIP.exists() or not RAW_XLSX.exists():
+        pytest.skip("원본 캐시 없음")
+    args = ["--cache", str(RAW_XLSX.parent), "--out", str(tmp_path)]
+    assert main(args) == 0
+    names = ("zones.json", "zones.geojson", "build_report.json")
+    first = {n: (tmp_path / n).read_bytes() for n in names}
+    assert main(args) == 0
+    assert {n: (tmp_path / n).read_bytes() for n in names} == first
+    assert main([*args, "--check"]) == 0  # 방금 쓴 폴더와 같은 내용이면 검사 통과
+
+
+def test_real_build_sintong_merged_into_partner(built: dict[str, object]) -> None:
+    """F5: 재개발 · 재건축과 겹치는 신통 도형은 따로 싣지 않고 상대 구역의 sintong 표식이 된다."""
+    from pipeline.build import Outputs
+
+    out = built["outputs"]
+    assert isinstance(out, Outputs)
+    docs = out.zones_doc["zones"]
+    by_id = {d["id"]: d for d in docs}
+    merged = out.report["merged_sintong"]
+    counts = out.report["counts"]
+    alias_sintong = sum(1 for d in docs if d["source"] == "status" and d["match"] == "alias"
+                        and any(e["pid"] == d["pid"] for e in d["sintong"]))
+    # 신통 231 = 경계만 + 합침 + 엑셀 구역에 직접 맞춤
+    assert counts["boundary_only"]["sintong"] + len(merged) + alias_sintong == 231
+    assert len(merged) >= 120
+    for m in merged:
+        assert f"b{m['pid']}" not in by_id
+        for into in m["into"]:
+            assert m["pid"] in {e["pid"] for e in by_id[into]["sintong"]}
+    # 홍제4 는 같은 이름 신통 도형과 합쳐지고, 홍제동 9-81 신통과는 섞이지 않는다
+    assert [e["pid"] for e in by_id["x2439"]["sintong"]] == ["11000UQ120PS202407010943"]
+
+
+def test_real_build_main_stops_without_geocoder(monkeypatch: pytest.MonkeyPatch, tmp_path: Path) -> None:
+    """주소 색인을 못 읽으면 결과가 조용히 달라지지 않게 멈춘다(--allow-no-geocoder 로만 진행)."""
+    if not BOUNDARY_ZIP.exists() or not RAW_XLSX.exists():
+        pytest.skip("원본 캐시 없음")
+    import pipeline.build as build
+
+    monkeypatch.setattr(build, "make_geocoder", lambda *a, **k: (None, None))
+    assert build.main(["--out", str(tmp_path)]) == 2
+    assert not (tmp_path / "zones.json").exists()
+    assert build.main(["--out", str(tmp_path), "--allow-no-geocoder"]) == 0

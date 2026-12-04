@@ -36,6 +36,11 @@ run_py() {
   step ruff "$VENV_BIN/ruff" check .
   step mypy "$VENV_BIN/mypy"
   step pytest "$VENV_BIN/pytest" -q
+  if [ -f "$HOME/.cache/seoul-redev-progress/raw/versions.json" ]; then
+    step data "$VENV_BIN/python" -m pipeline.build --check
+  else
+    echo "[data] SKIP (원본 캐시 없음)"
+  fi
 }
 
 run_web() {
