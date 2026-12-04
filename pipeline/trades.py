@@ -2,7 +2,8 @@
 
 오픈API 행을 받아 캐시(`~/.cache/seoul-redev-progress/trades`)에 연도 · 구별로 둔다.
 지번을 주소 색인으로 좌표로 바꿔 구역 도형 안에 든 거래만 센다.
-결과(data/trades.json)에는 구역별 집계만 들어가며, 지번 · 건물명 · 법정동은 넣지 않는다.
+결과(data/trades_index.json · data/trades/{zone_id}.json)에는 구역별 요약과 지번 목록만 들어가며,
+건물명 · 동 · 호는 넣지 않는다(F25, D23 · D24).
 """
 
 from __future__ import annotations
@@ -27,33 +28,38 @@ from typing import Any, Final
 from pipeline.boundary import contains
 from pipeline.fetch import DEFAULT_CACHE
 from pipeline.match import SGG_CODES
-from pipeline.zones import dump_json
 
 ROOT: Final[Path] = Path(__file__).resolve().parent.parent
 SERVICE: Final[str] = "tbLnOpendataRtmsV"
 PAGE: Final[int] = 1000
 PERIOD_MONTHS: Final[int] = 24
-RECENT_N: Final[int] = 10
+RECENT_MONTHS: Final[int] = 120
+PYEONG_M2: Final[float] = 3.3058
+MIN_BAND_N: Final[int] = 5
+BANDS: Final[tuple[str, ...]] = ("new10", "mid11_30", "old31", "detached")
 CACHE_DIR: Final[Path] = DEFAULT_CACHE.parent / "trades"
 KEY_ENV: Final[str] = "SEOUL_OPENAPI_KEY"
 SOURCE_NAME: Final[str] = "서울 열린데이터광장 OA-21275"
 REQUEST_INTERVAL_S: Final[float] = 0.3
 CURRENT_YEAR_TTL_DAYS: Final[int] = 6
 PREVIOUS_YEAR_TTL_DAYS: Final[int] = 31
-TRADES_NAME: Final[str] = "trades.json"
+INDEX_NAME: Final[str] = "trades_index.json"
+LEGACY_NAME: Final[str] = "trades.json"
+ZONE_DIR_NAME: Final[str] = "trades"
 REPORT_NAME: Final[str] = "trades_report.json"
 ZONES_NAME: Final[str] = "zones.json"
 GEOJSON_NAME: Final[str] = "zones.geojson"
 SIZE_LIMIT_BYTES: Final[int] = 1_500_000
+ZONE_LIMIT_BYTES: Final[int] = 300_000
 DEFAULT_ENV_FILE: Final[Path] = ROOT / ".env.local"
 DEFAULT_OUT: Final[Path] = ROOT / "data"
 # 격자 칸 크기(도). 도형 bbox 를 칸에 나눠 담아 점 하나가 가까운 도형만 본다.
 _GRID: Final[float] = 0.005
-# 문서에 들어가면 안 되는 원본 칸 이름(검사용).
-_FORBIDDEN_TOKENS: Final[tuple[str, ...]] = ("BLDG_NM", "MNO", "SNO", "STDG_NM", "CGG_NM", "CTRT_DAY")
 
 Transport = Callable[[str], str]
 Sleep = Callable[[float], None]
+# 출력 글을 토큰으로 나누는 기준(건물명 검사용).
+_TOKEN_SPLIT: Final[re.Pattern[str]] = re.compile(r'[\s\-.,()/"{}\[\]:]+')
 # (법정동 10자리 코드, 산 여부, 본번, 부번) → (lng, lat) 또는 None
 LotGeocode = Callable[[str, bool, int, int], tuple[float, float] | None]
 
@@ -79,6 +85,10 @@ class Trade:
         bu: 부번.
         cancelled: 해제 거래 여부.
         lot_kind: 지번구분 원래 값(LOTNO_SE). "1" · "2" 밖이면 좌표를 만들지 않는다.
+        land: 대지권면적(㎡). 없으면 None.
+        built: 준공(건축) 연도. 없거나 0 이면 None.
+        dong: 법정동 이름(지번 글에만 쓴다).
+        source: 자료 출처 이름("seoul" · 나중에 "molit").
     """
 
     date: str
@@ -93,6 +103,10 @@ class Trade:
     bu: int
     cancelled: bool
     lot_kind: str
+    land: float | None = None
+    built: int | None = None
+    dong: str = ""
+    source: str = "seoul"
 
 
 @dataclass(frozen=True)
@@ -344,6 +358,17 @@ def read_cache(cache_dir: Path, years: Sequence[int], cggs: Sequence[str]) -> li
     return rows
 
 
+def cache_fetched_through(cache_dir: Path, years: Sequence[int], cggs: Sequence[str]) -> str | None:
+    """캐시 파일 중 가장 늦게 받은 날짜(YYYY-MM-DD). 파일이 없으면 None."""
+    dates = [
+        loaded[0]
+        for year in years
+        for cgg in cggs
+        if (loaded := _read_cache_file(cache_dir / f"{year}_{cgg}.json")) is not None
+    ]
+    return max(dates) if dates else None
+
+
 # ---------- 행 읽기 ----------
 
 
@@ -362,6 +387,19 @@ def _number(row: Mapping[str, Any], key: str) -> float | None:
         return float(value)
     except (TypeError, ValueError):
         raise _ParseError("숫자") from None
+
+
+
+def _positive_or_none(value: float | None) -> float | None:
+    """0 이하 면적(아파트의 대지지분 0 등)은 값이 없는 것으로 본다."""
+    return value if value is not None and value > 0 else None
+
+def _optional_number(row: Mapping[str, Any], key: str) -> float | None:
+    """숫자 칸을 읽되, 읽지 못하면 None(없는 칸을 이유로 행을 버리지 않는다)."""
+    try:
+        return _number(row, key)
+    except _ParseError:
+        return None
 
 
 def _date_iso(text: str) -> str:
@@ -398,6 +436,7 @@ def _parse(row: Mapping[str, Any]) -> tuple[Trade | None, str]:
         floor_value = _number(row, "FLR")
         floor = None if floor_value is None else int(round(floor_value))
         lot_kind = _text(row, "LOTNO_SE")
+        built_value = _optional_number(row, "ARCH_YR")
         trade = Trade(
             date=date,
             use=use,
@@ -411,6 +450,10 @@ def _parse(row: Mapping[str, Any]) -> tuple[Trade | None, str]:
             bu=int(bu_text) if bu_text else 0,
             cancelled=bool(_text(row, "RTRCN_DAY")),
             lot_kind=lot_kind,
+            land=_positive_or_none(_optional_number(row, "LAND_AREA")),
+            built=None if not built_value else int(round(built_value)),
+            dong=_text(row, "STDG_NM"),
+            source="seoul",
         )
     except _ParseError as exc:
         return None, str(exc)
@@ -506,45 +549,189 @@ def _bbox(rings: Sequence[Sequence[tuple[float, float]]]) -> tuple[float, float,
     return min(xs), min(ys), max(xs), max(ys)
 
 
+# ---------- 행 도움 함수 ----------
+
+
+def lot_text(t: Trade) -> str:
+    """지번 글(예: 「사당동 1033-7」, 산이면 「사당동 산 12-3」)을 만든다.
+
+    Args:
+        t: 거래.
+
+    Returns:
+        법정동 이름과 지번을 합친 글.
+    """
+    number = f"산 {t.bon}" if t.san else str(t.bon)
+    if t.bu:
+        number = f"{number}-{t.bu}"
+    return f"{t.dong} {number}".strip()
+
+
+def ppp(t: Trade) -> int | None:
+    """대지지분 평당가(만원/평). 대지면적이 없거나 0 이하이면 None.
+
+    Args:
+        t: 거래.
+
+    Returns:
+        반올림한 평당가, 또는 None.
+    """
+    if t.land is None or t.land <= 0:
+        return None
+    return round(t.amount / (t.land / PYEONG_M2))
+
+
+def age_band(t: Trade) -> str | None:
+    """연령대 구분. 연립다세대는 계약 연도 - 준공 연도로 나눈다.
+
+    Args:
+        t: 거래.
+
+    Returns:
+        new10 · mid11_30 · old31(연립다세대), detached(단독다가구), 그 밖이나 준공 연도가 없으면 None.
+    """
+    if t.use == "단독다가구":
+        return "detached"
+    if t.use != "연립다세대" or t.built is None:
+        return None
+    age = int(t.date[:4]) - t.built
+    if age <= 10:
+        return "new10"
+    if age <= 30:
+        return "mid11_30"
+    return "old31"
+
+
 # ---------- 요약 ----------
 
 
-def _median_int(values: Sequence[float]) -> int:
-    """중앙값을 정수(반올림)로."""
-    return int(round(statistics.median(values)))
+@dataclass(frozen=True)
+class _Placed:
+    """구역 안에 든 거래와 그 좌표(lng, lat)."""
+
+    trade: Trade
+    lng: float
+    lat: float
 
 
-def _zone_doc(trades: Sequence[Trade]) -> dict[str, Any]:
-    """구역 하나의 요약 문서(지번 · 건물명 · 법정동 없음)."""
-    by_use: dict[str, dict[str, Any]] = {}
-    for use in sorted({t.use for t in trades}):
-        group = [t for t in trades if t.use == use]
-        per_m2 = [t.amount / t.area for t in group if t.area is not None and t.area > 0]
-        by_use[use] = {
-            "count": len(group),
-            "median_amount": _median_int([t.amount for t in group]),
-            "median_per_m2": round(statistics.median(per_m2), 1) if per_m2 else None,
-        }
-    months: dict[str, list[Trade]] = {}
-    for t in trades:
-        months.setdefault(t.date[:7], []).append(t)
-    monthly = [
-        {"ym": ym, "count": len(group), "median_amount": _median_int([t.amount for t in group])}
-        for ym, group in sorted(months.items())
-    ]
-    newest = sorted(trades, key=lambda t: (t.date, t.amount, t.use), reverse=True)[:RECENT_N]
-    recent = [
+def _dump(doc: Mapping[str, Any]) -> str:
+    """같은 입력이면 같은 바이트가 나오는 JSON 텍스트(끝 줄바꿈 포함)."""
+    return json.dumps(doc, ensure_ascii=False, sort_keys=True, separators=(",", ":")) + "\n"
+
+
+def _shift_months(end: datetime.date, back: int) -> datetime.date:
+    """끝 달에서 back 달 앞 달의 1일."""
+    index = end.year * 12 + end.month - 1 - back
+    return datetime.date(index // 12, index % 12 + 1, 1)
+
+
+def _row_key(t: Trade) -> tuple[str, int, str, str, float, int, bool]:
+    """최신순 정렬 키(같은 값이면 항상 같은 순서)."""
+    floor = -999 if t.floor is None else t.floor
+    return (t.date, t.amount, lot_text(t), t.use, t.area or 0.0, floor, t.cancelled)
+
+
+def _median_of_ppp(trades: Sequence[Trade], use: str) -> int | None:
+    """용도별 대지지분 평당가 중앙값(없으면 None)."""
+    values = [v for t in trades if t.use == use for v in [ppp(t)] if v is not None]
+    return _median_or_none(values)
+
+
+def _median_or_none(values: Sequence[float]) -> int | None:
+    """중앙값을 정수로(값이 없으면 None)."""
+    return int(round(statistics.median(values))) if values else None
+
+
+def _index_entry(
+    items: Sequence[_Placed], start: datetime.date | None, end: datetime.date | None
+) -> dict[str, Any]:
+    """구역 하나의 요약(trades_index.json 항목)."""
+    live = [p.trade for p in items if not p.trade.cancelled]
+    in_period = [t for t in live if start is not None and end is not None and start <= _day(t) <= end]
+    land_ppp: dict[str, Any] = {}
+    for band in BANDS:
+        values = [v for t in in_period if age_band(t) == band for v in [ppp(t)] if v is not None]
+        land_ppp[band] = (
+            {"median": _median_or_none(values), "n": len(values)} if len(values) >= MIN_BAND_N else None
+        )
+    newest = max(live, key=lambda t: (t.date, t.amount), default=None)
+    return {
+        "count_24m": len(in_period),
+        "land_ppp": land_ppp,
+        "latest": None if newest is None else {"date": newest.date, "amount": newest.amount},
+    }
+
+
+def _day(t: Trade) -> datetime.date:
+    """계약일을 날짜로."""
+    return datetime.date.fromisoformat(t.date)
+
+
+def _zone_file(zid: str, items: Sequence[_Placed], rows_since: str | None) -> dict[str, Any]:
+    """구역별 파일 문서. rows_since 가 있으면 그 날짜 이후 행만 싣는다(월별 · 지번은 전부)."""
+    trades = [p.trade for p in items]
+    live = [p for p in items if not p.trade.cancelled]
+    months = [t.date[:7] for t in trades]
+    first = min(months)
+    last = max(months)
+    first_index = int(first[:4]) * 12 + int(first[5:7]) - 1
+    last_index = int(last[:4]) * 12 + int(last[5:7]) - 1
+    monthly: list[dict[str, Any]] = []
+    for index in range(first_index, last_index + 1):
+        ym = f"{index // 12:04d}-{index % 12 + 1:02d}"
+        in_month = [p.trade for p in live if p.trade.date[:7] == ym]
+        monthly.append(
+            {
+                "ym": ym,
+                "n": len(in_month),
+                "ppp_multi": _median_of_ppp(in_month, "연립다세대"),
+                "ppp_detached": _median_of_ppp(in_month, "단독다가구"),
+            }
+        )
+    ordered = sorted(items, key=lambda p: _row_key(p.trade), reverse=True)
+    if rows_since is not None:
+        ordered = [p for p in ordered if p.trade.date >= rows_since]
+    rows = [
         {
-            "date": t.date,
-            "use": t.use,
-            "area": t.area,
-            "floor": t.floor,
-            "amount": t.amount,
-            "right": t.right,
+            "date": p.trade.date,
+            "use": p.trade.use,
+            "built": p.trade.built,
+            "lot": lot_text(p.trade),
+            "floor": p.trade.floor,
+            "amount": p.trade.amount,
+            "area": p.trade.area,
+            "land": p.trade.land,
+            "ppp": ppp(p.trade),
+            "cancelled": p.trade.cancelled,
         }
-        for t in newest
+        for p in ordered
     ]
-    return {"count": len(trades), "by_use": by_use, "monthly": monthly, "recent": recent}
+    best: dict[tuple[str, bool, int, int], _Placed] = {}
+    for p in live:
+        key = (p.trade.code, p.trade.san, p.trade.bon, p.trade.bu)
+        current = best.get(key)
+        if current is None or (p.trade.date, p.trade.amount) > (current.trade.date, current.trade.amount):
+            best[key] = p
+    lots = sorted(
+        (
+            {
+                "lot": lot_text(p.trade),
+                "lat": round(p.lat, 6),
+                "lng": round(p.lng, 6),
+                "last_amount": p.trade.amount,
+                "last_date": p.trade.date,
+            }
+            for p in best.values()
+        ),
+        key=lambda item: (item["lot"], item["lat"], item["lng"]),
+    )
+    return {
+        "zone_id": zid,
+        "monthly": monthly,
+        "rows": rows,
+        "lots": lots,
+        "rows_truncated": rows_since is not None,
+    }
 
 
 def summarize(
@@ -553,34 +740,33 @@ def summarize(
     geocode: LotGeocode,
     end: datetime.date | None = None,
     parse_failures: Mapping[str, int] | None = None,
-) -> tuple[dict[str, Any], dict[str, Any]]:
-    """거래 목록을 구역별 요약 문서와 보고서로 바꾼다.
+    fetched_through: str | None = None,
+) -> tuple[dict[str, str], dict[str, Any]]:
+    """거래 목록을 출력 파일 텍스트와 보고서로 바꾼다.
+
+    해제 거래도 구역 파일 목록에 남기고(취소선 표시용), 통계(건수 · 평당가 · 최근 거래)에서만 뺀다.
 
     Args:
-        trades: 읽은 거래 목록.
+        trades: 읽은 거래 목록(해제 포함).
         zones_geojson: zones.geojson 문서(Feature · properties.id · Polygon/MultiPolygon).
         geocode: (법정동 코드, 산, 본번, 부번) → (lng, lat) 함수.
         end: 기간 끝 날짜. None 이면 해제 아닌 거래의 가장 늦은 계약일.
         parse_failures: 읽기 실패 이유별 건수(보고서에 더한다).
+        fetched_through: 캐시 중 가장 늦게 받은 날짜(YYYY-MM-DD). 출처 표기에 쓴다.
 
     Returns:
-        (trades 문서, 보고서).
+        ({파일 이름: 텍스트}, 보고서). 파일 이름은 trades_index.json 과 trades/{zone_id}.json.
     """
     failures = dict(parse_failures or {})
     live = [t for t in trades if not t.cancelled]
-    cancelled_count = len(trades) - len(live)
     if end is None and live:
-        end = max(datetime.date.fromisoformat(t.date) for t in live)
-    if end is None:
-        start: datetime.date | None = None
-    else:
-        months_back = end.year * 12 + end.month - 1 - (PERIOD_MONTHS - 1)
-        start = datetime.date(months_back // 12, months_back % 12 + 1, 1)
+        end = max(_day(t) for t in live)
+    start = None if end is None else _shift_months(end, PERIOD_MONTHS - 1)
 
     report: dict[str, Any] = {
         "rows": len(trades) + sum(failures.values()),
         "parse_fail": failures,
-        "cancelled": cancelled_count,
+        "cancelled": len(trades) - len(live),
         "out_of_period": 0,
         "geocode_fail": {},
         "inside": 0,
@@ -591,14 +777,10 @@ def summarize(
     geocode_fail: Counter[str] = Counter()
     index = _ZoneIndex(zones_geojson)
     memo: dict[tuple[str, bool, int, int], tuple[float, float] | None] = {}
-    by_zone: dict[str, list[Trade]] = {}
+    placed: dict[str, list[_Placed]] = {}
     use_counts: Counter[str] = Counter()
 
-    for t in live:
-        day = datetime.date.fromisoformat(t.date)
-        if start is None or end is None or not (start <= day <= end):
-            report["out_of_period"] += 1
-            continue
+    for t in trades:
         if t.lot_kind not in ("1", "2"):
             geocode_fail["지번구분"] += 1
             continue
@@ -617,25 +799,38 @@ def summarize(
         if len(zones) > 1:
             report["multi_zone"] += 1
         for zid in zones:
-            by_zone.setdefault(zid, []).append(t)
-        use_counts[t.use] += 1
+            placed.setdefault(zid, []).append(_Placed(t, point[0], point[1]))
+        if not t.cancelled and start is not None and end is not None and start <= _day(t) <= end:
+            use_counts[t.use] += 1
+        elif not t.cancelled:
+            report["out_of_period"] += 1
+
+    outputs: dict[str, str] = {}
+    zone_index: dict[str, Any] = {}
+    for zid in sorted(placed):
+        items = placed[zid]
+        zone_index[zid] = _index_entry(items, start, end)
+        text = _dump(_zone_file(zid, items, None))
+        if len(text.encode("utf-8")) > ZONE_LIMIT_BYTES and end is not None:
+            cutoff = _shift_months(end, RECENT_MONTHS - 1).isoformat()
+            text = _dump(_zone_file(zid, items, cutoff))
+        outputs[f"{ZONE_DIR_NAME}/{zid}.json"] = text
+    outputs[INDEX_NAME] = _dump(
+        {
+            "as_of": None if end is None else end.isoformat(),
+            "sources": [{"name": SOURCE_NAME, "fetched_through": fetched_through}],
+            "zones": zone_index,
+        }
+    )
 
     report["geocode_fail"] = dict(sorted(geocode_fail.items()))
     report["by_use"] = dict(sorted(use_counts.items()))
-    zone_docs = {zid: _zone_doc(group) for zid, group in sorted(by_zone.items())}
-    report["zones"] = len(zone_docs)
+    report["zones"] = len(zone_index)
     report["period"] = {
         "from": start.isoformat() if start else None,
         "to": end.isoformat() if end else None,
     }
-    doc: dict[str, Any] = {
-        "period": report["period"],
-        "source": SOURCE_NAME,
-        "unit": "만원",
-        "count": len(zone_docs),
-        "zones": zone_docs,
-    }
-    return doc, report
+    return outputs, report
 
 
 # ---------- 주소 색인 · 실행 ----------
@@ -683,53 +878,107 @@ def _http_get(url: str) -> str:
     return body
 
 
+# ---------- 출력 · 검사 · 실행 ----------
+
+
 def build_document(
     rows: Sequence[dict[str, Any]],
     zones_geojson: Mapping[str, Any],
     geocode: LotGeocode,
     month: str | None,
-) -> tuple[str, dict[str, Any]]:
-    """원본 행으로 trades 문서 텍스트와 보고서를 만든다.
+    fetched_through: str | None = None,
+) -> tuple[dict[str, str], dict[str, Any]]:
+    """원본 행으로 출력 파일 텍스트와 보고서를 만든다.
 
     Args:
         rows: 원본 행 목록.
         zones_geojson: zones.geojson 문서.
         geocode: 지오코더.
         month: 색인 기준 달.
+        fetched_through: 캐시 중 가장 늦게 받은 날짜.
 
     Returns:
-        (trades.json 텍스트, 보고서).
+        ({파일 이름: 텍스트}, 보고서).
     """
     trades, failures = parse_rows(rows)
-    doc, report = summarize(trades, zones_geojson, geocode, parse_failures=failures)
+    outputs, report = summarize(
+        trades, zones_geojson, geocode, parse_failures=failures, fetched_through=fetched_through
+    )
     report["geocoder_month"] = month
-    return dump_json(doc), report
+    return outputs, report
 
 
-def _check(text: str, report: Mapping[str, Any], out_dir: Path, rows: Sequence[dict[str, Any]]) -> list[str]:
+def _check(
+    outputs: Mapping[str, str],
+    report: Mapping[str, Any],
+    out_dir: Path,
+    rows: Sequence[dict[str, Any]],
+) -> list[str]:
     """--check 항목을 검사한다. 실패 설명 목록(빈 목록이면 통과)."""
     failures: list[str] = []
-    path = out_dir / TRADES_NAME
-    if not path.is_file() or path.read_bytes() != text.encode("utf-8"):
-        failures.append(f"{TRADES_NAME} 재현 안 됨(파일 없음 또는 내용 다름)")
+    for name, text in outputs.items():
+        path = out_dir / name
+        if not path.is_file() or path.read_bytes() != text.encode("utf-8"):
+            failures.append(f"{name} 재현 안 됨(파일 없음 또는 내용 다름)")
+    zone_dir = out_dir / ZONE_DIR_NAME
+    expected = {Path(name).name for name in outputs if name.startswith(f"{ZONE_DIR_NAME}/")}
+    present = {p.name for p in zone_dir.glob("*.json")} if zone_dir.is_dir() else set()
+    for name in sorted(present - expected):
+        failures.append(f"{ZONE_DIR_NAME}/ 에 남은 파일: {name}")
+    if (out_dir / LEGACY_NAME).exists():
+        failures.append(f"더 이상 만들지 않는 {LEGACY_NAME} 이 남아 있음")
+
     zones_doc = json.loads((out_dir / ZONES_NAME).read_text(encoding="utf-8"))
     ids = {z["id"] for z in zones_doc["zones"]}
-    doc = json.loads(text)
-    for zid in doc["zones"]:
+    index_text = outputs[INDEX_NAME]
+    index = json.loads(index_text)
+    for zid in index["zones"]:
         if zid not in ids:
             failures.append(f"구역 id 가 zones.json 에 없음: {zid}")
-    for token in _FORBIDDEN_TOKENS:
-        if token in text:
-            failures.append(f"문서에 원본 칸 이름이 있음: {token}")
-    names = {_text(r, "STDG_NM") for r in rows} - {""}
-    for name in sorted(names):
-        if name in text:
-            failures.append("문서에 법정동 이름이 있음")
-            break
-    if len(text.encode("utf-8")) > SIZE_LIMIT_BYTES:
-        failures.append(f"크기 초과: {len(text.encode('utf-8'))} > {SIZE_LIMIT_BYTES}")
-    if report.get("zones") != len(doc["zones"]):
-        failures.append("보고서 구역 수가 문서와 다름")
+        if f"{ZONE_DIR_NAME}/{zid}.json" not in outputs:
+            failures.append(f"구역 파일이 없음: {zid}")
+
+    all_text = "\n".join(outputs.values())
+    if "BLDG_NM" in all_text:
+        failures.append("출력에 원본 칸 이름 BLDG_NM 이 있음")
+    trades, _ = parse_rows(rows)
+    dong_names = {_text(r, "STDG_NM") for r in rows} - {""}
+    lot_texts = {lot_text(t) for t in trades}
+    building = {_text(r, "BLDG_NM") for r in rows} - {""}
+    uses = {t.use for t in trades}
+    # 글자 덩어리(토큰) 단위로 맞춘다. 숫자 · 하이픈만 있는 이름은 지번과 구분할 수 없고,
+    # 용도 낱말(예: 오피스텔)은 건물명이 아니라 공개 분류라서 뺀다.
+    tokens = {t for text in outputs.values() for t in _TOKEN_SPLIT.split(text) if t}
+    leaked = []
+    for name in sorted(building):
+        if len(name) < 3 or name in dong_names or name in lot_texts or name in uses:
+            continue
+        if re.fullmatch(r"[\d\s-]+", name):
+            continue
+        if _TOKEN_SPLIT.search(name) is None:
+            hit = name in tokens
+        else:
+            hit = name in all_text
+        if hit:
+            leaked.append(name)
+    if leaked:
+        failures.append(f"출력에 건물명이 있음: {len(leaked)}건")
+    try:
+        key = load_key()
+    except TradesError:
+        key = ""
+    if key and key in all_text:
+        failures.append("출력에 인증키가 있음")
+
+    index_bytes = len(index_text.encode("utf-8"))
+    if index_bytes > SIZE_LIMIT_BYTES:
+        failures.append(f"색인 크기 초과: {index_bytes} > {SIZE_LIMIT_BYTES}")
+    for name, text in outputs.items():
+        size = len(text.encode("utf-8"))
+        if name != INDEX_NAME and size > ZONE_LIMIT_BYTES:
+            failures.append(f"구역 파일 크기 초과: {name} {size} > {ZONE_LIMIT_BYTES}")
+    if report.get("zones") != len(index["zones"]):
+        failures.append("보고서 구역 수가 색인과 다름")
     return failures
 
 
@@ -747,7 +996,7 @@ def main(argv: Sequence[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description="서울 실거래 구역별 요약")
     parser.add_argument("--years", default=default_years, help="연도 목록(쉼표)")
     parser.add_argument("--offline", action="store_true", help="받지 않고 캐시만 쓴다")
-    parser.add_argument("--check", action="store_true", help="캐시로 만든 결과와 data/trades.json 비교")
+    parser.add_argument("--check", action="store_true", help="캐시로 만든 결과와 data/ 출력 비교")
     parser.add_argument("--cache", type=Path, default=CACHE_DIR, help="캐시 폴더")
     parser.add_argument("--out", type=Path, default=DEFAULT_OUT, help="출력 폴더")
     args = parser.parse_args(argv)
@@ -773,10 +1022,12 @@ def main(argv: Sequence[str] | None = None) -> int:
 
     zones_geojson = json.loads((args.out / GEOJSON_NAME).read_text(encoding="utf-8"))
     rows = read_cache(args.cache, years, cggs)
-    text, report = build_document(rows, zones_geojson, geocode, month)
+    outputs, report = build_document(
+        rows, zones_geojson, geocode, month, fetched_through=cache_fetched_through(args.cache, years, cggs)
+    )
 
     if args.check:
-        failures = _check(text, report, args.out, rows)
+        failures = _check(outputs, report, args.out, rows)
         if failures:
             print(f"[trades] 검사 실패 {len(failures)}건")
             for line in failures:
@@ -785,16 +1036,29 @@ def main(argv: Sequence[str] | None = None) -> int:
         print(f"[trades] 검사 통과 · 구역 {report['zones']} · 기간 안 거래 {report['inside']}")
         return 0
 
-    out_path = args.out / TRADES_NAME
-    if not out_path.is_file() or out_path.read_text(encoding="utf-8") != text:
-        out_path.write_text(text, encoding="utf-8")
-        state = "갱신"
-    else:
-        state = "내용 같음"
-    (args.out / REPORT_NAME).write_text(dump_json(report), encoding="utf-8")
+    zone_dir = args.out / ZONE_DIR_NAME
+    zone_dir.mkdir(parents=True, exist_ok=True)
+    states: list[str] = []
+    for name, text in outputs.items():
+        path = args.out / name
+        data = text.encode("utf-8")
+        if not path.is_file() or path.read_bytes() != data:
+            path.write_bytes(data)
+            states.append(name)
+    kept = {Path(name).name for name in outputs if name.startswith(f"{ZONE_DIR_NAME}/")}
+    removed = 0
+    for stale in zone_dir.glob("*.json"):
+        if stale.name not in kept:
+            stale.unlink()
+            removed += 1
+    legacy = args.out / LEGACY_NAME
+    if legacy.exists():
+        legacy.unlink()
+    (args.out / REPORT_NAME).write_text(_dump(report), encoding="utf-8")
     print(
         f"[trades] 실거래 {report['rows']}건 · 기간 안 {report['inside']} · "
-        f"구역 {report['zones']} · 좌표 실패 {sum(report['geocode_fail'].values())} · {state}"
+        f"구역 {report['zones']} · 파일 갱신 {len(states)} · 지운 파일 {removed} · "
+        f"좌표 실패 {sum(report['geocode_fail'].values())}"
     )
     return 0
 

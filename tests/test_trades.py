@@ -18,9 +18,13 @@ from pipeline.trades import (
     SyncReport,
     Trade,
     TradesError,
+    _check,
+    age_band,
     fetch_year_gu,
     load_key,
+    lot_text,
     parse_row,
+    ppp,
     summarize,
     sync,
 )
@@ -324,180 +328,232 @@ def test_trades_parse_row_marks_cancelled() -> None:
     assert _trade(RTRCN_DAY="20270101").cancelled is True
 
 
-# ---------- 요약 ----------
+# ---------- 행 읽기: 새 칸 ----------
 
 
-def test_trades_summarize_excludes_cancelled() -> None:
+def test_trades_parse_row_reads_land_built_dong_source() -> None:
+    trade = _trade()
+
+    assert trade.land == 32.0
+    assert trade.built == 2002
+    assert trade.dong == "신정동"
+    assert trade.source == "seoul"
+
+
+def test_trades_parse_row_zero_or_blank_built_and_land_are_none() -> None:
+    assert _trade(ARCH_YR="0").built is None
+    assert _trade(ARCH_YR="").built is None
+    assert _trade(LAND_AREA="").land is None
+
+
+# ---------- 도움 함수 ----------
+
+
+def test_trades_lot_text_plain_and_bu_zero() -> None:
+    assert lot_text(_trade()) == "신정동 1012-22"
+    assert lot_text(_trade(SNO="")) == "신정동 1012"
+
+
+def test_trades_lot_text_san() -> None:
+    assert lot_text(_trade(LOTNO_SE="2", MNO="12", SNO="3")) == "신정동 산 12-3"
+
+
+def test_trades_ppp_uses_land_in_pyeong() -> None:
+    # 대지 33.058㎡ = 10평 → 10000만원 / 10평 = 1000만원/평
+    assert ppp(_trade(LAND_AREA=33.058, THING_AMT="10000")) == 1000
+
+
+def test_trades_ppp_none_without_land() -> None:
+    assert ppp(_trade(LAND_AREA="")) is None
+    assert ppp(_trade(LAND_AREA=0)) is None
+
+
+def test_trades_age_band_multi_family_by_age() -> None:
+    # 계약 2026년 기준: 나이 = 2026 - 준공 연도
+    assert age_band(_trade(ARCH_YR="2016")) == "new10"  # 10년
+    assert age_band(_trade(ARCH_YR="2000")) == "mid11_30"  # 26년
+    assert age_band(_trade(ARCH_YR="1995")) == "old31"  # 31년
+    assert age_band(_trade(ARCH_YR="")) is None
+
+
+def test_trades_age_band_detached_and_other_uses() -> None:
+    assert age_band(_trade(BLDG_USG="단독다가구")) == "detached"
+    assert age_band(_trade(BLDG_USG="아파트")) is None
+
+
+# ---------- 요약 · 출력 ----------
+
+
+def _run(
+    trades: list[Trade], geo: FakeGeo, end: datetime.date | None = None
+) -> tuple[dict[str, str], dict[str, Any]]:
+    """기본 구역 A 하나로 요약을 만든다."""
+    return summarize(trades, _zones_geojson(ZONE_A), geo, end=end, fetched_through="2026-12-04")
+
+
+def _index(outputs: dict[str, str]) -> dict[str, Any]:
+    """trades_index.json 을 읽는다."""
+    return json.loads(outputs["trades_index.json"])
+
+
+def _zone(outputs: dict[str, str], zid: str) -> dict[str, Any]:
+    """구역 파일 하나를 읽는다."""
+    return json.loads(outputs[f"trades/{zid}.json"])
+
+
+def test_trades_index_count_and_latest_exclude_cancelled() -> None:
     geo = _geo_for(((1012, 22, False), INSIDE_A))
-    trades = [_trade(), _trade(RTRCN_DAY="20261210")]
 
-    doc, report = summarize(trades, _zones_geojson(ZONE_A), geo)
+    outputs, _ = _run([_trade(), _trade(RTRCN_DAY="20261210")], geo)
 
-    assert report["cancelled"] == 1
-    assert doc["zones"]["zA"]["count"] == 1
+    zone = _index(outputs)["zones"]["zA"]
+    assert zone["count_24m"] == 1
+    assert zone["latest"] == {"date": "2026-12-03", "amount": 21500}
+    assert _index(outputs)["as_of"] == "2026-12-03"
+    assert _index(outputs)["sources"][0]["fetched_through"] == "2026-12-04"
 
 
-def test_trades_summarize_period_starts_on_first_day_23_months_back() -> None:
-    # 끝 2026-12 에서 23달 앞 = 2025-01 → 기간 2025-01-01 ~ 2026-12-03(24개월)
+def test_trades_count_24m_excludes_older_rows_but_keeps_them_listed() -> None:
+    geo = _geo_for(((1012, 22, False), INSIDE_A), ((13, 0, False), INSIDE_A))
+
+    outputs, _ = _run([_trade(CTRT_DAY="20241231"), _trade(CTRT_DAY="20261203", MNO="13", SNO="")], geo)
+
+    assert _index(outputs)["zones"]["zA"]["count_24m"] == 1
+    assert len(_zone(outputs, "zA")["rows"]) == 2
+
+
+def test_trades_zone_file_lists_cancelled_rows_newest_first() -> None:
+    geo = _geo_for(((1012, 22, False), INSIDE_A))
+    trades = [_trade(CTRT_DAY="20261001"), _trade(CTRT_DAY="20261203", RTRCN_DAY="20261210")]
+
+    outputs, _ = _run(trades, geo)
+
+    rows = _zone(outputs, "zA")["rows"]
+    assert [r["date"] for r in rows] == ["2026-12-03", "2026-10-01"]
+    assert [r["cancelled"] for r in rows] == [True, False]
+    assert rows[0]["lot"] == "신정동 1012-22"
+    expected_keys = {"date", "use", "built", "lot", "floor", "amount", "area", "land", "ppp", "cancelled"}
+    assert set(rows[0]) == expected_keys
+
+
+def test_trades_lots_one_per_lot_with_live_trade_and_rounded_point() -> None:
+    geo = _geo_for(((1012, 22, False), INSIDE_A), ((13, 0, False), INSIDE_A))
+    trades = [
+        _trade(CTRT_DAY="20261001"),
+        _trade(CTRT_DAY="20261203", THING_AMT="30000"),
+        _trade(MNO="13", SNO="", RTRCN_DAY="20261210"),  # 해제뿐인 지번은 뺀다
+    ]
+
+    outputs, _ = _run(trades, geo)
+
+    lots = _zone(outputs, "zA")["lots"]
+    assert len(lots) == 1
+    assert lots[0] == {
+        "lot": "신정동 1012-22",
+        "lat": 37.502,
+        "lng": 127.002,
+        "last_amount": 30000,
+        "last_date": "2026-12-03",
+    }
+
+
+def test_trades_monthly_is_contiguous_with_ppp_by_use() -> None:
     geo = _geo_for(((1012, 22, False), INSIDE_A))
     trades = [
-        _trade(CTRT_DAY="20250101"),  # 첫 달 1일: 포함
-        _trade(CTRT_DAY="20241231", MNO="2"),  # 그 전날: 제외
-        _trade(CTRT_DAY="20261203", MNO="3"),
+        _trade(CTRT_DAY="20260803", THING_AMT="10000", LAND_AREA=33.058),  # 연립 1000
+        _trade(CTRT_DAY="20260815", THING_AMT="6000", LAND_AREA=33.058, BLDG_USG="단독다가구"),  # 단독 600
+        _trade(CTRT_DAY="20261005"),
     ]
-    geo.points[(2, 22, False)] = INSIDE_A
-    geo.points[(3, 22, False)] = INSIDE_A
 
-    doc, report = summarize(trades, _zones_geojson(ZONE_A), geo)
+    outputs, _ = _run(trades, geo)
 
-    assert doc["period"] == {"from": "2025-01-01", "to": "2026-12-03"}
-    assert report["out_of_period"] == 1
-    assert doc["zones"]["zA"]["count"] == 2
-
-
-def test_trades_summarize_san_lot_is_geocoded_as_san() -> None:
-    geo = _geo_for(((1012, 22, True), INSIDE_A))
-
-    doc, _ = summarize([_trade(LOTNO_SE="2")], _zones_geojson(ZONE_A), geo)
-
-    assert geo.calls == [(CODE, True, 1012, 22)]
-    assert doc["zones"]["zA"]["count"] == 1
+    monthly = _zone(outputs, "zA")["monthly"]
+    assert [m["ym"] for m in monthly] == ["2026-08", "2026-09", "2026-10"]
+    assert monthly[0] == {"ym": "2026-08", "n": 2, "ppp_multi": 1000, "ppp_detached": 600}
+    assert monthly[1] == {"ym": "2026-09", "n": 0, "ppp_multi": None, "ppp_detached": None}
 
 
-def test_trades_summarize_unknown_lot_kind_is_geocode_fail() -> None:
+def test_trades_land_ppp_band_null_below_five_and_median_at_five() -> None:
     geo = _geo_for(((1012, 22, False), INSIDE_A))
+    trades = [
+        _trade(CTRT_DAY=f"202601{d:02d}", THING_AMT=str(v * 10000), LAND_AREA=33.058, ARCH_YR="2020")
+        for d, v in zip(range(1, 6), range(1, 6), strict=True)
+    ]
 
-    doc, report = summarize([_trade(LOTNO_SE="3")], _zones_geojson(ZONE_A), geo)
+    outputs, _ = _run(trades[:4], geo)
+    assert _index(outputs)["zones"]["zA"]["land_ppp"]["new10"] is None
 
-    assert geo.calls == []
-    assert report["geocode_fail"] == {"지번구분": 1}
-    assert doc["zones"] == {}
-
-
-def test_trades_summarize_missing_index_entry_is_geocode_fail() -> None:
-    geo = _geo_for()
-
-    _, report = summarize([_trade()], _zones_geojson(ZONE_A), geo)
-
-    assert report["geocode_fail"] == {"색인에 없음": 1}
-    assert report["outside"] == 0
+    outputs, _ = _run(trades, geo)
+    band = _index(outputs)["zones"]["zA"]["land_ppp"]
+    assert band["new10"] == {"median": 3000, "n": 5}
+    assert band["mid11_30"] is None
+    assert band["detached"] is None
 
 
-def test_trades_summarize_memoizes_same_lot() -> None:
-    geo = _geo_for(((1012, 22, False), INSIDE_A))
-
-    doc, _ = summarize([_trade(), _trade(CTRT_DAY="20261101")], _zones_geojson(ZONE_A), geo)
-
-    assert len(geo.calls) == 1
-    assert doc["zones"]["zA"]["count"] == 2
-
-
-def test_trades_summarize_overlap_counts_in_both_zones() -> None:
-    geo = _geo_for(((1012, 22, False), INSIDE_BOTH))
-
-    doc, report = summarize([_trade()], _zones_geojson(ZONE_A, ZONE_B), geo)
-
-    assert doc["zones"]["zA"]["count"] == 1
-    assert doc["zones"]["zB"]["count"] == 1
-    assert report["multi_zone"] == 1
-    assert report["inside"] == 1
-
-
-def test_trades_summarize_outside_zones_counted() -> None:
+def test_trades_outside_zone_writes_only_index() -> None:
     geo = _geo_for(((1012, 22, False), OUTSIDE))
 
-    doc, report = summarize([_trade()], _zones_geojson(ZONE_A), geo)
+    outputs, report = _run([_trade()], geo)
 
+    assert set(outputs) == {"trades_index.json"}
+    assert _index(outputs)["zones"] == {}
     assert report["outside"] == 1
-    assert report["inside"] == 0
-    assert doc["zones"] == {}
-    assert doc["count"] == 0
 
 
-def test_trades_summarize_median_and_per_m2() -> None:
-    geo = _geo_for(
-        ((1, 22, False), INSIDE_A),
-        ((2, 22, False), INSIDE_A),
-        ((3, 22, False), INSIDE_A),
-    )
-    trades = [
-        _trade(MNO="1", THING_AMT="10000", ARCH_AREA=50.0),
-        _trade(MNO="2", THING_AMT="20000", ARCH_AREA=100.0, CTRT_DAY="20261101"),
-        _trade(MNO="3", THING_AMT="30000", ARCH_AREA=60.0, CTRT_DAY="20261002"),
-    ]
+def test_trades_overlap_writes_both_zone_files() -> None:
+    geo = _geo_for(((1012, 22, False), INSIDE_BOTH))
 
-    doc, _ = summarize(trades, _zones_geojson(ZONE_A), geo)
+    outputs, report = summarize([_trade()], _zones_geojson(ZONE_A, ZONE_B), geo, fetched_through=None)
 
-    use = doc["zones"]["zA"]["by_use"]["연립다세대"]
-    assert use["count"] == 3
-    assert use["median_amount"] == 20000
-    # ㎡당: 200, 200, 500 → 중앙값 200.0
-    assert use["median_per_m2"] == 200.0
+    assert {"trades/zA.json", "trades/zB.json"} <= set(outputs)
+    assert report["multi_zone"] == 1
 
 
-def test_trades_summarize_per_m2_none_without_area() -> None:
+def test_trades_output_has_no_building_name_or_dong_unit() -> None:
     geo = _geo_for(((1012, 22, False), INSIDE_A))
 
-    doc, _ = summarize([_trade(ARCH_AREA="")], _zones_geojson(ZONE_A), geo)
+    outputs, _ = _run([_trade()], geo)
 
-    use = doc["zones"]["zA"]["by_use"]["연립다세대"]
-    assert use["median_per_m2"] is None
-    assert use["median_amount"] == 21500
-
-
-def test_trades_summarize_monthly_sorted_and_only_months_with_trades() -> None:
-    geo = _geo_for(
-        ((1, 22, False), INSIDE_A),
-        ((2, 22, False), INSIDE_A),
-        ((3, 22, False), INSIDE_A),
-    )
-    trades = [
-        _trade(MNO="1", CTRT_DAY="20261103"),
-        _trade(MNO="2", CTRT_DAY="20260803", THING_AMT="10000"),
-        _trade(MNO="3", CTRT_DAY="20260805", THING_AMT="30000"),
-    ]
-
-    doc, _ = summarize(trades, _zones_geojson(ZONE_A), geo)
-
-    monthly = doc["zones"]["zA"]["monthly"]
-    assert [m["ym"] for m in monthly] == ["2026-08", "2026-11"]
-    assert monthly[0] == {"ym": "2026-08", "count": 2, "median_amount": 20000}
+    for text in outputs.values():
+        assert "세광주택" not in text
+        assert "BLDG_NM" not in text
 
 
-def test_trades_summarize_recent_sorted_and_limited() -> None:
-    geo = _geo_for(*[((i, 22, False), INSIDE_A) for i in range(1, 13)])
-    trades = [_trade(MNO=str(i), CTRT_DAY=f"2026{i:02d}15") for i in range(1, 13)]
+def test_trades_same_input_same_bytes_in_any_order() -> None:
+    geo = _geo_for(((1012, 22, False), INSIDE_A), ((2, 22, False), INSIDE_BOTH))
+    trades = [_trade(MNO="1012"), _trade(MNO="2", CTRT_DAY="20260301")]
 
-    doc, _ = summarize(trades, _zones_geojson(ZONE_A), geo)
-
-    recent = doc["zones"]["zA"]["recent"]
-    assert len(recent) == 10
-    assert [r["date"] for r in recent] == [f"2026-{m:02d}-15" for m in range(12, 2, -1)]
-    assert set(recent[0]) == {"date", "use", "area", "floor", "amount", "right"}
-
-
-def test_trades_summarize_document_has_no_identifying_fields() -> None:
-    geo = _geo_for(((1012, 22, False), INSIDE_A))
-
-    doc, _ = summarize([_trade()], _zones_geojson(ZONE_A), geo)
-    text = json.dumps(doc, ensure_ascii=False)
-
-    for token in ("BLDG_NM", "MNO", "SNO", "세광주택", "신정동", "1012", "양천구"):
-        assert token not in text
-    assert doc["source"] == "서울 열린데이터광장 OA-21275"
-    assert doc["unit"] == "만원"
-
-
-def test_trades_summarize_same_input_same_bytes() -> None:
-    geo_points = {(1, 22, False): INSIDE_A, (2, 22, False): INSIDE_BOTH}
-    trades = [_trade(MNO="1"), _trade(MNO="2", CTRT_DAY="20260301")]
-
-    first, _ = summarize(trades, _zones_geojson(ZONE_A, ZONE_B), _geo_for(*geo_points.items()))
+    first, _ = summarize(trades, _zones_geojson(ZONE_A, ZONE_B), geo, fetched_through="2026-12-04")
     second, _ = summarize(
-        list(reversed(trades)), _zones_geojson(ZONE_A, ZONE_B), _geo_for(*geo_points.items())
+        list(reversed(trades)), _zones_geojson(ZONE_A, ZONE_B), geo, fetched_through="2026-12-04"
     )
 
-    assert json.dumps(first, sort_keys=True) == json.dumps(second, sort_keys=True)
+    assert first == second
+    assert all(text.endswith("}\n") for text in first.values())
+
+
+def test_trades_zone_file_truncates_rows_but_keeps_monthly(monkeypatch: pytest.MonkeyPatch) -> None:
+    import pipeline.trades as trades_mod
+
+    monkeypatch.setattr(trades_mod, "ZONE_LIMIT_BYTES", 1000)
+    geo = _geo_for(((1012, 22, False), INSIDE_A), ((13, 0, False), INSIDE_A))
+    trades = [_trade(CTRT_DAY="20150301"), _trade(CTRT_DAY="20260101", MNO="13", SNO="")]
+
+    outputs, _ = _run(trades, geo)
+
+    zone = _zone(outputs, "zA")
+    assert zone["rows_truncated"] is True
+    assert [r["date"] for r in zone["rows"]] == ["2026-01-01"]
+    assert zone["monthly"][0]["ym"] == "2015-03"
+
+
+def test_trades_check_flags_building_name_leak(tmp_path: Path) -> None:
+    (tmp_path / "zones.json").write_text(json.dumps({"zones": []}), encoding="utf-8")
+    leaked = json.dumps({"as_of": "세광주택", "zones": {}}, ensure_ascii=False) + "\n"
+
+    failures = _check({"trades_index.json": leaked}, {"zones": 0}, tmp_path, [_row()])
+
+    assert any("건물명" in line for line in failures)
 
 
 # ---------- 키 ----------
@@ -540,3 +596,9 @@ def test_trades_needs_fetch_previous_year_monthly_older_never() -> None:
     assert _needs_fetch(2025, "2026-11-01", today) is True  # 33일
     assert _needs_fetch(2025, "2026-11-20", today) is False  # 14일
     assert _needs_fetch(2024, "2025-01-01", today) is False
+
+
+def test_trades_parse_row_zero_land_is_none() -> None:
+    """아파트처럼 대지지분이 0으로 오면 값 없음으로 둔다."""
+    t = parse_row(_row(LAND_AREA=0))
+    assert t is not None and t.land is None

@@ -522,13 +522,17 @@ def check_outputs(outputs: Outputs, out_dir: Path) -> list[str]:
     for item in items:
         if item["type"] == "news" and not host_allowed(item["url"]):
             failures.append(f"⑪ 소식 항목 {item['id']} 의 주소가 허용 도메인 밖이다")
-    # ⑫ 실거래 요약(trades.json)이 있으면 그 구역 id 가 모두 zones.json 에 있다
-    trades_path = out_dir / "trades.json"
-    if trades_path.is_file():
-        trade_zones = json.loads(trades_path.read_text(encoding="utf-8"))["zones"]
+    # ⑫ 실거래 색인(trades_index.json)의 구역 id 가 모두 zones.json 에 있고, 구역 파일마다 색인에 있다
+    index_path = out_dir / "trades_index.json"
+    if index_path.is_file():
+        trade_zones = json.loads(index_path.read_text(encoding="utf-8"))["zones"]
         for zid in trade_zones:
             if zid not in ids:
                 failures.append(f"⑫ 실거래 구역 id 가 zones.json 에 없음: {zid}")
+        trade_dir = out_dir / "trades"
+        for zone_file in sorted(trade_dir.glob("*.json")) if trade_dir.is_dir() else []:
+            if zone_file.stem not in trade_zones:
+                failures.append(f"⑫ 실거래 구역 파일이 색인에 없음: {zone_file.name}")
     return failures
 
 

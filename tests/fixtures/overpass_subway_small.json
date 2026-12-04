@@ -1,0 +1,61 @@
+{
+  "version": 0.6,
+  "elements": [
+    {
+      "type": "relation", "id": 1001,
+      "tags": {"type": "route", "route": "subway", "ref": "1", "name": "1호선", "colour": "#0052A4"},
+      "members": [
+        {"type": "way", "ref": 2001, "role": "", "geometry": [
+          {"lat": 37.5500, "lon": 126.9700}, {"lat": 37.5500, "lon": 126.9750}, {"lat": 37.5500, "lon": 126.9800}]},
+        {"type": "way", "ref": 2002, "role": "forward", "geometry": [
+          {"lat": 37.5500, "lon": 126.9800}, {"lat": 37.5520, "lon": 126.9810}, {"lat": 37.5600, "lon": 126.9820}]},
+        {"type": "way", "ref": 2003, "role": "platform", "geometry": [
+          {"lat": 37.5498, "lon": 126.9700}, {"lat": 37.5498, "lon": 126.9710}]}
+      ]
+    },
+    {
+      "type": "relation", "id": 1005,
+      "tags": {"type": "route", "route": "subway", "ref": "1", "name": "1호선", "colour": "#0052A4"},
+      "members": [
+        {"type": "way", "ref": 2001, "role": "backward", "geometry": [
+          {"lat": 37.5500, "lon": 126.9800}, {"lat": 37.5500, "lon": 126.9750}, {"lat": 37.5500, "lon": 126.9700}]}
+      ]
+    },
+    {
+      "type": "relation", "id": 1002,
+      "tags": {"type": "route", "route": "subway", "ref": "2", "name": "2호선", "colour": "#00A84D"},
+      "members": [
+        {"type": "way", "ref": 2004, "role": "", "geometry": [
+          {"lat": 37.5100, "lon": 127.0000}, {"lat": 37.5150, "lon": 127.0100}]}
+      ]
+    },
+    {
+      "type": "relation", "id": 1003,
+      "tags": {"type": "route", "route": "subway", "ref": "9", "name": "9호선", "construction": "subway"},
+      "members": [
+        {"type": "way", "ref": 2006, "role": "", "geometry": [
+          {"lat": 37.5200, "lon": 126.9900}, {"lat": 37.5300, "lon": 126.9950}]}
+      ]
+    },
+    {
+      "type": "relation", "id": 1004,
+      "tags": {"type": "route", "route": "light_rail", "name": "우이신설선", "colour": "#B0CE18"},
+      "members": [
+        {"type": "way", "ref": 2005, "role": "", "geometry": [
+          {"lat": 37.6150, "lon": 127.0120}, {"lat": 37.6170, "lon": 127.0130}]}
+      ]
+    },
+    {"type": "node", "id": 3001, "lat": 37.5657, "lon": 126.9769,
+     "tags": {"railway": "station", "station": "subway", "name": "시청"}},
+    {"type": "node", "id": 3002, "lat": 37.5658, "lon": 126.9771,
+     "tags": {"public_transport": "station", "station": "subway", "name": "시청"}},
+    {"type": "node", "id": 3003, "lat": 37.5547, "lon": 126.9707,
+     "tags": {"railway": "station", "station": "subway", "name": "서울역"}},
+    {"type": "node", "id": 3004, "lat": 37.5560, "lon": 126.9720,
+     "tags": {"railway": "station", "station": "subway"}},
+    {"type": "node", "id": 3005, "lat": 37.5700, "lon": 126.9500,
+     "tags": {"railway": "station", "name": "동대문"}},
+    {"type": "node", "id": 3006, "lat": 37.5700, "lon": 126.9800,
+     "tags": {"railway": "station", "station": "subway", "name": "시청"}}
+  ]
+}
