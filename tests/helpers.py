@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import re
+import struct
 import zipfile
 from collections import defaultdict
 from collections.abc import Mapping, Sequence
@@ -305,3 +306,124 @@ def make_zone_xlsx(
     xml = sheet_xml(moved, merges, shared)
     write_package(path, [(sheet_name, "xl/worksheets/sheet1.xml", xml)], shared_strings_xml(shared))
     return path
+
+
+# ---------------------------------------------------------------- SHP / DBF / ZIP (T2)
+
+DbfField = tuple[str, str, int, int]  # (이름, 종류 C/N/D/F, 길이, 소수점 자리)
+
+
+def make_dbf(
+    fields: Sequence[DbfField],
+    rows: Sequence[Sequence[str | int | float]],
+    *,
+    encoding: str = "utf-8",
+    deleted: Sequence[int] = (),
+) -> bytes:
+    """작은 dBase III DBF 바이트를 만든다. 문자열은 encoding 으로 쓴다.
+
+    Args:
+        fields: (이름, 종류, 길이, 소수점) 목록. 종류 C 는 왼쪽 맞춤, N·F·D 는 오른쪽 맞춤.
+        rows: 레코드별 값 목록(필드 순서).
+        encoding: 문자열 인코딩(예: "utf-8", "cp949").
+        deleted: 삭제 표시(`*`)를 달 레코드 번호(0부터).
+
+    Returns:
+        DBF 바이트.
+    """
+    header_len = 32 + 32 * len(fields) + 1
+    rec_len = 1 + sum(length for _, _, length, _ in fields)
+    out = bytearray(32)
+    out[0] = 0x03
+    out[4:8] = len(rows).to_bytes(4, "little")
+    out[8:10] = header_len.to_bytes(2, "little")
+    out[10:12] = rec_len.to_bytes(2, "little")
+    for name, kind, length, dec in fields:
+        desc = bytearray(32)
+        desc[0:len(name.encode("ascii"))] = name.encode("ascii")
+        desc[11] = ord(kind)
+        desc[16] = length
+        desc[17] = dec
+        out += desc
+    out += b"\x0d"
+    for idx, row in enumerate(rows):
+        rec = bytearray(b" ")
+        if idx in deleted:
+            rec = bytearray(b"*")
+        for (_name, kind, length, dec), value in zip(fields, row, strict=True):
+            if kind == "C":
+                raw = str(value).encode(encoding)
+                cell = raw.ljust(length, b" ")[:length]
+            else:
+                text = str(value)
+                if kind == "F" and dec:
+                    text = f"{float(value):.{dec}f}"
+                cell = text.encode("ascii").rjust(length, b" ")[:length]
+            rec += cell
+        out += rec
+    out += b"\x1a"
+    return bytes(out)
+
+
+def make_shp(shapes: Sequence[Sequence[Sequence[tuple[float, float]]] | None]) -> bytes:
+    """Polygon(type 5) SHP 바이트를 만든다. None 은 빈 도형(type 0).
+
+    Args:
+        shapes: 도형별 고리 목록. 고리는 (x, y) 점 목록(닫힌 고리 권장).
+
+    Returns:
+        SHP 바이트(헤더 100바이트 + 레코드).
+    """
+    body = bytearray()
+    for idx, rings in enumerate(shapes, start=1):
+        if rings is None:
+            content = (0).to_bytes(4, "little")
+        else:
+            pts: list[tuple[float, float]] = []
+            parts: list[int] = []
+            for ring in rings:
+                parts.append(len(pts))
+                pts.extend(ring)
+            xs = [p[0] for p in pts]
+            ys = [p[1] for p in pts]
+            content = bytearray((5).to_bytes(4, "little"))
+            content += struct.pack("<4d", min(xs), min(ys), max(xs), max(ys))
+            content += struct.pack("<ii", len(parts), len(pts))
+            content += struct.pack(f"<{len(parts)}i", *parts)
+            content += struct.pack(f"<{2 * len(pts)}d", *[v for p in pts for v in p])
+            content = bytes(content)
+        body += struct.pack(">ii", idx, len(content) // 2) + content
+    header = bytearray(100)
+    header[0:4] = struct.pack(">i", 9994)
+    header[24:28] = struct.pack(">i", (100 + len(body)) // 2)
+    header[28:36] = struct.pack("<ii", 1000, 5)
+    return bytes(header) + bytes(body)
+
+
+def make_zip_cp949(entries: dict[str, bytes], names_cp949: bool = True) -> bytes:
+    """파일 이름을 cp949 바이트로 넣은 ZIP 을 만든다(플래그 없는 옛 방식 — 이름이 cp437 로 보인다).
+
+    파이썬 zipfile 은 비ASCII 이름을 UTF-8 로 쓰므로, 같은 길이의 ASCII 자리표시 이름을 쓴 뒤
+    출력 바이트에서 cp949 이름 바이트로 바꿔 친다(길이가 같아 오프셋이 그대로다).
+
+    Args:
+        entries: 실제 이름(str) -> 내용.
+        names_cp949: False 면 이름을 UTF-8 로 그대로 쓴다.
+
+    Returns:
+        ZIP 바이트.
+    """
+    import io
+
+    buf = io.BytesIO()
+    placeholders: dict[bytes, bytes] = {}
+    with zipfile.ZipFile(buf, "w", compression=zipfile.ZIP_STORED) as zf:
+        for idx, (name, content) in enumerate(entries.items()):
+            raw = name.encode("cp949") if names_cp949 else name.encode("utf-8")
+            placeholder = (f"F{idx:04d}").encode("ascii").ljust(len(raw), b"_")
+            placeholders[placeholder] = raw
+            zf.writestr(placeholder.decode("ascii"), content)
+    data = buf.getvalue()
+    for placeholder, raw in placeholders.items():
+        data = data.replace(placeholder, raw)
+    return data
