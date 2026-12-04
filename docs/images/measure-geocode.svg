@@ -1,0 +1,16 @@
+<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 760 182' width='760' height='182' role='img'>
+<rect width='760' height='182' fill='#FFFFFF'/>
+<text x='20' y='30' font-family='Helvetica, Arial, sans-serif' font-size='16' font-weight='700' fill='#1F2937'>Lot address to coordinates (n=496)</text>
+<text x='188' y='73' font-family='Helvetica, Arial, sans-serif' font-size='13' text-anchor='end' fill='#1F2937'>Lot parsed</text>
+<rect x='200' y='58' width='450' height='22' fill='#E5E7EB'/>
+<rect x='200' y='58' width='450.0' height='22' fill='#C2410C'/>
+<text x='658.0' y='74' font-family='Helvetica, Arial, sans-serif' font-size='13' fill='#1F2937'>493<tspan fill='#6B7280'>  99%</tspan></text>
+<text x='188' y='107' font-family='Helvetica, Arial, sans-serif' font-size='13' text-anchor='end' fill='#1F2937'>Legal-dong code found</text>
+<rect x='200' y='92' width='450' height='22' fill='#E5E7EB'/>
+<rect x='200' y='92' width='410.8' height='22' fill='#C2410C'/>
+<text x='618.8' y='108' font-family='Helvetica, Arial, sans-serif' font-size='13' fill='#1F2937'>450<tspan fill='#6B7280'>  91%</tspan></text>
+<text x='188' y='141' font-family='Helvetica, Arial, sans-serif' font-size='13' text-anchor='end' fill='#1F2937'>Building coordinate</text>
+<rect x='200' y='126' width='450' height='22' fill='#E5E7EB'/>
+<rect x='200' y='126' width='331.3' height='22' fill='#C2410C'/>
+<text x='539.3' y='142' font-family='Helvetica, Arial, sans-serif' font-size='13' fill='#1F2937'>363<tspan fill='#6B7280'>  73%</tspan></text>
+</svg>

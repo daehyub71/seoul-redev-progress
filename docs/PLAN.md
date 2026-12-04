@@ -18,6 +18,10 @@ research/verify-*.json ─▶ pipeline.verify (판정 반영) ──────
 철도 /data/* · 공매 items.json ─▶ web/public/data/site.json ─▶ Next.js 정적 export ─▶ Cloudflare Workers
 ```
 
+![시스템 구조](images/plan-architecture.png)
+
+*그림 1. 세 갈래 — 공식 자료(엑셀 · 경계 → 구역 자료), 단서와 팩트체크(주 1회 수집 → 소식 · 영상 자료, 확인된 것만 구역 단계를 바꿈), 웹(빌드 때 구역 · 철도 · 공매 자료를 묶어 정적 사이트로). 서버 · DB 없음.*
+
 저장소 하나. 파이프라인은 루트(`pipeline/` · `tests/`), 웹은 `web/`.
 
 ## 2. 모듈
@@ -78,6 +82,10 @@ M1~M3은 화면이 없어 M4 합의 전에 진행한다. M4 시안은 M2가 끝�
 5. 기계 검사 → `data/items.json`("확인 중") · `research/claims-YYYY-MM-DD.md`(팩트체크할 주장 목록)
 6. `verify.sh py` 통과 시 커밋 · 푸시(자동 배포), 실패하면 되돌리고 맥 알림
 7. 맥 알림: "팩트체크할 주장 N건"
+
+![주간 흐름](images/plan-weekly.png)
+
+*그림 2. 한 주의 흐름. 서울시 고시가 많이 나오는 목요일 다음 날인 금요일 10:00에 자동 수집이 돌아 "확인 중"으로 게시하고 주장 목록을 만든다. 그 뒤 세션에서 1차 출처를 열어 판정을 쓰고 단계 변화를 게시한다. 구역 단계는 확인된 뒤에만 바뀐다.*
 
 세션에서: 주장 목록을 1차 출처와 대조 → `research/verify-YYYY-MM-DD.json` → `pipeline.verify` → 커밋 · 푸시.
 

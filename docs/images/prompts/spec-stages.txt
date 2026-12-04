@@ -1,0 +1,8 @@
+SAVE TO: docs/images/spec-stages.png
+
+CONTENT: three horizontal tracks stacked top to bottom, each a row of rounded boxes joined by right-pointing arrows, with a track label at the far left.
+Track 1 label "Rapid Integrated Planning": two boxes: "Site selected" -> "Plan completed".
+Track 2 label "Redevelopment / Reconstruction": seven boxes: "1 Zone designated" -> "2 Committee" -> "3 Association" -> "4 Design review" -> "5 Project approval" -> "6 Disposal plan" -> "7 Construction". The boxes get progressively darker teal from left (#CCFBF1) to right (#0F766E, white text on the last two).
+Track 3 label "Moa Town": two boxes: "Site selected" -> "Management plan notice".
+One curved accent arrow (#C2410C) goes from "Plan completed" in track 1 down to "1 Zone designated" in track 2, labeled "becomes a zone".
+Bottom-right small note box: "Stage names come from official data. No progress percentage."

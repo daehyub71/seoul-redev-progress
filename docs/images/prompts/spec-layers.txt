@@ -1,0 +1,8 @@
+SAVE TO: docs/images/spec-layers.png
+
+CONTENT: an exploded layer diagram: three thin parallelogram planes stacked vertically with space between them (simple isometric outline, no depth shading), and one flat rectangle at the bottom showing them combined.
+Top plane label at left "Auction items (sudogwon-onbid)": contains about twelve small solid dots scattered, color #1E40AF.
+Middle plane label at left "New rail lines (seoul-rail-progress)": contains two curved thick lines color #C2410C with four small ring markers on them.
+Bottom plane label at left "Redevelopment zones (this project)": contains six irregular polygons, filled with three different tints of teal (#CCFBF1, #5EEAD4, #0F766E).
+Thin vertical dashed guide lines connect the planes downward to the bottom rectangle.
+Bottom rectangle label "One map": shows the same six polygons, the two orange lines with ring markers, and the dots overlaid together. One polygon has a callout line to a small card with three lines of text: "Zone stage", "Nearest new station", "Auction items inside / within 500 m".

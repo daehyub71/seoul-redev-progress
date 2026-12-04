@@ -1,0 +1,8 @@
+SAVE TO: docs/images/plan-weekly.png
+
+CONTENT: a horizontal weekly timeline. A thin axis line with seven evenly spaced tick labels: "Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun".
+Above "Thu": a small muted tag "city notices published".
+Above "Fri": a tall outlined frame labeled "Fri 10:00 automatic (launchd)" containing five small boxes stacked top to bottom joined by down arrows: "check official data version", "web search", "YouTube search", "machine checks", "publish as Pending".
+From the bottom of that frame an accent arrow (#C2410C) points right to a document-shaped box "claims list" positioned above "Sat".
+Above "Sat" and "Sun" together: an outlined frame labeled "Manual session" containing three boxes left to right joined by arrows: "open primary sources", "write verdicts", "publish stage changes".
+Below the axis, spanning the full week, two thin horizontal bars: a teal bar labeled "Zone stage: changes only after Confirmed" and a grey bar labeled "Links: shown with verdict badge".

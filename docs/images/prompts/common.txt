@@ -1,0 +1,8 @@
+TASK: Use your built-in image generation tool to create exactly ONE image, then save the final PNG at the path given below (relative to the working directory). Do not create, modify, or delete any other file. Do not write code to draw it; use image generation. When done, reply with the saved path only.
+
+STYLE (strict):
+- Professional engineering documentation diagram, like a figure in an urban-planning or data-engineering design doc.
+- Flat 2D vector style, landscape 16:9, white background #FFFFFF, generous margins.
+- Lines and text dark slate #1F2937; primary boxes fill #E6F4F1 with border #0F766E; accent #C2410C; muted/secondary #9CA3AF.
+- Clean sans-serif font, all text in English, use EXACTLY the labels listed below and no other words, numbers, titles, captions, or watermarks. Spell every label exactly.
+- FORBIDDEN: people, faces, mascots, cartoons, robots, building or house illustrations, cranes, real maps or coastlines, company logos, 3D, shadows, gradients, pastel decoration, photographic textures.

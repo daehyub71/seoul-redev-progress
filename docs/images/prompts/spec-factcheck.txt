@@ -1,0 +1,9 @@
+SAVE TO: docs/images/spec-factcheck.png
+
+CONTENT: left-to-right flow in exactly FOUR columns (four header cells only, no empty header cell): "Collect (leads)", "Extract claims", "Fact-check", "Publish". The "Fact-check" column is the widest.
+Column 1: two stacked boxes "ChatGPT web search" and "YouTube search (ego lite)", both with arrows into a document-shaped box "research/".
+Column 2: one box "Claim" with four short lines inside: "zone", "stage change", "date", "households / floors". Arrow from "research/" into "Claim".
+Column 3 (all of the following are inside the "Fact-check" column): a box "Open primary source" with second line "city / district notice, press release", receiving an arrow from "Claim". Below it a small dashed box "Official data (xlsx, boundary)" with an arrow pointing UP from the dashed box into "Open primary source". To the right of "Open primary source", three pill-shaped verdict tags stacked vertically, each receiving one arrow from "Open primary source": top "Confirmed" (teal fill #0F766E, white text), middle "Pending" (grey fill #E5E7EB), bottom "Conflicts with official data" (white fill, accent outline #C2410C).
+A thin dashed arrow labeled "re-check next week" starts at the "Pending" tag (the MIDDLE grey tag, NOT "Confirmed"), runs along the bottom of the column, and returns to the bottom of "Open primary source".
+At the very bottom of column 3, text in accent color #C2410C: "Collector never verifies itself".
+Column 4: two boxes. Top box "Zone stage updated" receives exactly one arrow, from "Confirmed" only. Bottom box "Link shown with verdict badge" receives three arrows, one from each verdict tag.

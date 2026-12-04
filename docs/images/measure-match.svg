@@ -1,0 +1,16 @@
+<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 760 182' width='760' height='182' role='img'>
+<rect width='760' height='182' fill='#FFFFFF'/>
+<text x='20' y='30' font-family='Helvetica, Arial, sans-serif' font-size='16' font-weight='700' fill='#1F2937'>xlsx zone to boundary polygon (n=496)</text>
+<text x='188' y='73' font-family='Helvetica, Arial, sans-serif' font-size='13' text-anchor='end' fill='#1F2937'>Exact name match</text>
+<rect x='200' y='58' width='450' height='22' fill='#E5E7EB'/>
+<rect x='200' y='58' width='450.0' height='22' fill='#0F766E'/>
+<text x='658.0' y='74' font-family='Helvetica, Arial, sans-serif' font-size='13' fill='#1F2937'>447<tspan fill='#6B7280'>  90%</tspan></text>
+<text x='188' y='107' font-family='Helvetica, Arial, sans-serif' font-size='13' text-anchor='end' fill='#1F2937'>Partial name match</text>
+<rect x='200' y='92' width='450' height='22' fill='#E5E7EB'/>
+<rect x='200' y='92' width='21.1' height='22' fill='#0F766E'/>
+<text x='229.1' y='108' font-family='Helvetica, Arial, sans-serif' font-size='13' fill='#1F2937'>21<tspan fill='#6B7280'>  4%</tspan></text>
+<text x='188' y='141' font-family='Helvetica, Arial, sans-serif' font-size='13' text-anchor='end' fill='#1F2937'>No match</text>
+<rect x='200' y='126' width='450' height='22' fill='#E5E7EB'/>
+<rect x='200' y='126' width='28.2' height='22' fill='#0F766E'/>
+<text x='236.2' y='142' font-family='Helvetica, Arial, sans-serif' font-size='13' fill='#1F2937'>28<tspan fill='#6B7280'>  6%</tspan></text>
+</svg>

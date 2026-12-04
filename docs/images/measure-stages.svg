@@ -1,0 +1,32 @@
+<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 760 318' width='760' height='318' role='img'>
+<rect width='760' height='318' fill='#FFFFFF'/>
+<text x='20' y='30' font-family='Helvetica, Arial, sans-serif' font-size='16' font-weight='700' fill='#1F2937'>Zones by stage (official xlsx, n=496)</text>
+<text x='188' y='73' font-family='Helvetica, Arial, sans-serif' font-size='13' text-anchor='end' fill='#1F2937'>1 Zone designated</text>
+<rect x='200' y='58' width='450' height='22' fill='#E5E7EB'/>
+<rect x='200' y='58' width='188.7' height='22' fill='#0F766E'/>
+<text x='396.7' y='74' font-family='Helvetica, Arial, sans-serif' font-size='13' fill='#1F2937'>52<tspan fill='#6B7280'>  10%</tspan></text>
+<text x='188' y='107' font-family='Helvetica, Arial, sans-serif' font-size='13' text-anchor='end' fill='#1F2937'>2 Committee</text>
+<rect x='200' y='92' width='450' height='22' fill='#E5E7EB'/>
+<rect x='200' y='92' width='264.9' height='22' fill='#0F766E'/>
+<text x='472.9' y='108' font-family='Helvetica, Arial, sans-serif' font-size='13' fill='#1F2937'>73<tspan fill='#6B7280'>  15%</tspan></text>
+<text x='188' y='141' font-family='Helvetica, Arial, sans-serif' font-size='13' text-anchor='end' fill='#1F2937'>3 Association</text>
+<rect x='200' y='126' width='450' height='22' fill='#E5E7EB'/>
+<rect x='200' y='126' width='450.0' height='22' fill='#0F766E'/>
+<text x='658.0' y='142' font-family='Helvetica, Arial, sans-serif' font-size='13' fill='#1F2937'>124<tspan fill='#6B7280'>  25%</tspan></text>
+<text x='188' y='175' font-family='Helvetica, Arial, sans-serif' font-size='13' text-anchor='end' fill='#1F2937'>4 Design review</text>
+<rect x='200' y='160' width='450' height='22' fill='#E5E7EB'/>
+<rect x='200' y='160' width='159.7' height='22' fill='#0F766E'/>
+<text x='367.7' y='176' font-family='Helvetica, Arial, sans-serif' font-size='13' fill='#1F2937'>44<tspan fill='#6B7280'>  9%</tspan></text>
+<text x='188' y='209' font-family='Helvetica, Arial, sans-serif' font-size='13' text-anchor='end' fill='#1F2937'>5 Project approval</text>
+<rect x='200' y='194' width='450' height='22' fill='#E5E7EB'/>
+<rect x='200' y='194' width='239.5' height='22' fill='#0F766E'/>
+<text x='447.5' y='210' font-family='Helvetica, Arial, sans-serif' font-size='13' fill='#1F2937'>66<tspan fill='#6B7280'>  13%</tspan></text>
+<text x='188' y='243' font-family='Helvetica, Arial, sans-serif' font-size='13' text-anchor='end' fill='#1F2937'>6 Disposal plan</text>
+<rect x='200' y='228' width='450' height='22' fill='#E5E7EB'/>
+<rect x='200' y='228' width='272.2' height='22' fill='#0F766E'/>
+<text x='480.2' y='244' font-family='Helvetica, Arial, sans-serif' font-size='13' fill='#1F2937'>75<tspan fill='#6B7280'>  15%</tspan></text>
+<text x='188' y='277' font-family='Helvetica, Arial, sans-serif' font-size='13' text-anchor='end' fill='#1F2937'>7 Construction</text>
+<rect x='200' y='262' width='450' height='22' fill='#E5E7EB'/>
+<rect x='200' y='262' width='225.0' height='22' fill='#0F766E'/>
+<text x='433.0' y='278' font-family='Helvetica, Arial, sans-serif' font-size='13' fill='#1F2937'>62<tspan fill='#6B7280'>  12%</tspan></text>
+</svg>
