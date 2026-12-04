@@ -3,7 +3,7 @@
 워크스페이스 규칙(`../CLAUDE.md`) 위에 이 프로젝트 고유 규칙을 덧붙인다. 충돌 시 이 문서가 우선한다.
 
 **작업 시작 전 `docs/SPEC.md` → `docs/PLAN.md` → `docs/DESIGN.md` → `docs/TASKS.md` 순으로 읽는다.**
-현재 상태: **SPEC v0.2 확정 · PLAN v0.1 · TASKS (2026-12-04)** — M0 실측 완료(`docs/MEASURE.md`), M1 대기.
+현재 상태: **SPEC v0.2 확정 · PLAN v0.1 · TASKS (2026-12-04)** — M0 실측 · M1 수집 · 구역 표 완료(`data/zones_status.json` 496구역, 테스트 57), M2 대기. 실행: `venv/bin/python -m pipeline.fetch`(최신 판 받기) → `venv/bin/python -m pipeline.zones`(구역 표).
 
 ---
 
