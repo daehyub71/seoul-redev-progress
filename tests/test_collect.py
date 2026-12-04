@@ -22,6 +22,7 @@ from pipeline.collect import (
     redact,
     youtube_queries,
 )
+from pipeline.gosi import FEED_URL
 from pipeline.items import parse_news_markdown
 from pipeline.verify import Record
 
@@ -273,11 +274,119 @@ def test_collect_main_skip_flags_writes_claims_only(tmp_path: Path) -> None:
         raise AssertionError("호출되면 안 된다")
 
     code = collect.main(
-        ["--date", "2026-12-04", "--skip-news", "--skip-youtube"],
+        ["--date", "2026-12-04", "--skip-news", "--skip-youtube", "--skip-gosi"],
         root=tmp_path,
         runner=never,
         ego=never,
+        gosi_fetch=never,
     )
     assert code == 0
     claims = (tmp_path / "research" / "claims-2026-12-04.md").read_text(encoding="utf-8")
     assert "홍제4구역" in claims
+
+
+GOSI_FIXTURES = Path(__file__).parent / "fixtures"
+
+
+def test_collect_claims_gosi_section_lists_staged_unchanged_notices() -> None:
+    notices: list[dict[str, Any]] = [
+        {
+            "issuer": "성북구",
+            "kind": "고시",
+            "number": "2026-164",
+            "title": "길음5재정비촉진구역 주택재개발사업 사업시행계획인가 고시",
+            "post_url": "https://news.seoul.go.kr/citybuild/archives/544265",
+            "category": "decision",
+            "stage": "project",
+            "is_change": False,
+            "zone_id": "x1258",
+        },
+        {
+            "issuer": "서울특별시",
+            "kind": "고시",
+            "number": "2026-666",
+            "title": "신금호2역세권 장기전세주택 도시정비형 재개발사업 정비계획 결정 고시",
+            "post_url": "https://news.seoul.go.kr/citybuild/archives/544477",
+            "category": "decision",
+            "stage": "designated",
+            "is_change": False,
+            "zone_id": None,
+        },
+        {
+            "issuer": "중구",
+            "kind": "고시",
+            "number": "2026-77",
+            "title": "을지로3가구역 제13지구 도시정비형 재개발사업 사업시행계획(변경)인가 정정고시",
+            "post_url": "https://news.seoul.go.kr/citybuild/archives/544477",
+            "category": "decision",
+            "stage": "project",
+            "is_change": True,
+            "zone_id": None,
+        },
+    ]
+    text = claims_markdown([], [], [], notices)
+    assert "고시 (서울시 시보)" in text
+    lines = text.splitlines()
+    row = next(line for line in lines if "2026-164" in line)
+    assert "x1258" in row and "project" in row
+    new_row = next(line for line in lines if "2026-666" in line)
+    assert "구역 없음 — 새 구역 후보" in new_row
+    assert not any("2026-77" in line for line in lines)
+
+
+def test_collect_main_gosi_saves_file_and_claims(tmp_path: Path) -> None:
+    (tmp_path / "data").mkdir()
+    (tmp_path / "data" / "zones.json").write_text(
+        json.dumps({"zones": [_zone("x1258", "길음5", "성북구")]}, ensure_ascii=False), encoding="utf-8"
+    )
+    pages = {
+        "https://news.seoul.go.kr/citybuild/archives/544265": (GOSI_FIXTURES / "sibo_544265.html").read_text(
+            encoding="utf-8"
+        ),
+        "https://news.seoul.go.kr/citybuild/archives/544477": (GOSI_FIXTURES / "sibo_544477.html").read_text(
+            encoding="utf-8"
+        ),
+    }
+    feed = (GOSI_FIXTURES / "citybuild_feed.xml").read_text(encoding="utf-8")
+    fetched: list[str] = []
+
+    def fake_gosi(url: str) -> str:
+        fetched.append(url)
+        return feed if url == FEED_URL else pages[url]
+
+    def never(*args: Any, **kwargs: Any) -> str:
+        raise AssertionError("호출되면 안 된다")
+
+    code = collect.main(
+        ["--date", "2026-12-04", "--skip-news", "--skip-youtube"],
+        root=tmp_path,
+        runner=never,
+        ego=never,
+        gosi_fetch=fake_gosi,
+    )
+    assert code == 0
+    assert FEED_URL in fetched
+    assert (tmp_path / "research" / "gosi-2026-12-04.json").is_file()
+    claims = (tmp_path / "research" / "claims-2026-12-04.md").read_text(encoding="utf-8")
+    assert "고시 (서울시 시보)" in claims
+    row = next(line for line in claims.splitlines() if "2026-164" in line)
+    assert "x1258" in row
+
+
+def test_collect_main_skip_gosi_does_not_fetch(tmp_path: Path) -> None:
+    (tmp_path / "data").mkdir()
+    (tmp_path / "research").mkdir()
+    (tmp_path / "data" / "zones.json").write_text(json.dumps({"zones": []}), encoding="utf-8")
+
+    def never(*args: Any, **kwargs: Any) -> str:
+        raise AssertionError("호출되면 안 된다")
+
+    code = collect.main(
+        ["--date", "2026-12-04", "--skip-news", "--skip-youtube", "--skip-gosi"],
+        root=tmp_path,
+        runner=never,
+        ego=never,
+        gosi_fetch=never,
+    )
+    assert code == 0
+    assert not (tmp_path / "research" / "gosi-2026-12-04.json").exists()

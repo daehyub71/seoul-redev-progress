@@ -21,6 +21,7 @@ from pathlib import Path
 from typing import Any, Final
 
 from pipeline.boundary import PROPEL_STAGE
+from pipeline.gosi import collect_gosi, http_get, load_gosi_notices
 from pipeline.items import KIND_ALIAS, NewsLead, parse_news_markdown, resolve_zone, zone_core
 from pipeline.verify import Record, load_records
 from pipeline.zones import STAGES
@@ -289,14 +290,18 @@ def collect_youtube(
 
 
 def claims_markdown(
-    leads: Sequence[NewsLead], zones: Sequence[Mapping[str, Any]], records: Sequence[Record]
+    leads: Sequence[NewsLead],
+    zones: Sequence[Mapping[str, Any]],
+    records: Sequence[Record],
+    gosi_notices: Sequence[Mapping[str, Any]] = (),
 ) -> str:
-    """팩트체크할 주장 목록(마크다운 표) 본문.
+    """팩트체크할 주장 목록(마크다운 표) 본문. 시보 고시 절을 뒤에 붙인다.
 
     Args:
         leads: 소식 행.
         zones: 구역 문서 목록.
         records: 팩트체크 기록(이미 있는 판정 표시용).
+        gosi_notices: 시보 고시 사전 목록(load_gosi_notices 결과). 단계가 있고 변경이 아닌 것만 싣는다.
 
     Returns:
         마크다운 본문.
@@ -330,6 +335,25 @@ def claims_markdown(
             judged,
         ]
         lines.append("| " + " | ".join(c.replace("|", "/").replace("\n", " ") for c in cells) + " |")
+    lines += [
+        "",
+        "## 고시 (서울시 시보)",
+        "",
+        "| 구역 | 발행처 · 번호 | 제목 | 단계 | 글 주소 |",
+        "|---|---|---|---|---|",
+    ]
+    for notice in gosi_notices:
+        if not notice.get("stage") or notice.get("is_change"):
+            continue
+        zone_id = notice.get("zone_id")
+        cells = [
+            str(zone_id) if zone_id else "구역 없음 — 새 구역 후보",
+            f"{notice['issuer']} {notice['kind']} 제{notice['number']}호",
+            str(notice["title"]),
+            str(notice["stage"]),
+            str(notice["post_url"]),
+        ]
+        lines.append("| " + " | ".join(c.replace("|", "/").replace("\n", " ") for c in cells) + " |")
     return "\n".join(lines) + "\n"
 
 
@@ -339,14 +363,16 @@ def main(
     root: Path = ROOT,
     runner: Runner = codex_runner,
     ego: EgoRunner = run_ego,
+    gosi_fetch: Callable[[str], str] = http_get,
 ) -> int:
-    """`python -m pipeline.collect` 진입점: 소식 → 영상 → 주장 목록.
+    """`python -m pipeline.collect` 진입점: 소식 → 시보 고시 → 영상 → 주장 목록.
 
     Args:
         argv: 명령행 인자.
         root: 프로젝트 루트(data/ · research/ 의 위치).
         runner: Codex 실행 함수.
         ego: ego lite 실행 함수.
+        gosi_fetch: 시보 주소 → 본문 함수(테스트에서는 가짜).
 
     Returns:
         종료 코드.
@@ -357,6 +383,7 @@ def main(
         "--skip-news", action="store_true", help="소식 수집을 건너뛴다(이미 있는 파일을 쓴다)"
     )
     parser.add_argument("--skip-youtube", action="store_true", help="영상 수집을 건너뛴다")
+    parser.add_argument("--skip-gosi", action="store_true", help="시보 고시 수집을 건너뛴다")
     args = parser.parse_args(argv)
     today: datetime.date = args.date
 
@@ -374,6 +401,11 @@ def main(
         else []
     )
 
+    if not args.skip_gosi:
+        gosi_path = collect_gosi(today, research, zones, gosi_fetch)
+        print(f"시보 저장: {gosi_path}" if gosi_path else "시보: 새 글 없음")
+    gosi_notices = load_gosi_notices(research)
+
     records = load_records(research, {str(z["id"]) for z in zones}, set(KNOWN_STAGES))
 
     if not args.skip_youtube:
@@ -382,7 +414,7 @@ def main(
         print(f"영상 저장: {yt_path} (검색어 {len(queries)}개)")
 
     claims_path = research / f"claims-{today.isoformat()}.md"
-    claims_path.write_text(claims_markdown(leads, zones, records), encoding="utf-8")
+    claims_path.write_text(claims_markdown(leads, zones, records, gosi_notices), encoding="utf-8")
     print(f"주장 목록: {claims_path} (소식 행 {len(leads)}개)")
     return 0
 
