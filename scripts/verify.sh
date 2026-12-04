@@ -41,6 +41,11 @@ run_py() {
   else
     echo "[data] SKIP (원본 캐시 없음)"
   fi
+  if [ -n "$(ls -A "$HOME/.cache/seoul-redev-progress/trades" 2>/dev/null)" ]; then
+    step trades "$VENV_BIN/python" -m pipeline.trades --offline --check
+  else
+    echo "[trades] SKIP (실거래 캐시 없음)"
+  fi
 }
 
 run_web() {
