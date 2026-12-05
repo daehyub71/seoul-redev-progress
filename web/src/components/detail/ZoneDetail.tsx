@@ -64,7 +64,7 @@ export default function ZoneDetail({ zone, items, officialAsOf, tradesAsOf, onCl
       : "flex-1 h-11 border-0 border-b-2 border-[#E1E4E9] bg-white text-[15px] text-[#5A6170] cursor-pointer";
 
   return (
-    <section aria-label={`${zone.name} 상세`} className="flex w-full min-w-0 flex-col overflow-hidden rounded-xl bg-white">
+    <section aria-label={`${zone.name} 상세`} className="flex w-full min-w-0 shrink-0 flex-col overflow-hidden rounded-xl bg-white">
       <div className="flex flex-col gap-2 px-5 pt-5 pb-3">
         <div className="flex items-center justify-between gap-2">
           <span className="flex min-w-0 flex-wrap items-center gap-1.5">
