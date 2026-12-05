@@ -3,7 +3,7 @@
 워크스페이스 규칙(`../CLAUDE.md`) 위에 이 프로젝트 고유 규칙을 덧붙인다. 충돌 시 이 문서가 우선한다.
 
 **작업 시작 전 `docs/SPEC.md` → `docs/PLAN.md` → `docs/DESIGN.md` → `docs/TASKS.md` 순으로 읽는다.**
-현재 상태: **SPEC v0.5 · PLAN v0.4 · DESIGN v1.0 · M0~M6 완료 (2026-12-05)** — 웹 `web/`(Next.js 정적, `npm run build` = prepare-data → next build, 자료 계약 `web/src/lib/types.ts`), 노선도 자료 `venv/bin/python -m pipeline.metro`, 주간 실행 `scripts/weekly_update.sh`(launchd 금 10:00 등록됨, 첫 실행 12-12). 커밋 작성자는 `daehyub71 <51108002+daehyub71@users.noreply.github.com>`(저장소 설정). 공개 저장소 `daehyub71/seoul-redev-progress`, 배포 https://seoul-redev-progress.50vibelog.workers.dev (Cloudflare Workers 깃허브 연동, 루트 `web`, main 푸시마다 자동 배포). 남은 것: 주간 실행 1회 확인(T7-7, 12-12).
+현재 상태: **SPEC v0.6 · PLAN v0.5 · DESIGN v1.1 · M0~M6 완료 · M8 86%(소규모 정비 레이어 · 신통 후보지 37곳, 배포됨) (2026-12-05)** — 웹 `web/`(Next.js 정적, `npm run build` = prepare-data → next build, 자료 계약 `web/src/lib/types.ts`), 노선도 자료 `venv/bin/python -m pipeline.metro`, 주간 실행 `scripts/weekly_update.sh`(launchd 금 10:00 등록됨, 첫 실행 12-12). 커밋 작성자는 `daehyub71 <51108002+daehyub71@users.noreply.github.com>`(저장소 설정). 공개 저장소 `daehyub71/seoul-redev-progress`, 배포 https://seoul-redev-progress.50vibelog.workers.dev (Cloudflare Workers 깃허브 연동, 루트 `web`, main 푸시마다 자동 배포). 남은 것: 주간 실행 1회 확인(T7-7, 12-12).
 
 ---
 

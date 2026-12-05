@@ -4,6 +4,8 @@
 
 A map of every redevelopment, reconstruction, Speedy Integrated Planning (신속통합기획) and Moa Town zone in Seoul — what stage each one is at, what land in it has been trading for, and what is around it (subway, new rail lines, schools, public auction listings).
 
+An optional layer adds about 820 small-scale projects (street-block housing, voluntary housing, small reconstruction and redevelopment) from the city boundary data. Speedy Integrated Planning candidates not yet in the boundary data are shown as a point at their representative lot: 24 confirmed by Seoul press releases, and 13 that only appear in the city's project list, marked "needs confirmation".
+
 **Live:** https://seoul-redev-progress.50vibelog.workers.dev
 
 ![Map view](docs/images/screen-map.png)
