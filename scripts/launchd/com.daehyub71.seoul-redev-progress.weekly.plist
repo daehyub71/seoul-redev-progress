@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<!-- 설치 때 __REPO__(저장소 경로)와 __HOME__(홈 디렉토리)를 실제 경로로 바꿔 ~/Library/LaunchAgents 에 둔다. 이 파일 자체는 로드하지 않는다.
+     금요일 10:00 (Weekday 5 = 금요일, 로컬 시간). -->
+<plist version="1.0">
+<dict>
+    <key>Label</key>
+    <string>com.daehyub71.seoul-redev-progress.weekly</string>
+    <key>ProgramArguments</key>
+    <array>
+        <string>/bin/bash</string>
+        <string>__REPO__/scripts/weekly_update.sh</string>
+    </array>
+    <key>WorkingDirectory</key>
+    <string>__REPO__</string>
+    <key>StartCalendarInterval</key>
+    <dict>
+        <key>Weekday</key>
+        <integer>5</integer>
+        <key>Hour</key>
+        <integer>10</integer>
+        <key>Minute</key>
+        <integer>0</integer>
+    </dict>
+    <key>RunAtLoad</key>
+    <false/>
+    <key>StandardOutPath</key>
+    <string>__HOME__/Library/Logs/seoul-redev-progress/weekly.launchd.log</string>
+    <key>StandardErrorPath</key>
+    <string>__HOME__/Library/Logs/seoul-redev-progress/weekly.launchd.err.log</string>
+</dict>
+</plist>
