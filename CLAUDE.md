@@ -3,7 +3,7 @@
 워크스페이스 규칙(`../CLAUDE.md`) 위에 이 프로젝트 고유 규칙을 덧붙인다. 충돌 시 이 문서가 우선한다.
 
 **작업 시작 전 `docs/SPEC.md` → `docs/PLAN.md` → `docs/DESIGN.md` → `docs/TASKS.md` 순으로 읽는다.**
-현재 상태: **SPEC v0.4 · PLAN v0.3 · M4 완료 (2026-12-05)** — 실거래 `pipeline.molit`(국토부 2006~2023, gzip 캐시) + `pipeline.trades`(서울시 2024~ · 합치기 → `data/trades_index.json` · `data/trades/`, gitignore — `scripts/publish_data.sh`로 `data` 브랜치), `pipeline.subway` · `pipeline.schools_fetch` → `pipeline.schools`. 다음: M3 남은 것(T3-6 · T3-7 · T3-9 · T3-10) → M5 DESIGN. 이전: — M0 실측 · M1 수집 · 구역 표 완료(`data/zones_status.json` 496구역), M2 경계 · 맞춤 완료(`data/zones.json` 711구역 · `zones.geojson`, 신통은 겹치는 재개발 · 재건축에 합침 D15, 테스트 162). 다음 M3. 실행: `venv/bin/python -m pipeline.fetch` → `pipeline.zones` → `pipeline.build`(주소 색인 필요). 실행: `venv/bin/python -m pipeline.fetch`(최신 판 받기) → `venv/bin/python -m pipeline.zones`(구역 표).
+현재 상태: **SPEC v0.5 · PLAN v0.4 · DESIGN v1.0 · M0~M6 완료 (2026-12-05)** — 웹 `web/`(Next.js 정적, `npm run build` = prepare-data → next build, 자료 계약 `web/src/lib/types.ts`), 노선도 자료 `venv/bin/python -m pipeline.metro`, 주간 실행 `scripts/weekly_update.sh`(launchd 템플릿 `scripts/launchd/`, 미등록). 커밋 작성자는 `daehyub71 <51108002+daehyub71@users.noreply.github.com>`(저장소 설정). 다음: M7 — 공개 푸시 · Cloudflare · launchd 등록은 사용자 승인 뒤.
 
 ---
 
