@@ -1,0 +1,115 @@
+// 화면용 자료 계약 — SPEC v0.4 F11 · F12 · F15~F17 · F25~F30, DESIGN v1.0.
+// 이 파일은 주 세션이 고정한다. 바꿀 때는 주 세션과 맞추고 테스트와 함께 바꾼다.
+
+export type Kind = "redev" | "rebuild" | "sintong" | "moatown";
+export type Stage =
+  | "planned" | "planning" | "proposed" | "selected" | "notified"
+  | "designated" | "committee"
+  | "association" | "design_review" | "project"
+  | "disposal" | "construction";
+/** 단계 색 5묶음 (DESIGN §3): 0 후보 · 1 지정 · 2 사업 · 3 관리처분 · 4 착공 */
+export type StageGroup = 0 | 1 | 2 | 3 | 4;
+export type Verdict = "confirmed" | "pending" | "conflict";
+
+export interface LatLng { lat: number; lng: number }
+
+/** 연식 구간 요약 — 최근 24개월 대지 평당가 중앙값(만원/3.3㎡). 5건 미만이면 null. */
+export interface Band { median: number; n: number }
+export interface DetachedBand extends Band { dongs: string[] } // 같은 동 참고값(D26)
+
+export interface TradeSummary {
+  count24m: number;
+  landPpp: { new10: Band | null; mid11_30: Band | null; old31: Band | null; detached: DetachedBand | null };
+  latest: { amount: number; date: string } | null; // amount 만원
+}
+
+/** 공식 자료 뒤 1차 출처로 확인된 단계 변경 (zones.json update) */
+export interface StageUpdate { stage: Stage; date: string; sourceUrl: string; checkedOn: string }
+/** 공식 자료 뒤 결정고시로 새로 생긴 구역 (zones.json new_zone) */
+export interface NewZone { notice: string; sourceUrl: string; checkedOn: string }
+
+export interface Near { name: string; line: string; distM: number }
+export interface NearRail extends Near { tier: Tier }
+
+export interface Zone {
+  id: string;
+  name: string;
+  sgg: string;
+  kind: Kind;
+  stage: Stage;
+  center: LatLng;
+  geo: string; // boundary · building · ... (zones.json geo)
+  hasBoundary: boolean; // zones.geojson 에 도형이 있는가
+  bizType: string | null;
+  lot: string | null;
+  road: string | null;
+  households: number | null;
+  householdsSale: number | null;
+  householdsRental: number | null;
+  existingHouseholds: number | null;
+  dates: Record<string, string>; // zones.json dates 그대로 (zone_first · association · project_first · disposal_first …)
+  update: StageUpdate | null;
+  newZone: NewZone | null;
+  trades: TradeSummary | null;
+  nearSubway: Near | null; // 가장 가까운 운영 중 지하철역 (구역 중심 기준)
+  nearRail: NearRail | null; // 가장 가까운 새 철도 역 (F12 ①), 철도 자료가 없으면 null
+  nearRailLine: NearRail | null; // 가장 가까운 새 노선 선형까지 거리 — 역 좌표가 없는 계획 노선 보완 (name = 노선 이름)
+  onbidInside: number; // 구역 경계 안 공매 물건 수 (F12 ②, 경계가 없으면 0)
+  onbid500m: number; // 경계 밖 500m 안 (F12 ③, D12 — 구역 안은 따로)
+}
+
+/** 소식 · 영상 (data/items.json) */
+export interface Item {
+  id: string;
+  zoneId: string;
+  type: "news" | "video";
+  title: string;
+  publisher: string;
+  published: string | null;
+  url: string;
+  verdict: Verdict; // 제목에 「불일치」가 있으면 conflict
+  claim: string;
+  primaryUrl: string | null;
+  checkedOn: string | null;
+}
+
+/** 철도 — sudogwon-onbid-web 과 같은 꼴 */
+export type Tier = 1 | 2 | 3;
+export interface RailStation { name: string; line: string; tier: Tier; lat: number; lng: number }
+export interface RailLine { sectionId: string; line: string; tier: Tier; coords: [number, number][][] } // [lat, lng]
+
+/** 공매 물건 — 서울만, 물건 단위 (화면 최소 필드) */
+export interface OnbidUnit { uid: string; nm: string; use: string; lat: number; lng: number; min: number | null; rate: number | null; url: string }
+
+export interface SourceState { ok: boolean; note?: string }
+
+/** public/data/site.json */
+export interface SiteData {
+  builtAt: string;
+  officialAsOf: string; // zones.json official_as_of
+  tradesAsOf: string; // trades_index.json as_of
+  sources: { rail: SourceState; onbid: SourceState };
+  zones: Zone[];
+  items: Item[];
+  railLines: RailLine[] | null;
+  railStations: RailStation[] | null;
+  onbid: OnbidUnit[] | null;
+}
+
+/** public/data/trades/{zoneId}.json — 파이프라인 파일 그대로 (data/trades/) */
+export interface TradeRow {
+  date: string; use: string; built: number | null; lot: string; floor: number | null;
+  amount: number; area: number | null; land: number | null; ppp: number | null; cancelled: boolean;
+}
+export interface TradeFile {
+  zone_id: string;
+  detached_scope?: string;
+  rows_truncated?: boolean;
+  rows_from?: string;
+  monthly: { ym: string; n: number; ppp_multi?: number | null; ppp_detached?: number | null }[];
+  rows: TradeRow[];
+  lots: { lot: string; lat: number; lng: number; last_amount: number; last_date: string }[];
+}
+
+/** 기존 지하철 (public/data/subway.geojson) · 학교 (public/data/schools.json) 는 파이프라인 파일을 그대로 복사한다. */
+export interface School { id: string; name: string; level: "elem" | "middle" | "high"; lat: number; lng: number }

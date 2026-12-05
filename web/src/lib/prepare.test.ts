@@ -1,0 +1,175 @@
+import { describe, expect, it } from "vitest";
+
+import {
+  buildLines,
+  buildStations,
+  buildSite,
+  buildSubwayData,
+  buildUnits,
+  nearestSubway,
+  toItem,
+  toOnbidUnits,
+  toTradeSummary,
+  type FeedItem,
+  type RawItem,
+  type RawZone,
+  type RawTradesIndex,
+  type SiteInputs,
+} from "./prepare";
+
+// 손으로 만든 작은 입력 — 실데이터가 아니다.
+const linesJson = {
+  lines: [
+    { id: "dongbuk", name: "동북선", sections: [{ id: "dongbuk-1", stage: 5 }] },
+    { id: "plan", name: "가상선", sections: [{ id: "plan-1", stage: 3 }, { id: "plan-2", stage: 7 }] },
+  ],
+};
+const sectionsGeojson = {
+  features: [
+    { properties: { section_id: "dongbuk-1" }, geometry: { type: "MultiLineString", coordinates: [[[127.0, 37.6], [127.03, 37.61]]] } },
+    { properties: { section_id: "plan-1" }, geometry: { type: "LineString", coordinates: [[126.7, 37.4], [126.71, 37.41]] } },
+    { properties: { section_id: "plan-2" }, geometry: { type: "LineString", coordinates: [[126.8, 37.4], [126.81, 37.41]] } },
+  ],
+};
+
+describe("buildLines — 개통 · 점 도형 제외, [lat,lng] 로 바꾼다", () => {
+  it("구간 두 개만 남고 등급이 붙는다", () => {
+    const lines = buildLines(linesJson, sectionsGeojson);
+    expect(lines.map((l) => l.sectionId)).toEqual(["dongbuk-1", "plan-1"]);
+    expect(lines[0]).toEqual({ sectionId: "dongbuk-1", line: "동북선", tier: 1, coords: [[[37.6, 127.0], [37.61, 127.03]]] });
+    expect(lines[1].tier).toBe(2);
+  });
+});
+
+describe("buildStations", () => {
+  it("가장 가까운 구간 꼭짓점의 노선 · 등급", () => {
+    const lines = buildLines(linesJson, sectionsGeojson);
+    const st = buildStations([{ lat: 37.61, lon: 127.029, name: "미아사거리" }], lines);
+    expect(st[0]).toEqual({ i: 0, name: "미아사거리(가칭)", line: "동북선", tier: 1, lat: 37.61, lng: 127.029 });
+  });
+});
+
+describe("지하철 — 역 점 · 300m 안 노선 ref", () => {
+  // 역 A 바로 옆(약 5m)에 노선 「2」, 역 B 는 노선에서 멀다 — 근처 역은 중심에서 가장 가까운 역
+  const geo = {
+    features: [
+      { type: "Feature" as const, properties: { kind: "station", name: "A역" }, geometry: { type: "Point", coordinates: [127.0, 37.5] } },
+      { type: "Feature" as const, properties: { kind: "station", name: "B역" }, geometry: { type: "Point", coordinates: [127.02, 37.5] } },
+      { type: "Feature" as const, properties: { ref: "2", name: "2호선", colour: "#00A84D" }, geometry: { type: "MultiLineString", coordinates: [[[126.999, 37.50045], [127.001, 37.50045]]] } },
+    ],
+  };
+  const data = buildSubwayData(geo);
+
+  it("구역 중심에서 가장 가까운 역 · 역 근처 300m 안 노선", () => {
+    // 중심은 A역 바로 북쪽 약 100m
+    const near = nearestSubway({ lat: 37.5009, lng: 127.0 }, data);
+    expect(near).toMatchObject({ name: "A역", line: "2" });
+    expect(near!.distM).toBeGreaterThan(90);
+    expect(near!.distM).toBeLessThan(120);
+  });
+  it("노선이 300m 밖이면 노선은 빈 문자열", () => {
+    const near = nearestSubway({ lat: 37.5, lng: 127.02 }, data);
+    expect(near).toMatchObject({ name: "B역", line: "" });
+  });
+  it("역이 없으면 null", () => expect(nearestSubway({ lat: 37.5, lng: 127.0 }, buildSubwayData({ features: [] }))).toBeNull());
+});
+
+describe("toTradeSummary — trades_index 한 구역", () => {
+  it("snake_case → camelCase, 단독은 동 목록 포함", () => {
+    const s = toTradeSummary({
+      count_24m: 56,
+      land_ppp: {
+        detached: { median: 2347, n: 183, dongs: ["미아동"] },
+        mid11_30: { median: 2940, n: 12 },
+        new10: { median: 3482, n: 40 },
+        old31: null,
+      },
+      latest: { amount: 35500, date: "2026-11-13" },
+    });
+    expect(s).toEqual({
+      count24m: 56,
+      landPpp: {
+        new10: { median: 3482, n: 40 },
+        mid11_30: { median: 2940, n: 12 },
+        old31: null,
+        detached: { median: 2347, n: 183, dongs: ["미아동"] },
+      },
+      latest: { amount: 35500, date: "2026-11-13" },
+    });
+  });
+  it("land_ppp 가 null 이면 밴드는 모두 null", () => {
+    const s = toTradeSummary({ count_24m: 0, land_ppp: null, latest: null });
+    expect(s.landPpp).toEqual({ new10: null, mid11_30: null, old31: null, detached: null });
+  });
+});
+
+describe("toItem — 제목의 「불일치」는 conflict", () => {
+  const raw: RawItem = {
+    id: "x1", zone_id: "z1", type: "news", title: "A — 정비구역 지정 고시", publisher: "p", published: null,
+    url: "u", verdict: "pending", claim: "c", primary_url: null, checked_on: "2026-12-04",
+  };
+  it("평범한 제목은 원래 판정", () => expect(toItem(raw)).toMatchObject({ zoneId: "z1", verdict: "pending", primaryUrl: null, checkedOn: "2026-12-04" }));
+  it("「불일치」 제목은 conflict", () => expect(toItem({ ...raw, title: "B — 단계 불일치", verdict: "confirmed" }).verdict).toBe("conflict"));
+});
+
+const feedRow = (over: Partial<FeedItem>): FeedItem => ({
+  id: "1:1", nm: "n", sd: "서울특별시", sgg: "성북구", lat: 37.6, lng: 127.0, geo: "building", use: "토지", prpt: "p",
+  fail: 0, stat: "s", pv: false, url: "u", seen: "2026-12-03", ...over,
+});
+
+describe("toOnbidUnits — 서울 · building/approx · 마지막 회차", () => {
+  const feed: FeedItem[] = [
+    feedRow({ id: "1:1", min: 900, rate: 0.9, be: "2026-12-10T10:00:00+09:00", url: "u-late" }),
+    feedRow({ id: "1:0", min: 1000, rate: 1, be: "2026-12-03T10:00:00+09:00", url: "u-early" }),
+    feedRow({ id: "2:1", sd: "경기도", lat: 37.2 }),
+    feedRow({ id: "3:1", geo: "none" }),
+    feedRow({ id: "4:1", geo: "approx", lat: 37.5 }),
+  ];
+  it("서울이고 좌표가 있는 물건만, 마지막 회차 값", () => {
+    const out = toOnbidUnits(feed);
+    expect(out.map((u) => u.uid)).toEqual(["1", "4"]);
+    expect(out[0]).toEqual({ uid: "1", nm: "n", use: "토지", lat: 37.6, lng: 127.0, min: 900, rate: 0.9, url: "u-late" });
+  });
+  it("마지막 회차에 최저가가 없으면 null", () => {
+    const out = toOnbidUnits([feedRow({ id: "9:1", min: undefined })]);
+    expect(out[0].min).toBeNull();
+    expect(out[0].rate).toBeNull();
+  });
+});
+
+describe("buildUnits — 물건 묶기 (역 없음)", () => {
+  it("회차를 물건관리번호로 묶는다", () => {
+    const out = buildUnits([feedRow({ id: "5:1" }), feedRow({ id: "5:2" }), feedRow({ id: "6:1" })]);
+    expect(out.map((u) => [u.uid, u.rounds.length])).toEqual([["5", 2], ["6", 1]]);
+  });
+});
+
+describe("buildSite — 원격 자료가 없을 때도 조립된다", () => {
+  const zone: RawZone = {
+    id: "z1", name: "테스트구역", sgg: "성북구", kind: "redev", stage: "selected", center: { lat: 37.6, lng: 127.0 }, geo: "boundary",
+    update: null,
+  };
+  const trades: RawTradesIndex = { as_of: "2026-12-03", zones: { z1: { count_24m: 3, land_ppp: null, latest: null } } };
+  const input: SiteInputs = {
+    builtAt: "2026-12-05T00:00:00Z",
+    zones: { official_as_of: "2026-06-30", zones: [zone] },
+    geojson: { features: [{ properties: { id: "z1" }, geometry: { type: "Polygon", coordinates: [[[126.99, 37.59], [127.01, 37.59], [127.01, 37.61], [126.99, 37.61], [126.99, 37.59]]] } }] },
+    tradesIndex: trades,
+    items: { items: [] },
+    subway: { features: [] },
+    rail: null,
+    onbidFeed: null,
+    sources: { rail: { ok: false, note: "테스트" }, onbid: { ok: false, note: "테스트" } },
+  };
+
+  it("철도 · 공매가 없으면 null, 구역 값은 0 · null", () => {
+    const site = buildSite(input);
+    expect(site.railLines).toBeNull();
+    expect(site.railStations).toBeNull();
+    expect(site.onbid).toBeNull();
+    expect(site.tradesAsOf).toBe("2026-12-03");
+    const z = site.zones[0];
+    expect(z).toMatchObject({ hasBoundary: true, onbidInside: 0, onbid500m: 0, nearRail: null, nearSubway: null, dates: {}, update: null });
+    expect(z.trades?.count24m).toBe(3);
+  });
+});

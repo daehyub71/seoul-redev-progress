@@ -48,12 +48,26 @@ run_py() {
   fi
 }
 
+# web/ 에서 npm 을 실행한다 (프로젝트 루트에서만 설치·실행 — 워크스페이스 루트 오설치 방지)
+web_npm() {
+  (cd "$ROOT/web" && npm "$@")
+}
+
 run_web() {
   if [ ! -d "$ROOT/web" ]; then
     echo "[web] SKIP (web/ 없음)"
     return
   fi
-  step web npm --prefix "$ROOT/web" test --silent
+  if [ ! -d "$ROOT/web/node_modules" ]; then
+    echo "[web] FAIL — node_modules 없음 (cd web && npm install)"
+    FAIL=1
+    return
+  fi
+  step web-lint web_npm run lint
+  step web-typecheck web_npm run typecheck
+  step web-test web_npm test --silent
+  # 빌드는 실거래·철도·공매 자료를 받으므로 네트워크가 필요하다
+  step web-build web_npm run build
 }
 
 case "$TARGET" in
