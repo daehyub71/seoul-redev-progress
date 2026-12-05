@@ -15,11 +15,13 @@ import pytest
 
 from pipeline.trades import (
     PAGE,
+    MolitInput,
     SyncReport,
     Trade,
     TradesError,
     _check,
     age_band,
+    build_document,
     fetch_year_gu,
     load_key,
     lot_text,
@@ -602,3 +604,100 @@ def test_trades_parse_row_zero_land_is_none() -> None:
     """아파트처럼 대지지분이 0으로 오면 값 없음으로 둔다."""
     t = parse_row(_row(LAND_AREA=0))
     assert t is not None and t.land is None
+
+
+# ---------- 국토부 합치기 · 단독/다가구 동 참고값 ----------
+
+DETACHED = {"BLDG_USG": "단독다가구", "LAND_AREA": 33.0, "THING_AMT": "21500"}
+
+
+def _molit_trade(**over: Any) -> Trade:
+    """국토부 거래 한 건(연립 · 아파트 칸만 쓴다)."""
+    base: dict[str, Any] = {
+        "date": "2006-01-09",
+        "use": "아파트",
+        "amount": 30000,
+        "area": 59.9,
+        "floor": 5,
+        "right": "",
+        "code": "1147010100",
+        "san": False,
+        "bon": 1012,
+        "bu": 22,
+        "cancelled": False,
+        "lot_kind": "1",
+        "land": None,
+        "built": 2005,
+        "dong": "신정동",
+        "source": "molit",
+    }
+    base.update(over)
+    return Trade(**base)
+
+
+def test_trades_build_document_merges_molit_before_2024_only() -> None:
+    geo = _geo_for(((1012, 22, False), INSIDE_A))
+    molit = MolitInput(
+        trades=[
+            _molit_trade(),
+            _molit_trade(date="2024-06-01", amount=31000),
+        ],
+        failures={"동 코드 없음": 2},
+        no_lot={"지번 가림": 3},
+        fetched_through="2026-12-05",
+    )
+
+    outputs, report = build_document(
+        [_row(), _row(CTRT_DAY="20231231")],
+        _zones_geojson(ZONE_A),
+        geo,
+        None,
+        fetched_through="2026-12-04",
+        molit=molit,
+    )
+
+    index = _index(outputs)
+    assert [s["name"] for s in index["sources"]] == [
+        "서울 열린데이터광장 OA-21275",
+        "국토교통부 실거래가 오픈API(2006~2023년)",
+    ]
+    assert index["sources"][1]["fetched_through"] == "2026-12-05"
+    assert report["overlap_dropped"] == {"seoul_before_2024": 1, "molit_from_2024": 1}
+    assert report["by_source"] == {"molit": 1, "seoul": 1}
+    assert report["parse_fail"]["국토부 동 코드 없음"] == 2
+    assert report["molit_no_lot"] == {"지번 가림": 3}
+    dates = [r["date"] for r in _zone(outputs, "zA")["rows"]]
+    assert dates == ["2026-12-03", "2006-01-09"]
+
+
+def test_trades_detached_pool_uses_dong_not_only_zone_lots() -> None:
+    """구역 안 단독 거래 1건 + 같은 법정동의 구역 밖(지번 없음) 단독 거래 4건 → n=5."""
+    geo = _geo_for(((1012, 22, False), INSIDE_A))
+    others = [_trade(**DETACHED, MNO=str(20 + i)) for i in range(4)]
+    inside = _trade(**DETACHED)
+
+    outputs, _ = _run([inside, *others], geo)
+
+    detached = _index(outputs)["zones"]["zA"]["land_ppp"]["detached"]
+    expected = ppp(inside)
+    assert detached == {"median": expected, "n": 5, "scope": "dong", "dongs": ["신정동"]}
+    zone = _zone(outputs, "zA")
+    assert zone["detached_scope"] == "dong"
+    assert zone["monthly"][-1]["ppp_detached"] == expected
+
+
+def test_trades_detached_dong_null_below_five() -> None:
+    geo = _geo_for(((1012, 22, False), INSIDE_A))
+
+    outputs, _ = _run([_trade(**DETACHED), _trade(**DETACHED, MNO="20")], geo)
+
+    assert _index(outputs)["zones"]["zA"]["land_ppp"]["detached"] is None
+
+
+def test_trades_check_flags_molit_building_name(tmp_path: Path) -> None:
+    (tmp_path / "zones.json").write_text(json.dumps({"zones": []}), encoding="utf-8")
+    leaked = json.dumps({"as_of": "테스트아파트", "zones": {}}, ensure_ascii=False) + "\n"
+
+    failures = _check({"trades_index.json": leaked}, {"zones": 0}, tmp_path, [], extra_names=["테스트아파트"])
+
+    assert any("건물명" in line for line in failures)

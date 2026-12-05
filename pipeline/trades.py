@@ -20,7 +20,7 @@ import sys
 import time
 import urllib.request
 from collections import Counter
-from collections.abc import Callable, Mapping, Sequence
+from collections.abc import Callable, Iterable, Mapping, Sequence
 from dataclasses import dataclass
 from pathlib import Path
 from typing import Any, Final
@@ -40,6 +40,9 @@ BANDS: Final[tuple[str, ...]] = ("new10", "mid11_30", "old31", "detached")
 CACHE_DIR: Final[Path] = DEFAULT_CACHE.parent / "trades"
 KEY_ENV: Final[str] = "SEOUL_OPENAPI_KEY"
 SOURCE_NAME: Final[str] = "서울 열린데이터광장 OA-21275"
+MOLIT_SOURCE_NAME: Final[str] = "국토교통부 실거래가 오픈API(2006~2023년)"
+# 서울시 자료는 이 날짜부터 쓴다(SPEC D22). 그 전은 국토부 자료를 쓴다.
+OVERLAP_START: Final[str] = "2024-01-01"
 REQUEST_INTERVAL_S: Final[float] = 0.3
 CURRENT_YEAR_TTL_DAYS: Final[int] = 6
 PREVIOUS_YEAR_TTL_DAYS: Final[int] = 31
@@ -124,6 +127,25 @@ class SyncReport:
     cached: list[str]
     stale: list[str]
     failed: list[str]
+
+
+@dataclass(frozen=True)
+class MolitInput:
+    """국토부 캐시에서 만든 거래(2006~2023년). build_document 에 넘긴다.
+
+    Attributes:
+        trades: 읽은 거래(지번 없는 단독/다가구 · 연립 포함).
+        failures: 버린 행의 사유별 건수.
+        no_lot: 좌표를 만들 수 없는 지번 사유별 건수(보고서용).
+        fetched_through: 캐시 중 가장 늦게 받은 날짜.
+        names: 건물명(aptNm · mhouseNm) 집합. 출력 누출 검사에만 쓴다.
+    """
+
+    trades: list[Trade]
+    failures: dict[str, int]
+    no_lot: dict[str, int]
+    fetched_through: str | None
+    names: frozenset[str] = frozenset()
 
 
 class _ParseError(ValueError):
@@ -637,23 +659,54 @@ def _median_of_ppp(trades: Sequence[Trade], use: str) -> int | None:
     return _median_or_none(values)
 
 
+def _median_of_trades(trades: Sequence[Trade]) -> int | None:
+    """거래들의 평당가 중앙값(평당가가 없는 거래는 뺀다)."""
+    values = [v for t in trades for v in [ppp(t)] if v is not None]
+    return _median_or_none(values)
+
+
+def _detached_pool(trades: Sequence[Trade]) -> dict[str, list[Trade]]:
+    """단독/다가구 거래를 법정동 코드별로 모은다(해제 제외, 대지면적 있는 것만)."""
+    pool: dict[str, list[Trade]] = {}
+    for t in trades:
+        if t.use == "단독다가구" and not t.cancelled and ppp(t) is not None:
+            pool.setdefault(t.code, []).append(t)
+    return pool
+
+
 def _median_or_none(values: Sequence[float]) -> int | None:
     """중앙값을 정수로(값이 없으면 None)."""
     return int(round(statistics.median(values))) if values else None
 
 
 def _index_entry(
-    items: Sequence[_Placed], start: datetime.date | None, end: datetime.date | None
+    items: Sequence[_Placed],
+    pool: Sequence[Trade],
+    dongs: Sequence[str],
+    start: datetime.date | None,
+    end: datetime.date | None,
 ) -> dict[str, Any]:
-    """구역 하나의 요약(trades_index.json 항목)."""
+    """구역 하나의 요약(trades_index.json 항목).
+
+    단독/다가구 칸은 구역이 걸친 법정동 전체의 거래(pool)로 본다(D26, 동 참고값).
+    """
     live = [p.trade for p in items if not p.trade.cancelled]
     in_period = [t for t in live if start is not None and end is not None and start <= _day(t) <= end]
     land_ppp: dict[str, Any] = {}
     for band in BANDS:
+        if band == "detached":
+            continue
         values = [v for t in in_period if age_band(t) == band for v in [ppp(t)] if v is not None]
         land_ppp[band] = (
             {"median": _median_or_none(values), "n": len(values)} if len(values) >= MIN_BAND_N else None
         )
+    pool_in = [t for t in pool if start is not None and end is not None and start <= _day(t) <= end]
+    values = [v for t in pool_in for v in [ppp(t)] if v is not None]
+    land_ppp["detached"] = (
+        {"median": _median_or_none(values), "n": len(values), "scope": "dong", "dongs": list(dongs)}
+        if len(values) >= MIN_BAND_N
+        else None
+    )
     newest = max(live, key=lambda t: (t.date, t.amount), default=None)
     return {
         "count_24m": len(in_period),
@@ -667,15 +720,23 @@ def _day(t: Trade) -> datetime.date:
     return datetime.date.fromisoformat(t.date)
 
 
-def _zone_file(zid: str, items: Sequence[_Placed], rows_since: str | None) -> dict[str, Any]:
-    """구역별 파일 문서. rows_since 가 있으면 그 날짜 이후 행만 싣는다(월별 · 지번은 전부)."""
+def _zone_file(
+    zid: str, items: Sequence[_Placed], pool: Sequence[Trade], rows_since: str | None
+) -> dict[str, Any]:
+    """구역별 파일 문서. rows_since 가 있으면 그 날짜 이후 행만 싣는다(월별 · 지번은 전부).
+
+    월별 ppp_detached 는 법정동 단위 단독/다가구 거래(pool)의 달별 중앙값이다(D26).
+    """
     trades = [p.trade for p in items]
     live = [p for p in items if not p.trade.cancelled]
-    months = [t.date[:7] for t in trades]
+    months = [t.date[:7] for t in trades] + [t.date[:7] for t in pool]
     first = min(months)
     last = max(months)
     first_index = int(first[:4]) * 12 + int(first[5:7]) - 1
     last_index = int(last[:4]) * 12 + int(last[5:7]) - 1
+    pool_by_month: dict[str, list[Trade]] = {}
+    for t in pool:
+        pool_by_month.setdefault(t.date[:7], []).append(t)
     monthly: list[dict[str, Any]] = []
     for index in range(first_index, last_index + 1):
         ym = f"{index // 12:04d}-{index % 12 + 1:02d}"
@@ -685,7 +746,7 @@ def _zone_file(zid: str, items: Sequence[_Placed], rows_since: str | None) -> di
                 "ym": ym,
                 "n": len(in_month),
                 "ppp_multi": _median_of_ppp(in_month, "연립다세대"),
-                "ppp_detached": _median_of_ppp(in_month, "단독다가구"),
+                "ppp_detached": _median_of_trades(pool_by_month.get(ym, [])),
             }
         )
     ordered = sorted(items, key=lambda p: _row_key(p.trade), reverse=True)
@@ -728,6 +789,7 @@ def _zone_file(zid: str, items: Sequence[_Placed], rows_since: str | None) -> di
     return {
         "zone_id": zid,
         "monthly": monthly,
+        "detached_scope": "dong",
         "rows": rows,
         "lots": lots,
         "rows_truncated": rows_since is not None,
@@ -741,6 +803,7 @@ def summarize(
     end: datetime.date | None = None,
     parse_failures: Mapping[str, int] | None = None,
     fetched_through: str | None = None,
+    sources: Sequence[Mapping[str, Any]] | None = None,
 ) -> tuple[dict[str, str], dict[str, Any]]:
     """거래 목록을 출력 파일 텍스트와 보고서로 바꾼다.
 
@@ -752,7 +815,8 @@ def summarize(
         geocode: (법정동 코드, 산, 본번, 부번) → (lng, lat) 함수.
         end: 기간 끝 날짜. None 이면 해제 아닌 거래의 가장 늦은 계약일.
         parse_failures: 읽기 실패 이유별 건수(보고서에 더한다).
-        fetched_through: 캐시 중 가장 늦게 받은 날짜(YYYY-MM-DD). 출처 표기에 쓴다.
+        fetched_through: 서울시 캐시 중 가장 늦게 받은 날짜. sources 가 없을 때 출처 표기에 쓴다.
+        sources: 출처 목록({name, fetched_through}). None 이면 서울시 하나.
 
     Returns:
         ({파일 이름: 텍스트}, 보고서). 파일 이름은 trades_index.json 과 trades/{zone_id}.json.
@@ -805,20 +869,28 @@ def summarize(
         elif not t.cancelled:
             report["out_of_period"] += 1
 
+    # 단독/다가구 동 참고값: 구역이 걸친 법정동 코드의 단독/다가구 거래 전체(D26).
+    detached = _detached_pool([t for t in trades if t.use == "단독다가구"])
+
     outputs: dict[str, str] = {}
     zone_index: dict[str, Any] = {}
     for zid in sorted(placed):
         items = placed[zid]
-        zone_index[zid] = _index_entry(items, start, end)
-        text = _dump(_zone_file(zid, items, None))
+        codes = sorted({p.trade.code for p in items})
+        dongs = sorted({p.trade.dong for p in items if p.trade.dong})
+        pool = [t for code in codes for t in detached.get(code, [])]
+        zone_index[zid] = _index_entry(items, pool, dongs, start, end)
+        text = _dump(_zone_file(zid, items, pool, None))
         if len(text.encode("utf-8")) > ZONE_LIMIT_BYTES and end is not None:
             cutoff = _shift_months(end, RECENT_MONTHS - 1).isoformat()
-            text = _dump(_zone_file(zid, items, cutoff))
+            text = _dump(_zone_file(zid, items, pool, cutoff))
         outputs[f"{ZONE_DIR_NAME}/{zid}.json"] = text
+    if sources is None:
+        sources = [{"name": SOURCE_NAME, "fetched_through": fetched_through}]
     outputs[INDEX_NAME] = _dump(
         {
             "as_of": None if end is None else end.isoformat(),
-            "sources": [{"name": SOURCE_NAME, "fetched_through": fetched_through}],
+            "sources": [dict(s) for s in sources],
             "zones": zone_index,
         }
     )
@@ -887,24 +959,48 @@ def build_document(
     geocode: LotGeocode,
     month: str | None,
     fetched_through: str | None = None,
+    molit: MolitInput | None = None,
 ) -> tuple[dict[str, str], dict[str, Any]]:
     """원본 행으로 출력 파일 텍스트와 보고서를 만든다.
 
+    서울시 행은 2024년 이후만, 국토부 거래는 2023년까지만 쓴다(겹침 없음, D22).
+
     Args:
-        rows: 원본 행 목록.
+        rows: 서울시 원본 행 목록.
         zones_geojson: zones.geojson 문서.
         geocode: 지오코더.
         month: 색인 기준 달.
-        fetched_through: 캐시 중 가장 늦게 받은 날짜.
+        fetched_through: 서울시 캐시 중 가장 늦게 받은 날짜.
+        molit: 국토부 캐시에서 만든 거래. None 이면 서울시만 쓴다.
 
     Returns:
         ({파일 이름: 텍스트}, 보고서).
     """
-    trades, failures = parse_rows(rows)
+    seoul, failures = parse_rows(rows)
+    overlap = {"seoul_before_2024": sum(1 for t in seoul if t.date < OVERLAP_START)}
+    trades = [t for t in seoul if t.date >= OVERLAP_START]
+    sources: list[dict[str, Any]] = [{"name": SOURCE_NAME, "fetched_through": fetched_through}]
+    no_lot: dict[str, int] = {}
+    if molit is not None:
+        molit_trades = [t for t in molit.trades if t.date < OVERLAP_START]
+        overlap["molit_from_2024"] = len(molit.trades) - len(molit_trades)
+        trades.extend(molit_trades)
+        for reason, count in molit.failures.items():
+            failures[f"국토부 {reason}"] = failures.get(f"국토부 {reason}", 0) + count
+        no_lot = dict(molit.no_lot)
+        sources.append({"name": MOLIT_SOURCE_NAME, "fetched_through": molit.fetched_through})
     outputs, report = summarize(
-        trades, zones_geojson, geocode, parse_failures=failures, fetched_through=fetched_through
+        trades,
+        zones_geojson,
+        geocode,
+        parse_failures=failures,
+        fetched_through=fetched_through,
+        sources=sources,
     )
     report["geocoder_month"] = month
+    report["overlap_dropped"] = overlap
+    report["molit_no_lot"] = dict(sorted(no_lot.items()))
+    report["by_source"] = dict(sorted(Counter(t.source for t in trades).items()))
     return outputs, report
 
 
@@ -913,8 +1009,12 @@ def _check(
     report: Mapping[str, Any],
     out_dir: Path,
     rows: Sequence[dict[str, Any]],
+    extra_names: Iterable[str] = (),
 ) -> list[str]:
-    """--check 항목을 검사한다. 실패 설명 목록(빈 목록이면 통과)."""
+    """--check 항목을 검사한다. 실패 설명 목록(빈 목록이면 통과).
+
+    extra_names 는 국토부 원본의 건물명(aptNm · mhouseNm)으로, 출력에 들어가면 실패한다.
+    """
     failures: list[str] = []
     for name, text in outputs.items():
         path = out_dir / name
@@ -944,7 +1044,7 @@ def _check(
     trades, _ = parse_rows(rows)
     dong_names = {_text(r, "STDG_NM") for r in rows} - {""}
     lot_texts = {lot_text(t) for t in trades}
-    building = {_text(r, "BLDG_NM") for r in rows} - {""}
+    building = ({_text(r, "BLDG_NM") for r in rows} | set(extra_names)) - {""}
     uses = {t.use for t in trades}
     # 글자 덩어리(토큰) 단위로 맞춘다. 숫자 · 하이픈만 있는 이름은 지번과 구분할 수 없고,
     # 용도 낱말(예: 오피스텔)은 건물명이 아니라 공개 분류라서 뺀다.
@@ -1020,14 +1120,22 @@ def main(argv: Sequence[str] | None = None) -> int:
             f"이전 캐시 사용 {len(report_sync.stale)} · 실패 {len(report_sync.failed)}"
         )
 
+    from pipeline import molit
+
     zones_geojson = json.loads((args.out / GEOJSON_NAME).read_text(encoding="utf-8"))
     rows = read_cache(args.cache, years, cggs)
+    molit_input = molit.build_input(molit.CACHE_DIR, rows)
     outputs, report = build_document(
-        rows, zones_geojson, geocode, month, fetched_through=cache_fetched_through(args.cache, years, cggs)
+        rows,
+        zones_geojson,
+        geocode,
+        month,
+        fetched_through=cache_fetched_through(args.cache, years, cggs),
+        molit=molit_input,
     )
 
     if args.check:
-        failures = _check(outputs, report, args.out, rows)
+        failures = _check(outputs, report, args.out, rows, extra_names=molit_input.names)
         if failures:
             print(f"[trades] 검사 실패 {len(failures)}건")
             for line in failures:

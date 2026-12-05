@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<response>
+  <header>
+    <resultCode>000</resultCode>
+    <resultMsg>OK</resultMsg>
+  </header>
+  <body>
+    <items>
+      <item>
+        <aptNm>테스트아파트</aptNm>
+        <buildYear>2005</buildYear>
+        <dealYear>2006</dealYear>
+        <dealMonth>1</dealMonth>
+        <dealDay>9</dealDay>
+        <dealAmount> 30,000</dealAmount>
+        <sggCd>11590</sggCd>
+        <umdCd>10400</umdCd>
+        <umdNm>신림동</umdNm>
+        <landCd>1</landCd>
+        <bonbun>0710</bonbun>
+        <bubun>0000</bubun>
+        <jibun>710</jibun>
+        <excluUseAr>59.9</excluUseAr>
+        <floor>5</floor>
+        <cdealType> </cdealType>
+        <cdealDay> </cdealDay>
+      </item>
+      <item>
+        <aptNm>테스트아파트</aptNm>
+        <buildYear>2005</buildYear>
+        <dealYear>2006</dealYear>
+        <dealMonth>1</dealMonth>
+        <dealDay>20</dealDay>
+        <dealAmount>25,500</dealAmount>
+        <sggCd>11590</sggCd>
+        <umdCd>10400</umdCd>
+        <umdNm>신림동</umdNm>
+        <landCd>2</landCd>
+        <bonbun>0012</bonbun>
+        <bubun>0003</bubun>
+        <jibun>산12-3</jibun>
+        <excluUseAr>84.2</excluUseAr>
+        <floor>3</floor>
+        <cdealType>O</cdealType>
+        <cdealDay>20060215</cdealDay>
+      </item>
+    </items>
+    <numOfRows>1000</numOfRows>
+    <pageNo>1</pageNo>
+    <totalCount>2</totalCount>
+  </body>
+</response>
