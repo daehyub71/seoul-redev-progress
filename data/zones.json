@@ -4839,8 +4839,16 @@
    "dates": {
     "designated": "2026-11-12"
    },
+   "drawn": {
+    "area_m2": 15830,
+    "area_official_m2": null,
+    "drawn_on": "2026-12-05",
+    "method": "아파트 단지 재건축 — 단지 윤곽(OSM landuse=residential)을 구역 경계로 씀. 공식 구역 면적이 없어 면적 대조는 못 함",
+    "source_note": "OpenStreetMap 단지 윤곽 「반도아파트」(ODbL)",
+    "source_url": "https://www.openstreetmap.org/way/412420703"
+   },
    "existing_households": null,
-   "geo": "building",
+   "geo": "drawn",
    "households": null,
    "households_rental": null,
    "households_sale": null,
@@ -14320,8 +14328,16 @@
     "zone_first": "1976-08-21",
     "zone_last": "2006-01-12"
    },
+   "drawn": {
+    "area_m2": 13245,
+    "area_official_m2": null,
+    "drawn_on": "2026-12-05",
+    "method": "아파트 단지 재건축 — 단지 윤곽(OSM landuse=residential)을 구역 경계로 씀. 공식 구역 면적이 없어 면적 대조는 못 함",
+    "source_note": "OpenStreetMap 단지 윤곽 「장미아파트」(ODbL)",
+    "source_url": "https://www.openstreetmap.org/way/681812600"
+   },
    "existing_households": 196,
-   "geo": "building",
+   "geo": "drawn",
    "households": 0,
    "households_rental": 0,
    "households_sale": 0,
@@ -19439,8 +19455,16 @@
    "dates": {
     "committee": "2026-02-13"
    },
+   "drawn": {
+    "area_m2": 21600,
+    "area_official_m2": null,
+    "drawn_on": "2026-12-05",
+    "method": "아파트 단지 재건축 — 단지 윤곽(OSM landuse=residential)을 구역 경계로 씀. 공식 구역 면적이 없어 면적 대조는 못 함",
+    "source_note": "OpenStreetMap 단지 윤곽 「반포미도2차아파트」(ODbL)",
+    "source_url": "https://www.openstreetmap.org/way/308062930"
+   },
    "existing_households": 435,
-   "geo": "building",
+   "geo": "drawn",
    "households": 0,
    "households_rental": 0,
    "households_sale": 0,
@@ -23210,8 +23234,16 @@
    "dates": {
     "committee": "2026-04-02"
    },
+   "drawn": {
+    "area_m2": 16595,
+    "area_official_m2": null,
+    "drawn_on": "2026-12-05",
+    "method": "아파트 단지 재건축 — 단지 윤곽(OSM landuse=residential)을 구역 경계로 씀. 공식 구역 면적이 없어 면적 대조는 못 함",
+    "source_note": "OpenStreetMap 단지 윤곽 「방배대우효령아파트」(ODbL)",
+    "source_url": "https://www.openstreetmap.org/way/798957428"
+   },
    "existing_households": 364,
-   "geo": "building",
+   "geo": "drawn",
    "households": 0,
    "households_rental": 0,
    "households_sale": 0,

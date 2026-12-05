@@ -706,8 +706,10 @@ def build_outputs(
             new_overlaps.append({"new_id": nd["id"], "name": nd["name"], "zone_id": hit})
     docs.extend(new_docs)
 
-    # 그린 경계: 경계 없는 새 구역에 손으로 그린 근사 도형을 붙인다. 중심(대표 지번 점)은 그대로 둔다.
-    drawn_entries = load_drawn(drawn_path, {str(d["id"]) for d in new_docs})
+    # 그린 경계: 경계 없는 점 구역(새 구역 · 경계 못 찾은 엑셀 구역)에 근사 도형을 붙인다.
+    # 중심(대표 지번 점)은 그대로 둔다.
+    point_ids = {str(d["id"]) for d in docs if d["id"] not in geo_sources}
+    drawn_entries = load_drawn(drawn_path, point_ids)
     drawn_features = apply_drawn(docs, drawn_entries)
 
     for doc in docs:
