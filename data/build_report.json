@@ -19,8 +19,9 @@
   "excel_zones": 495,
   "excluded_completed": 10,
   "geo": {
+   "approx": 2,
    "boundary": 695,
-   "building": 12,
+   "building": 27,
    "dong_center": 2,
    "none": 1
   },
@@ -31,6 +32,11 @@
   },
   "matched_total": 480,
   "merged_sintong": 127,
+  "new_zone_geo": {
+   "approx": 2,
+   "building": 15
+  },
+  "new_zones": 17,
   "stage_gap": 3,
   "unmatched": {
    "no_candidate": 15
@@ -102,11 +108,6 @@
     "name": "도곡삼호아파트(래미안 레벤투스)",
     "sgg": "강남구",
     "type": "news"
-   },
-   {
-    "name": "[🏠정비사업] 서울 중랑구 망우동 509번지 일대 모아타운 관리계획 승인 고시! 최고 25층·450세대 대변신 집중 분석",
-    "sgg": null,
-    "type": "video"
    },
    {
     "name": "모아타운 통과한 곳과 백지화된 곳의 차이 | ‘확정’이라던 자양2동 681, 심의 99일 뒤 취소",
@@ -246,9 +247,9 @@
   ],
   "videos": {
    "found": 29,
-   "items": 1,
+   "items": 2,
    "rejected": {
-    "zone": 28
+    "zone": 27
    }
   }
  },
@@ -1146,6 +1147,7 @@
    "pid": "11740UQ120PS202604100001"
   }
  ],
+ "new_zone_overlaps": [],
  "official_as_of": "2026-06-30",
  "overlaps": [
   {
@@ -2211,6 +2213,22 @@
     "zone_id": "b11000UQ120PS202407010944"
    },
    {
+    "date": "2026-07-02",
+    "from": "planned",
+    "name": "미아동 345-1 일대",
+    "record_id": "2026-12-05-01",
+    "to": "designated",
+    "zone_id": "b11000UQ120PS202411014523"
+   },
+   {
+    "date": "2026-09-17",
+    "from": "selected",
+    "name": "신월5동 72 일대",
+    "record_id": "2026-12-05-04",
+    "to": "designated",
+    "zone_id": "b11000UQ120PS202411014524"
+   },
+   {
     "date": "2026-10-15",
     "from": "planned",
     "name": "올림픽훼미리타운",
@@ -2225,6 +2243,54 @@
     "record_id": "2026-12-04-15",
     "to": "designated",
     "zone_id": "b11000UQ120PS202502050004"
+   },
+   {
+    "date": "2026-09-10",
+    "from": "selected",
+    "name": "중화동 299-8",
+    "record_id": "2026-12-05-03",
+    "to": "notified",
+    "zone_id": "b11000UQ120PS202503070094"
+   },
+   {
+    "date": "2026-11-26",
+    "from": "proposed",
+    "name": "중곡1동 A구역 주택재개발사업",
+    "record_id": "2026-12-05-08",
+    "to": "designated",
+    "zone_id": "b11000UQ120PS202505310011"
+   },
+   {
+    "date": "2026-11-26",
+    "from": "selected",
+    "name": "구로주공",
+    "record_id": "2026-12-05-07",
+    "to": "designated",
+    "zone_id": "b11000UQ120PS202505310014"
+   },
+   {
+    "date": "2026-09-17",
+    "from": "selected",
+    "name": "상계한신3차",
+    "record_id": "2026-12-05-05",
+    "to": "designated",
+    "zone_id": "b11000UQ120PS202512310001"
+   },
+   {
+    "date": "2026-10-01",
+    "from": "selected",
+    "name": "당산현대3차",
+    "record_id": "2026-12-05-06",
+    "to": "designated",
+    "zone_id": "b11000UQ120PS202601310028"
+   },
+   {
+    "date": "2026-07-23",
+    "from": "planned",
+    "name": "미아동 130 일대",
+    "record_id": "2026-12-05-02",
+    "to": "designated",
+    "zone_id": "b11305UQ120PS202603040001"
    },
    {
     "date": "2026-10-15",
@@ -2284,7 +2350,7 @@
    }
   ],
   "verdict_counts": {
-   "confirmed": 14,
+   "confirmed": 22,
    "conflict": 0,
    "pending": 1
   }

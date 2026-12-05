@@ -113,12 +113,13 @@ def _check_record(raw: object, path_name: str, zone_ids: set[str], known_stages:
     if not isinstance(rid, str) or not rid:
         raise VerifyError(f"{path_name}: 기록 id 가 없다")
     zone_id = raw.get("zone_id")
-    if zone_id not in zone_ids:
-        raise VerifyError(f"{where}: zone_id 가 구역 목록에 없다: {zone_id}")
     verdict = raw.get("verdict")
+    stage = raw.get("stage")
+    # 준공으로 구역 목록에서 뺀 구역(D13)의 completed 기록은 허용한다. 그 밖의 없는 id 는 거부한다.
+    if zone_id not in zone_ids and stage != COMPLETED:
+        raise VerifyError(f"{where}: zone_id 가 구역 목록에 없다: {zone_id}")
     if verdict not in VERDICTS:
         raise VerifyError(f"{where}: verdict 값이 틀렸다: {verdict}")
-    stage = raw.get("stage")
     if stage is not None and stage != COMPLETED and stage not in known_stages:
         raise VerifyError(f"{where}: 알 수 없는 stage: {stage}")
     date = raw.get("date")
@@ -234,14 +235,19 @@ def apply_updates(
 
     # 준공: 확인된 completed 기록이 있는 구역은 zones 에서 뺀다(가장 늦은 날짜 기록 하나).
     completed: dict[str, Record] = {}
-    for r in confirmed:
-        if r.stage != COMPLETED:
+    for r in records:
+        if r.verdict != "confirmed" or r.stage != COMPLETED:
             continue
         prev = completed.get(r.zone_id)
         if prev is None or (r.date or "") > (prev.date or ""):
             completed[r.zone_id] = r
     completed_rows = [
-        {"zone_id": zid, "name": by_id[zid].get("name"), "date": rec.date, "record_id": rec.id}
+        {
+            "zone_id": zid,
+            "name": by_id[zid].get("name") if zid in by_id else None,
+            "date": rec.date,
+            "record_id": rec.id,
+        }
         for zid, rec in sorted(completed.items())
     ]
 

@@ -1,0 +1,40 @@
+{
+  "tvvWcmBoardB0277New": {
+    "list_total_count": 4,
+    "RESULT": {"CODE": "INFO-000", "MESSAGE": "정상 처리되었습니다."},
+    "row": [
+      {
+        "BOARD_ID": "3001",
+        "TITLE": "가좌2재정비촉진구역 재개발사업 정비계획 변경 결정 고시",
+        "CONTENTS": "<p>재정비촉진구역 정비계획을 변경 결정하고 지형도면을 고시합니다.</p>",
+        "CREATE_DATE": "2026-12-01",
+        "ORGAN": "도시계획과",
+        "FILE_URL1": ""
+      },
+      {
+        "BOARD_ID": "3002",
+        "TITLE": "도시계획시설(도로) 결정 변경 고시",
+        "CONTENTS": "<p>도로 노선을 변경합니다.</p>",
+        "CREATE_DATE": "2026-11-27",
+        "ORGAN": "도로계획과",
+        "FILE_URL1": ""
+      },
+      {
+        "BOARD_ID": "3003",
+        "TITLE": "청담동 가로주택정비사업 조합설립인가 고시",
+        "CONTENTS": "<p>가로주택정비사업 조합설립 인가</p>",
+        "CREATE_DATE": "2026-11-20",
+        "ORGAN": "주거정책과",
+        "FILE_URL1": ""
+      },
+      {
+        "BOARD_ID": "3004",
+        "TITLE": "성수동 모아타운 관리계획 수립 공고",
+        "CONTENTS": "<p>모아타운 관리계획을 수립합니다.</p>",
+        "CREATE_DATE": "2026-11-10",
+        "ORGAN": "주거정책과",
+        "FILE_URL1": ""
+      }
+    ]
+  }
+}

@@ -1,5 +1,5 @@
 {
- "count": 11,
+ "count": 12,
  "items": [
   {
    "checked_on": "2026-12-04",
@@ -26,6 +26,19 @@
    "url": "https://www.seoul.go.kr/news/news_report.do?nttNo=466957",
    "verdict": "pending",
    "zone_id": "b11000UQ120PS202502050006"
+  },
+  {
+   "checked_on": null,
+   "claim": null,
+   "id": "d40ba64b30d1",
+   "primary_url": null,
+   "published": "2026-11-26",
+   "publisher": "부동산 아재 채널",
+   "title": "[🏠정비사업] 서울 중랑구 망우동 509번지 일대 모아타운 관리계획 승인 고시! 최고 25층·450세대 대변신 집중 분석",
+   "type": "video",
+   "url": "https://www.youtube.com/watch?v=UdD8dxpATQY",
+   "verdict": "pending",
+   "zone_id": "n2026-671"
   },
   {
    "checked_on": null,

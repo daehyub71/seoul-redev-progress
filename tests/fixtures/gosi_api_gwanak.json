@@ -1,0 +1,40 @@
+{
+  "GwanakGosiList": {
+    "list_total_count": 4,
+    "RESULT": {"CODE": "INFO-000", "MESSAGE": "정상 처리되었습니다."},
+    "row": [
+      {
+        "SEQ": "5521",
+        "TITLE": "신림동 재개발사업 정비구역 지정 고시",
+        "CONTENT": "<p>신림동 일원 재개발사업 정비구역을 지정합니다.</p>",
+        "WRITEDAY": "20261130093000",
+        "DEPT_NAME": "도시재생과",
+        "EXPANDED_URL": "https://example.com/gwanak/5521"
+      },
+      {
+        "SEQ": "5519",
+        "TITLE": "구민 체육시설 이용 안내",
+        "CONTENT": "<p>체육관 이용 시간을 안내합니다.</p>",
+        "WRITEDAY": "20261127100000",
+        "DEPT_NAME": "체육진흥과",
+        "EXPANDED_URL": "https://example.com/gwanak/5519"
+      },
+      {
+        "SEQ": "5517",
+        "TITLE": "봉천동 재건축 추진위원회 승인 공고",
+        "CONTENT": "<p>재건축 추진위원회 승인 내용을 공고합니다.</p>",
+        "WRITEDAY": "20261126090000",
+        "DEPT_NAME": "도시재생과",
+        "EXPANDED_URL": "https://example.com/gwanak/5517"
+      },
+      {
+        "SEQ": "5490",
+        "TITLE": "서울대입구역 재개발 관련 설명회",
+        "CONTENT": "<p>재개발 설명회</p>",
+        "WRITEDAY": "20261020090000",
+        "DEPT_NAME": "도시재생과",
+        "EXPANDED_URL": "https://example.com/gwanak/5490"
+      }
+    ]
+  }
+}

@@ -307,3 +307,31 @@ def test_verify_apply_empty_records_gives_empty_report() -> None:
         "verdict_counts": {"confirmed": 0, "pending": 0, "conflict": 0},
     }
     assert zones[0]["update"] is None
+
+
+def test_verify_load_allows_completed_record_for_removed_zone(tmp_path: Path) -> None:
+    """준공으로 구역 목록에서 빠진 구역의 completed 기록은 오류가 아니다(D13)."""
+    _write(tmp_path, "verify-2026-12-04.json", [_rec(id="done-1", zone_id="x1016", stage="completed")])
+    records = load_records(tmp_path, {"x2439"}, KNOWN_ALL)
+    assert [r.zone_id for r in records] == ["x1016"]
+    assert records[0].stage == "completed"
+
+
+def test_verify_load_still_rejects_unknown_zone_with_stage(tmp_path: Path) -> None:
+    """완료가 아닌 기록의 알 수 없는 구역 id 는 여전히 거부한다."""
+    _write(tmp_path, "verify-2026-12-04.json", [_rec(id="z-2", zone_id="x1016", stage="construction")])
+    with pytest.raises(VerifyError, match="x1016"):
+        load_records(tmp_path, {"x2439"}, KNOWN_ALL)
+
+
+def test_verify_apply_removed_zone_completed_is_still_reported() -> None:
+    """구역 목록에 없는(이미 뺀) 구역의 확인된 준공도 보고서 준공 목록에 남는다(① 검사용)."""
+    zones = [_zone("x1001", "committee")]
+    report = apply_updates(
+        zones, [_record(id="done", zone_id="x1016", stage="completed", date="2026-10-26")], "2026-06-30"
+    )
+    assert [z["id"] for z in zones] == ["x1001"]
+    assert report["completed_confirmed"] == [
+        {"zone_id": "x1016", "name": None, "date": "2026-10-26", "record_id": "done"}
+    ]
+    assert report["updates"] == []

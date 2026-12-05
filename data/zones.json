@@ -1,7 +1,7 @@
 {
  "boundary_created_max": "2026-09-04",
  "boundary_version": "532_UQ120_도시계획사업(서울플랜+)_202609.zip",
- "count": 710,
+ "count": 727,
  "geocoder_month": "2026-10",
  "official_as_of": "2026-06-30",
  "zones": [
@@ -337,7 +337,13 @@
    "sintong": [],
    "source": "boundary",
    "stage": "planned",
-   "update": null
+   "update": {
+    "checked_on": "2026-12-05",
+    "date": "2026-07-02",
+    "record_id": "2026-12-05-01",
+    "source_url": "https://news.seoul.go.kr/citybuild/archives/540834",
+    "stage": "designated"
+   }
   },
   {
    "center": {
@@ -354,7 +360,13 @@
    "sintong": [],
    "source": "boundary",
    "stage": "selected",
-   "update": null
+   "update": {
+    "checked_on": "2026-12-05",
+    "date": "2026-09-17",
+    "record_id": "2026-12-05-04",
+    "source_url": "https://news.seoul.go.kr/citybuild/archives/542643",
+    "stage": "designated"
+   }
   },
   {
    "center": {
@@ -1471,7 +1483,13 @@
    "sintong": [],
    "source": "boundary",
    "stage": "selected",
-   "update": null
+   "update": {
+    "checked_on": "2026-12-05",
+    "date": "2026-09-10",
+    "record_id": "2026-12-05-03",
+    "source_url": "https://news.seoul.go.kr/citybuild/archives/542502",
+    "stage": "notified"
+   }
   },
   {
    "center": {
@@ -1675,7 +1693,13 @@
    "sintong": [],
    "source": "boundary",
    "stage": "proposed",
-   "update": null
+   "update": {
+    "checked_on": "2026-12-05",
+    "date": "2026-11-26",
+    "record_id": "2026-12-05-08",
+    "source_url": "https://news.seoul.go.kr/citybuild/archives/544477",
+    "stage": "designated"
+   }
   },
   {
    "center": {
@@ -1726,7 +1750,13 @@
    "sintong": [],
    "source": "boundary",
    "stage": "selected",
-   "update": null
+   "update": {
+    "checked_on": "2026-12-05",
+    "date": "2026-11-26",
+    "record_id": "2026-12-05-07",
+    "source_url": "https://news.seoul.go.kr/citybuild/archives/544477",
+    "stage": "designated"
+   }
   },
   {
    "center": {
@@ -2015,7 +2045,13 @@
    "sintong": [],
    "source": "boundary",
    "stage": "selected",
-   "update": null
+   "update": {
+    "checked_on": "2026-12-05",
+    "date": "2026-09-17",
+    "record_id": "2026-12-05-05",
+    "source_url": "https://news.seoul.go.kr/citybuild/archives/542643",
+    "stage": "designated"
+   }
   },
   {
    "center": {
@@ -2355,7 +2391,13 @@
    "sintong": [],
    "source": "boundary",
    "stage": "selected",
-   "update": null
+   "update": {
+    "checked_on": "2026-12-05",
+    "date": "2026-10-01",
+    "record_id": "2026-12-05-06",
+    "source_url": "https://news.seoul.go.kr/citybuild/archives/542896",
+    "stage": "designated"
+   }
   },
   {
    "center": {
@@ -2848,7 +2890,13 @@
    "sintong": [],
    "source": "boundary",
    "stage": "planned",
-   "update": null
+   "update": {
+    "checked_on": "2026-12-05",
+    "date": "2026-07-23",
+    "record_id": "2026-12-05-02",
+    "source_url": "https://news.seoul.go.kr/citybuild/archives/541334",
+    "stage": "designated"
+   }
   },
   {
    "center": {
@@ -3691,6 +3739,635 @@
    "sintong": [],
    "source": "boundary",
    "stage": "notified",
+   "update": null
+  },
+  {
+   "biz_type": "도시정비형 재개발",
+   "boundary_stage": null,
+   "center": {
+    "lat": 37.522425,
+    "lng": 126.873953
+   },
+   "dates": {
+    "designated": "2026-08-06"
+   },
+   "existing_households": null,
+   "geo": "building",
+   "households": null,
+   "households_rental": null,
+   "households_sale": null,
+   "id": "n2026-447",
+   "kind": "redev",
+   "linked": [],
+   "lot_text": "신정동86-45",
+   "match": null,
+   "name": "오목교역 역세권 활성화사업",
+   "new_zone": {
+    "checked_on": "2026-12-05",
+    "notice": "서울특별시 고시 제2026-447호",
+    "source_url": "https://news.seoul.go.kr/citybuild/archives/541619"
+   },
+   "pid": null,
+   "promo": false,
+   "public": false,
+   "road_text": null,
+   "sgg": "양천구",
+   "sintong": [],
+   "source": "new",
+   "stage": "designated",
+   "stage_gap": false,
+   "update": null
+  },
+  {
+   "biz_type": "도시정비형 재개발",
+   "boundary_stage": null,
+   "center": {
+    "lat": 37.583165,
+    "lng": 127.086928
+   },
+   "dates": {
+    "designated": "2026-10-01"
+   },
+   "existing_households": null,
+   "geo": "building",
+   "households": null,
+   "households_rental": null,
+   "households_sale": null,
+   "id": "n2026-559",
+   "kind": "redev",
+   "linked": [],
+   "lot_text": "면목동572-1",
+   "match": null,
+   "name": "사가정역세권",
+   "new_zone": {
+    "checked_on": "2026-12-05",
+    "notice": "서울특별시 고시 제2026-559호",
+    "source_url": "https://news.seoul.go.kr/citybuild/archives/542896"
+   },
+   "pid": null,
+   "promo": false,
+   "public": false,
+   "road_text": null,
+   "sgg": "중랑구",
+   "sintong": [],
+   "source": "new",
+   "stage": "designated",
+   "stage_gap": false,
+   "update": null
+  },
+  {
+   "biz_type": "도시정비형 재개발",
+   "boundary_stage": null,
+   "center": {
+    "lat": 37.552134,
+    "lng": 127.021673
+   },
+   "dates": {
+    "designated": "2026-10-01"
+   },
+   "existing_households": null,
+   "geo": "building",
+   "households": null,
+   "households_rental": null,
+   "households_sale": null,
+   "id": "n2026-560",
+   "kind": "redev",
+   "linked": [],
+   "lot_text": "금호동2가684",
+   "match": null,
+   "name": "신금호역세권",
+   "new_zone": {
+    "checked_on": "2026-12-05",
+    "notice": "서울특별시 고시 제2026-560호",
+    "source_url": "https://news.seoul.go.kr/citybuild/archives/542896"
+   },
+   "pid": null,
+   "promo": false,
+   "public": false,
+   "road_text": null,
+   "sgg": "성동구",
+   "sintong": [],
+   "source": "new",
+   "stage": "designated",
+   "stage_gap": false,
+   "update": null
+  },
+  {
+   "biz_type": "도시정비형 재개발",
+   "boundary_stage": null,
+   "center": {
+    "lat": 37.544712,
+    "lng": 126.972459
+   },
+   "dates": {
+    "designated": "2026-10-15"
+   },
+   "existing_households": null,
+   "geo": "building",
+   "households": null,
+   "households_rental": null,
+   "households_sale": null,
+   "id": "n2026-569",
+   "kind": "redev",
+   "linked": [],
+   "lot_text": "남영동17-1",
+   "match": null,
+   "name": "남영동4-1",
+   "new_zone": {
+    "checked_on": "2026-12-05",
+    "notice": "서울특별시 고시 제2026-569호",
+    "source_url": "https://news.seoul.go.kr/citybuild/archives/543191"
+   },
+   "pid": null,
+   "promo": false,
+   "public": false,
+   "road_text": null,
+   "sgg": "용산구",
+   "sintong": [],
+   "source": "new",
+   "stage": "designated",
+   "stage_gap": false,
+   "update": null
+  },
+  {
+   "biz_type": "도시정비형 재개발",
+   "boundary_stage": null,
+   "center": {
+    "lat": 37.566058,
+    "lng": 126.992235
+   },
+   "dates": {
+    "designated": "2026-10-15"
+   },
+   "existing_households": null,
+   "geo": "approx",
+   "households": null,
+   "households_rental": null,
+   "households_sale": null,
+   "id": "n2026-576",
+   "kind": "redev",
+   "linked": [],
+   "lot_text": "을지로3가332-1",
+   "match": null,
+   "name": "충무로1",
+   "new_zone": {
+    "checked_on": "2026-12-05",
+    "notice": "서울특별시 고시 제2026-576호",
+    "source_url": "https://news.seoul.go.kr/citybuild/archives/543191"
+   },
+   "pid": null,
+   "promo": false,
+   "public": false,
+   "road_text": null,
+   "sgg": "중구",
+   "sintong": [],
+   "source": "new",
+   "stage": "designated",
+   "stage_gap": false,
+   "update": null
+  },
+  {
+   "biz_type": "도시정비형 재개발",
+   "boundary_stage": null,
+   "center": {
+    "lat": 37.564379,
+    "lng": 126.990358
+   },
+   "dates": {
+    "designated": "2026-10-15"
+   },
+   "existing_households": null,
+   "geo": "building",
+   "households": null,
+   "households_rental": null,
+   "households_sale": null,
+   "id": "n2026-577",
+   "kind": "redev",
+   "linked": [],
+   "lot_text": "저동2가24-1",
+   "match": null,
+   "name": "충무로2",
+   "new_zone": {
+    "checked_on": "2026-12-05",
+    "notice": "서울특별시 고시 제2026-577호",
+    "source_url": "https://news.seoul.go.kr/citybuild/archives/543191"
+   },
+   "pid": null,
+   "promo": false,
+   "public": false,
+   "road_text": null,
+   "sgg": "중구",
+   "sintong": [],
+   "source": "new",
+   "stage": "designated",
+   "stage_gap": false,
+   "update": null
+  },
+  {
+   "biz_type": "도시정비형 재개발",
+   "boundary_stage": null,
+   "center": {
+    "lat": 37.562741,
+    "lng": 126.991073
+   },
+   "dates": {
+    "designated": "2026-10-15"
+   },
+   "existing_households": null,
+   "geo": "building",
+   "households": null,
+   "households_rental": null,
+   "households_sale": null,
+   "id": "n2026-578",
+   "kind": "redev",
+   "linked": [],
+   "lot_text": "충무로3가58-1",
+   "match": null,
+   "name": "충무로3",
+   "new_zone": {
+    "checked_on": "2026-12-05",
+    "notice": "서울특별시 고시 제2026-578호",
+    "source_url": "https://news.seoul.go.kr/citybuild/archives/543191"
+   },
+   "pid": null,
+   "promo": false,
+   "public": false,
+   "road_text": null,
+   "sgg": "중구",
+   "sintong": [],
+   "source": "new",
+   "stage": "designated",
+   "stage_gap": false,
+   "update": null
+  },
+  {
+   "biz_type": "도시정비형 재개발",
+   "boundary_stage": null,
+   "center": {
+    "lat": 37.564828,
+    "lng": 126.98867
+   },
+   "dates": {
+    "designated": "2026-10-15"
+   },
+   "existing_households": null,
+   "geo": "building",
+   "households": null,
+   "households_rental": null,
+   "households_sale": null,
+   "id": "n2026-579",
+   "kind": "redev",
+   "linked": [],
+   "lot_text": "저동2가85",
+   "match": null,
+   "name": "충무로4",
+   "new_zone": {
+    "checked_on": "2026-12-05",
+    "notice": "서울특별시 고시 제2026-579호",
+    "source_url": "https://news.seoul.go.kr/citybuild/archives/543191"
+   },
+   "pid": null,
+   "promo": false,
+   "public": false,
+   "road_text": null,
+   "sgg": "중구",
+   "sintong": [],
+   "source": "new",
+   "stage": "designated",
+   "stage_gap": false,
+   "update": null
+  },
+  {
+   "biz_type": "도시정비형 재개발",
+   "boundary_stage": null,
+   "center": {
+    "lat": 37.562541,
+    "lng": 126.989307
+   },
+   "dates": {
+    "designated": "2026-10-15"
+   },
+   "existing_households": null,
+   "geo": "building",
+   "households": null,
+   "households_rental": null,
+   "households_sale": null,
+   "id": "n2026-580",
+   "kind": "redev",
+   "linked": [],
+   "lot_text": "충무로2가49-12",
+   "match": null,
+   "name": "충무로5",
+   "new_zone": {
+    "checked_on": "2026-12-05",
+    "notice": "서울특별시 고시 제2026-580호",
+    "source_url": "https://news.seoul.go.kr/citybuild/archives/543191"
+   },
+   "pid": null,
+   "promo": false,
+   "public": false,
+   "road_text": null,
+   "sgg": "중구",
+   "sintong": [],
+   "source": "new",
+   "stage": "designated",
+   "stage_gap": false,
+   "update": null
+  },
+  {
+   "biz_type": "도시정비형 재개발",
+   "boundary_stage": null,
+   "center": {
+    "lat": 37.546114,
+    "lng": 126.935642
+   },
+   "dates": {
+    "designated": "2026-10-22"
+   },
+   "existing_households": null,
+   "geo": "building",
+   "households": null,
+   "households_rental": null,
+   "households_sale": null,
+   "id": "n2026-590",
+   "kind": "redev",
+   "linked": [],
+   "lot_text": "신수동301-1",
+   "match": null,
+   "name": "광흥창역세권",
+   "new_zone": {
+    "checked_on": "2026-12-05",
+    "notice": "서울특별시 고시 제2026-590호",
+    "source_url": "https://news.seoul.go.kr/citybuild/archives/543626"
+   },
+   "pid": null,
+   "promo": false,
+   "public": false,
+   "road_text": null,
+   "sgg": "마포구",
+   "sintong": [],
+   "source": "new",
+   "stage": "designated",
+   "stage_gap": false,
+   "update": null
+  },
+  {
+   "biz_type": "도시정비형 재개발",
+   "boundary_stage": null,
+   "center": {
+    "lat": 37.586404,
+    "lng": 127.085561
+   },
+   "dates": {
+    "designated": "2026-10-29"
+   },
+   "existing_households": null,
+   "geo": "building",
+   "households": null,
+   "households_rental": null,
+   "households_sale": null,
+   "id": "n2026-599",
+   "kind": "redev",
+   "linked": [],
+   "lot_text": "면목동542-7",
+   "match": null,
+   "name": "면목역세권",
+   "new_zone": {
+    "checked_on": "2026-12-05",
+    "notice": "서울특별시 고시 제2026-599호",
+    "source_url": "https://news.seoul.go.kr/citybuild/archives/543800"
+   },
+   "pid": null,
+   "promo": false,
+   "public": false,
+   "road_text": null,
+   "sgg": "중랑구",
+   "sintong": [],
+   "source": "new",
+   "stage": "designated",
+   "stage_gap": false,
+   "update": null
+  },
+  {
+   "biz_type": "모아타운",
+   "boundary_stage": null,
+   "center": {
+    "lat": 37.536074,
+    "lng": 127.091324
+   },
+   "dates": {
+    "notified": "2026-10-29"
+   },
+   "existing_households": null,
+   "geo": "building",
+   "households": null,
+   "households_rental": null,
+   "households_sale": null,
+   "id": "n2026-601",
+   "kind": "moatown",
+   "linked": [],
+   "lot_text": "구의동587-58",
+   "match": null,
+   "name": "구의3동 587-58번지 일대",
+   "new_zone": {
+    "checked_on": "2026-12-05",
+    "notice": "서울특별시 고시 제2026-601호",
+    "source_url": "https://news.seoul.go.kr/citybuild/archives/543800"
+   },
+   "pid": null,
+   "promo": false,
+   "public": false,
+   "road_text": null,
+   "sgg": "광진구",
+   "sintong": [],
+   "source": "new",
+   "stage": "notified",
+   "stage_gap": false,
+   "update": null
+  },
+  {
+   "biz_type": "도시정비형 재개발",
+   "boundary_stage": null,
+   "center": {
+    "lat": 37.607278,
+    "lng": 126.928193
+   },
+   "dates": {
+    "designated": "2026-11-19"
+   },
+   "existing_households": null,
+   "geo": "building",
+   "households": null,
+   "households_rental": null,
+   "households_sale": null,
+   "id": "n2026-643",
+   "kind": "redev",
+   "linked": [],
+   "lot_text": "녹번동125-1",
+   "match": null,
+   "name": "불광역세권(녹번동)",
+   "new_zone": {
+    "checked_on": "2026-12-05",
+    "notice": "서울특별시 고시 제2026-643호",
+    "source_url": "https://news.seoul.go.kr/citybuild/archives/544265"
+   },
+   "pid": null,
+   "promo": false,
+   "public": false,
+   "road_text": null,
+   "sgg": "은평구",
+   "sintong": [],
+   "source": "new",
+   "stage": "designated",
+   "stage_gap": false,
+   "update": null
+  },
+  {
+   "biz_type": "도시정비형 재개발",
+   "boundary_stage": null,
+   "center": {
+    "lat": 37.494905,
+    "lng": 126.89579
+   },
+   "dates": {
+    "designated": "2026-11-19"
+   },
+   "existing_households": null,
+   "geo": "building",
+   "households": null,
+   "households_rental": null,
+   "households_sale": null,
+   "id": "n2026-648",
+   "kind": "redev",
+   "linked": [],
+   "lot_text": "대림동805-20",
+   "match": null,
+   "name": "대림역세권",
+   "new_zone": {
+    "checked_on": "2026-12-05",
+    "notice": "서울특별시 고시 제2026-648호",
+    "source_url": "https://news.seoul.go.kr/citybuild/archives/544265"
+   },
+   "pid": null,
+   "promo": false,
+   "public": false,
+   "road_text": null,
+   "sgg": "영등포구",
+   "sintong": [],
+   "source": "new",
+   "stage": "designated",
+   "stage_gap": false,
+   "update": null
+  },
+  {
+   "biz_type": "공동주택재건축",
+   "boundary_stage": null,
+   "center": {
+    "lat": 37.517285,
+    "lng": 126.982168
+   },
+   "dates": {
+    "designated": "2026-11-12"
+   },
+   "existing_households": null,
+   "geo": "building",
+   "households": null,
+   "households_rental": null,
+   "households_sale": null,
+   "id": "n2026-653",
+   "kind": "rebuild",
+   "linked": [],
+   "lot_text": "이촌동301-170",
+   "match": null,
+   "name": "반도아파트",
+   "new_zone": {
+    "checked_on": "2026-12-05",
+    "notice": "서울특별시 고시 제2026-653호",
+    "source_url": "https://news.seoul.go.kr/citybuild/archives/544111"
+   },
+   "pid": null,
+   "promo": false,
+   "public": false,
+   "road_text": null,
+   "sgg": "용산구",
+   "sintong": [],
+   "source": "new",
+   "stage": "designated",
+   "stage_gap": false,
+   "update": null
+  },
+  {
+   "biz_type": "도시정비형 재개발",
+   "boundary_stage": null,
+   "center": {
+    "lat": 37.553432,
+    "lng": 127.01845
+   },
+   "dates": {
+    "designated": "2026-11-26"
+   },
+   "existing_households": null,
+   "geo": "building",
+   "households": null,
+   "households_rental": null,
+   "households_sale": null,
+   "id": "n2026-666",
+   "kind": "redev",
+   "linked": [],
+   "lot_text": "금호동2가421-1",
+   "match": null,
+   "name": "신금호2역세권",
+   "new_zone": {
+    "checked_on": "2026-12-05",
+    "notice": "서울특별시 고시 제2026-666호",
+    "source_url": "https://news.seoul.go.kr/citybuild/archives/544477"
+   },
+   "pid": null,
+   "promo": false,
+   "public": false,
+   "road_text": null,
+   "sgg": "성동구",
+   "sintong": [],
+   "source": "new",
+   "stage": "designated",
+   "stage_gap": false,
+   "update": null
+  },
+  {
+   "biz_type": "모아타운",
+   "boundary_stage": null,
+   "center": {
+    "lat": 37.596166,
+    "lng": 127.100699
+   },
+   "dates": {
+    "notified": "2026-11-26"
+   },
+   "existing_households": null,
+   "geo": "approx",
+   "households": null,
+   "households_rental": null,
+   "households_sale": null,
+   "id": "n2026-671",
+   "kind": "moatown",
+   "linked": [],
+   "lot_text": "망우동509",
+   "match": null,
+   "name": "망우동 509번지 일대",
+   "new_zone": {
+    "checked_on": "2026-12-05",
+    "notice": "서울특별시 고시 제2026-671호",
+    "source_url": "https://news.seoul.go.kr/citybuild/archives/544477"
+   },
+   "pid": null,
+   "promo": false,
+   "public": false,
+   "road_text": null,
+   "sgg": "중랑구",
+   "sintong": [],
+   "source": "new",
+   "stage": "notified",
+   "stage_gap": false,
    "update": null
   },
   {

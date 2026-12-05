@@ -10,7 +10,9 @@
 from __future__ import annotations
 
 import argparse
+import datetime
 import json
+import re
 import sys
 from collections import Counter
 from collections.abc import Mapping, Sequence
@@ -36,7 +38,7 @@ from pipeline.match import (
 from pipeline.shp import load_bundle
 from pipeline.verify import apply_updates, is_primary_url, load_records
 from pipeline.xlsx import read_sheet
-from pipeline.zones import DATA_FIRST_ROW, STAGES, Zone, dump_json, parse_as_of, parse_zones
+from pipeline.zones import DATA_FIRST_ROW, STAGES, Zone, dump_json, parse_as_of, parse_lot, parse_zones
 
 ROOT: Final = Path(__file__).resolve().parent.parent
 DEFAULT_OUT: Final = ROOT / "data"
@@ -45,7 +47,17 @@ ZONES_NAME: Final = "zones.json"
 GEOJSON_NAME: Final = "zones.geojson"
 REPORT_NAME: Final = "build_report.json"
 ITEMS_NAME: Final = "items.json"
+NEW_ZONES_PATH: Final = ROOT / "data" / "new_zones.json"
 RESEARCH_DIR: Final = ROOT / "research"
+# F24 새 구역: 종류별로 허용하는 단계(D17). 재개발 · 재건축은 구역 지정, 모아타운은 관리계획 고시 단계.
+NEW_ZONE_STAGES: Final[dict[str, frozenset[str]]] = {
+    "redev": frozenset({"designated"}),
+    "rebuild": frozenset({"designated"}),
+    "moatown": frozenset({"notified"}),
+}
+NEW_ZONE_ID_RE: Final = re.compile(r"n\d{4}-\d{3}")
+NEW_ZONE_SGG: Final = frozenset(SGG_CODES.values())
+NEW_ZONE_REQUIRED: Final = ("name", "sgg", "kind", "stage", "dates", "lot_text", "notice", "source_url")
 SIMPLIFY_M: Final = 5.0
 SIZE_LIMIT_BYTES: Final = 3 * 1024 * 1024
 # 서울 범위(검사 ②). 위도 · 경도.
@@ -56,6 +68,10 @@ KNOWN_STAGES: Final = frozenset(STAGES) | frozenset(PROPEL_STAGE.values())
 CITY_WIDE_SGG: Final = "11000"
 
 Ring = Sequence[tuple[float, float]]
+
+
+class NewZoneError(ValueError):
+    """새 구역 입력(data/new_zones.json)이 규칙에 맞지 않을 때 던지는 오류."""
 
 
 @dataclass(frozen=True)
@@ -193,6 +209,140 @@ def _stage_gap(zone_stage: str, boundary_stage: str | None) -> bool:
     return STAGES.index(boundary_stage) > STAGES.index(zone_stage)
 
 
+def _iso_ok(value: object) -> bool:
+    """YYYY-MM-DD 형식의 실제 날짜인지 본다."""
+    if not isinstance(value, str) or not re.fullmatch(r"\d{4}-\d{2}-\d{2}", value):
+        return False
+    try:
+        datetime.date.fromisoformat(value)
+    except ValueError:
+        return False
+    return True
+
+
+def load_new_zones(path: Path, existing_ids: set[str]) -> list[dict[str, Any]]:
+    """data/new_zones.json 을 읽고 검사한다(F24, D17). 파일이 없으면 빈 목록.
+
+    Args:
+        path: 새 구역 파일.
+        existing_ids: 이미 있는 구역 id(겹치면 안 된다).
+
+    Returns:
+        검사를 통과한 항목 목록(파일 순서).
+
+    Raises:
+        NewZoneError: 형식 · 단계 · 날짜 · 출처 규칙을 어겼을 때.
+    """
+    if not path.is_file():
+        return []
+    doc = _load_json(path)
+    if not _iso_ok(doc.get("checked_on")):
+        raise NewZoneError(f"{path.name}: checked_on 이 ISO 날짜가 아니다")
+    raw = doc.get("zones")
+    if not isinstance(raw, list):
+        raise NewZoneError(f"{path.name}: zones 목록이 없다")
+    seen: set[str] = set()
+    entries: list[dict[str, Any]] = []
+    for entry in raw:
+        if not isinstance(entry, dict):
+            raise NewZoneError(f"{path.name}: 항목이 객체가 아니다")
+        zid = entry.get("id")
+        where = f"{path.name} · {zid}"
+        if not isinstance(zid, str) or NEW_ZONE_ID_RE.fullmatch(zid) is None:
+            raise NewZoneError(f"{where}: id 형식이 n2026-NNN 이 아니다")
+        if zid in seen or zid in existing_ids:
+            raise NewZoneError(f"{where}: id 가 중복이거나 기존 구역과 겹친다")
+        seen.add(zid)
+        for key in NEW_ZONE_REQUIRED:
+            if not entry.get(key):
+                raise NewZoneError(f"{where}: {key} 이 비어 있다")
+        if entry["sgg"] not in NEW_ZONE_SGG:
+            raise NewZoneError(f"{where}: 모르는 자치구: {entry['sgg']}")
+        kind = entry["kind"]
+        if kind not in NEW_ZONE_STAGES:
+            raise NewZoneError(f"{where}: 모르는 사업 종류: {kind}")
+        stage = entry["stage"]
+        if stage not in NEW_ZONE_STAGES[kind]:
+            raise NewZoneError(f"{where}: {kind} 에 허용되지 않은 단계: {stage}")
+        dates = entry["dates"]
+        if not isinstance(dates, dict) or stage not in dates:
+            raise NewZoneError(f"{where}: dates 에 단계 {stage} 의 날짜가 없다")
+        for key, value in dates.items():
+            if not _iso_ok(value):
+                raise NewZoneError(f"{where}: 날짜가 ISO 가 아니다({key}): {value}")
+        if parse_lot(str(entry["lot_text"])) is None:
+            raise NewZoneError(f"{where}: 지번을 읽을 수 없다: {entry['lot_text']}")
+        if not is_primary_url(entry["source_url"]):
+            raise NewZoneError(f"{where}: source_url 호스트가 go.kr 이 아니다")
+        entries.append(entry)
+    return entries
+
+
+def new_zone_doc(entry: Mapping[str, Any], checked_on: str, geocoder: Geocoder | None) -> dict[str, Any]:
+    """새 구역 한 개를 zones.json 항목으로 바꾼다(지번 좌표, 경계 없음).
+
+    Args:
+        entry: load_new_zones 가 돌려준 항목.
+        checked_on: 새 구역 파일의 확인 날짜.
+        geocoder: 지번 지오코더(없으면 좌표 없음).
+
+    Returns:
+        구역 문서. geo 는 "building"(건물 좌표) · "approx"(동 중심) · "none".
+    """
+    lot = parse_lot(str(entry["lot_text"]))
+    point = geocoder(str(entry["sgg"]), lot) if geocoder is not None and lot is not None else None
+    if point is None:
+        center, geo = None, "none"
+    else:
+        center = _round_point(point.lng, point.lat)
+        geo = "building" if point.geo == "building" else "approx"
+    return {
+        "id": entry["id"],
+        "source": "new",
+        "name": entry["name"],
+        "sgg": entry["sgg"],
+        "kind": entry["kind"],
+        "stage": entry["stage"],
+        "dates": dict(entry["dates"]),
+        "households": None,
+        "households_sale": None,
+        "households_rental": None,
+        "existing_households": None,
+        "public": False,
+        "promo": False,
+        "biz_type": entry.get("biz_type"),
+        "lot_text": entry["lot_text"],
+        "road_text": None,
+        "pid": None,
+        "match": None,
+        "boundary_stage": None,
+        "stage_gap": False,
+        "center": center,
+        "geo": geo,
+        "new_zone": {
+            "notice": entry["notice"],
+            "source_url": entry["source_url"],
+            "checked_on": checked_on,
+        },
+    }
+
+
+def find_zone_overlaps(
+    point: tuple[float, float], zone_rings: Sequence[tuple[str, Sequence[Ring]]]
+) -> list[str]:
+    """점(lng, lat)이 든 기존 구역 id 목록. 경계가 있는 구역만 넣는다.
+
+    Args:
+        point: 경도 · 위도.
+        zone_rings: (구역 id, 고리 목록) 목록.
+
+    Returns:
+        점이 안에 든 구역 id 들(입력 순서).
+    """
+    lng, lat = point
+    return [zid for zid, rings in zone_rings if contains(rings, lng, lat)]
+
+
 def _excel_doc(
     zone: Zone, pid: str | None, method: str | None, poly: Polygon | None, point: Point | None
 ) -> dict[str, Any]:
@@ -230,6 +380,7 @@ def build_outputs(
     link_threshold: float,
     aliases_path: Path = ALIASES_PATH,
     research_dir: Path = RESEARCH_DIR,
+    new_zones_path: Path = NEW_ZONES_PATH,
 ) -> Outputs:
     """캐시 원본으로 세 파일의 내용을 만든다(쓰지 않는다).
 
@@ -238,9 +389,13 @@ def build_outputs(
         link_threshold: 신통·모아타운 ↔ 재개발 연결 기준 겹침 비율.
         aliases_path: 수동 맞춤 파일.
         research_dir: 연구 폴더(verify-*.json · news-*.md · youtube-*.json).
+        new_zones_path: 새 구역 파일(F24).
 
     Returns:
         Outputs.
+
+    Raises:
+        NewZoneError: 새 구역 입력이 규칙에 맞지 않을 때.
     """
     versions = _load_json(cache_dir / VERSIONS_FILE)
     status_path = cache_dir / str(versions["status"]["file"])
@@ -335,6 +490,20 @@ def build_outputs(
         )
         geo_sources[zid] = (zid, poly)
 
+    # F24 새 구역(D17): 지번 좌표만 가진 점 구역. 경계가 있는 기존 구역 안에 들면 겹침으로 알린다.
+    new_entries = load_new_zones(new_zones_path, {str(d["id"]) for d in docs})
+    checked_on = str(_load_json(new_zones_path)["checked_on"]) if new_entries else ""
+    new_docs = [new_zone_doc(e, checked_on, geocoder) for e in new_entries]
+    new_overlaps: list[dict[str, Any]] = []
+    existing_rings = [(zid, poly.rings) for zid, (_, poly) in geo_sources.items()]
+    for nd in new_docs:
+        if nd["center"] is None:
+            continue
+        point = (nd["center"]["lng"], nd["center"]["lat"])
+        for hit in find_zone_overlaps(point, existing_rings):
+            new_overlaps.append({"new_id": nd["id"], "name": nd["name"], "zone_id": hit})
+    docs.extend(new_docs)
+
     for doc in docs:
         doc["linked"] = sorted(links.get(doc["id"], set()))
         doc["sintong"] = sorted(sintong_of.get(doc["id"], []), key=lambda e: e["pid"])
@@ -381,6 +550,9 @@ def build_outputs(
     )
     report["verify"] = verify_report
     report["items"] = items_report
+    report["counts"]["new_zones"] = len(new_docs)
+    report["counts"]["new_zone_geo"] = dict(Counter(d["geo"] for d in new_docs))
+    report["new_zone_overlaps"] = new_overlaps
     report_text = dump_json(report)
     return Outputs(
         zones_doc=zones_doc,
@@ -522,6 +694,15 @@ def check_outputs(outputs: Outputs, out_dir: Path) -> list[str]:
     for item in items:
         if item["type"] == "news" and not host_allowed(item["url"]):
             failures.append(f"⑪ 소식 항목 {item['id']} 의 주소가 허용 도메인 밖이다")
+    # ⑬ 새 구역(F24): 수가 보고서와 같고, 모두 출처 · 확인 날짜를 가진다
+    new_docs = [d for d in docs if d["source"] == "new"]
+    expected_new = outputs.report.get("counts", {}).get("new_zones", 0)
+    if len(new_docs) != expected_new:
+        failures.append(f"⑬ 새 구역 수 {len(new_docs)} != 보고서 {expected_new}")
+    for d in new_docs:
+        meta = d.get("new_zone") or {}
+        if not is_primary_url(meta.get("source_url")) or not meta.get("checked_on"):
+            failures.append(f"⑬ 새 구역 {d['id']} 의 출처 또는 확인 날짜가 없다")
     # ⑫ 실거래 색인(trades_index.json)의 구역 id 가 모두 zones.json 에 있고, 구역 파일마다 색인에 있다
     index_path = out_dir / "trades_index.json"
     if index_path.is_file():
@@ -558,7 +739,11 @@ def main(argv: Sequence[str] | None = None) -> int:
     )
     args = parser.parse_args(argv)
 
-    outputs = build_outputs(args.cache, args.link_threshold, research_dir=args.research)
+    try:
+        outputs = build_outputs(args.cache, args.link_threshold, research_dir=args.research)
+    except NewZoneError as exc:
+        print(f"[data] 새 구역 입력이 규칙에 맞지 않다 — 멈춘다: {exc}")
+        return 2
     if outputs.zones_doc["geocoder_month"] is None and not args.allow_no_geocoder:
         # 색인이 없으면 지번 맞춤 · 11000 도형 확인 · 점 좌표가 빠져 결과가 조용히 달라진다.
         print(
@@ -569,7 +754,8 @@ def main(argv: Sequence[str] | None = None) -> int:
     counts = outputs.report["counts"]
     summary = (
         f"구역 {len(outputs.zones_doc['zones'])} (엑셀 맞춤 {counts['matched_total']} · "
-        f"경계만 {sum(counts['boundary_only'].values())} · 제외 {counts['excluded_completed']})"
+        f"경계만 {sum(counts['boundary_only'].values())} · 제외 {counts['excluded_completed']} · "
+        f"새 구역 {counts['new_zones']})"
     )
     if args.check:
         failures = check_outputs(outputs, args.out)

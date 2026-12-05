@@ -1,0 +1,262 @@
+{
+ "note": "공식 자료(엑셀 2026-06-30 · 경계 2026-09) 뒤 서울시 결정 고시로 새로 지정된 구역(F24, D17). 날짜는 서울시보 주차의 목요일(반도아파트는 고시문 날짜). 대표 지번은 서울시보 원문 PDF(열린데이터광장 OA-23063)의 위치 문구. 다음 판 공식 자료에 같은 구역이 생기면 이 항목을 뺀다.",
+ "checked_on": "2026-12-05",
+ "checker": "claude-main",
+ "zones": [
+  {
+   "id": "n2026-447",
+   "name": "오목교역 역세권 활성화사업",
+   "sgg": "양천구",
+   "kind": "redev",
+   "biz_type": "도시정비형 재개발",
+   "stage": "designated",
+   "dates": {
+    "designated": "2026-08-06"
+   },
+   "lot_text": "신정동86-45",
+   "notice": "서울특별시 고시 제2026-447호",
+   "source_url": "https://news.seoul.go.kr/citybuild/archives/541619",
+   "note": "대표 지번은 서울시보 제4169호 고시문 '양천구 신정동 86-45번지 일대'"
+  },
+  {
+   "id": "n2026-559",
+   "name": "사가정역세권",
+   "sgg": "중랑구",
+   "kind": "redev",
+   "biz_type": "도시정비형 재개발",
+   "stage": "designated",
+   "dates": {
+    "designated": "2026-10-01"
+   },
+   "lot_text": "면목동572-1",
+   "notice": "서울특별시 고시 제2026-559호",
+   "source_url": "https://news.seoul.go.kr/citybuild/archives/542896",
+   "note": ""
+  },
+  {
+   "id": "n2026-560",
+   "name": "신금호역세권",
+   "sgg": "성동구",
+   "kind": "redev",
+   "biz_type": "도시정비형 재개발",
+   "stage": "designated",
+   "dates": {
+    "designated": "2026-10-01"
+   },
+   "lot_text": "금호동2가684",
+   "notice": "서울특별시 고시 제2026-560호",
+   "source_url": "https://news.seoul.go.kr/citybuild/archives/542896",
+   "note": ""
+  },
+  {
+   "id": "n2026-569",
+   "name": "남영동4-1",
+   "sgg": "용산구",
+   "kind": "redev",
+   "biz_type": "도시정비형 재개발",
+   "stage": "designated",
+   "dates": {
+    "designated": "2026-10-15"
+   },
+   "lot_text": "남영동17-1",
+   "notice": "서울특별시 고시 제2026-569호",
+   "source_url": "https://news.seoul.go.kr/citybuild/archives/543191",
+   "note": ""
+  },
+  {
+   "id": "n2026-576",
+   "name": "충무로1",
+   "sgg": "중구",
+   "kind": "redev",
+   "biz_type": "도시정비형 재개발",
+   "stage": "designated",
+   "dates": {
+    "designated": "2026-10-15"
+   },
+   "lot_text": "을지로3가332-1",
+   "notice": "서울특별시 고시 제2026-576호",
+   "source_url": "https://news.seoul.go.kr/citybuild/archives/543191",
+   "note": ""
+  },
+  {
+   "id": "n2026-577",
+   "name": "충무로2",
+   "sgg": "중구",
+   "kind": "redev",
+   "biz_type": "도시정비형 재개발",
+   "stage": "designated",
+   "dates": {
+    "designated": "2026-10-15"
+   },
+   "lot_text": "저동2가24-1",
+   "notice": "서울특별시 고시 제2026-577호",
+   "source_url": "https://news.seoul.go.kr/citybuild/archives/543191",
+   "note": ""
+  },
+  {
+   "id": "n2026-578",
+   "name": "충무로3",
+   "sgg": "중구",
+   "kind": "redev",
+   "biz_type": "도시정비형 재개발",
+   "stage": "designated",
+   "dates": {
+    "designated": "2026-10-15"
+   },
+   "lot_text": "충무로3가58-1",
+   "notice": "서울특별시 고시 제2026-578호",
+   "source_url": "https://news.seoul.go.kr/citybuild/archives/543191",
+   "note": ""
+  },
+  {
+   "id": "n2026-579",
+   "name": "충무로4",
+   "sgg": "중구",
+   "kind": "redev",
+   "biz_type": "도시정비형 재개발",
+   "stage": "designated",
+   "dates": {
+    "designated": "2026-10-15"
+   },
+   "lot_text": "저동2가85",
+   "notice": "서울특별시 고시 제2026-579호",
+   "source_url": "https://news.seoul.go.kr/citybuild/archives/543191",
+   "note": ""
+  },
+  {
+   "id": "n2026-580",
+   "name": "충무로5",
+   "sgg": "중구",
+   "kind": "redev",
+   "biz_type": "도시정비형 재개발",
+   "stage": "designated",
+   "dates": {
+    "designated": "2026-10-15"
+   },
+   "lot_text": "충무로2가49-12",
+   "notice": "서울특별시 고시 제2026-580호",
+   "source_url": "https://news.seoul.go.kr/citybuild/archives/543191",
+   "note": ""
+  },
+  {
+   "id": "n2026-590",
+   "name": "광흥창역세권",
+   "sgg": "마포구",
+   "kind": "redev",
+   "biz_type": "도시정비형 재개발",
+   "stage": "designated",
+   "dates": {
+    "designated": "2026-10-22"
+   },
+   "lot_text": "신수동301-1",
+   "notice": "서울특별시 고시 제2026-590호",
+   "source_url": "https://news.seoul.go.kr/citybuild/archives/543626",
+   "note": ""
+  },
+  {
+   "id": "n2026-599",
+   "name": "면목역세권",
+   "sgg": "중랑구",
+   "kind": "redev",
+   "biz_type": "도시정비형 재개발",
+   "stage": "designated",
+   "dates": {
+    "designated": "2026-10-29"
+   },
+   "lot_text": "면목동542-7",
+   "notice": "서울특별시 고시 제2026-599호",
+   "source_url": "https://news.seoul.go.kr/citybuild/archives/543800",
+   "note": ""
+  },
+  {
+   "id": "n2026-601",
+   "name": "구의3동 587-58번지 일대",
+   "sgg": "광진구",
+   "kind": "moatown",
+   "biz_type": "모아타운",
+   "stage": "notified",
+   "dates": {
+    "notified": "2026-10-29"
+   },
+   "lot_text": "구의동587-58",
+   "notice": "서울특별시 고시 제2026-601호",
+   "source_url": "https://news.seoul.go.kr/citybuild/archives/543800",
+   "note": ""
+  },
+  {
+   "id": "n2026-653",
+   "name": "반도아파트",
+   "sgg": "용산구",
+   "kind": "rebuild",
+   "biz_type": "공동주택재건축",
+   "stage": "designated",
+   "dates": {
+    "designated": "2026-11-12"
+   },
+   "lot_text": "이촌동301-170",
+   "notice": "서울특별시 고시 제2026-653호",
+   "source_url": "https://news.seoul.go.kr/citybuild/archives/544111",
+   "note": "고시일 2026-11-12는 서울시보 제4192호 원문에서 확인. 대표 지번은 고시문 표가 그림이라 국토부 아파트 실거래(단지 '반도', 이촌동 301-170)로 정함"
+  },
+  {
+   "id": "n2026-643",
+   "name": "불광역세권(녹번동)",
+   "sgg": "은평구",
+   "kind": "redev",
+   "biz_type": "도시정비형 재개발",
+   "stage": "designated",
+   "dates": {
+    "designated": "2026-11-19"
+   },
+   "lot_text": "녹번동125-1",
+   "notice": "서울특별시 고시 제2026-643호",
+   "source_url": "https://news.seoul.go.kr/citybuild/archives/544265",
+   "note": ""
+  },
+  {
+   "id": "n2026-648",
+   "name": "대림역세권",
+   "sgg": "영등포구",
+   "kind": "redev",
+   "biz_type": "도시정비형 재개발",
+   "stage": "designated",
+   "dates": {
+    "designated": "2026-11-19"
+   },
+   "lot_text": "대림동805-20",
+   "notice": "서울특별시 고시 제2026-648호",
+   "source_url": "https://news.seoul.go.kr/citybuild/archives/544265",
+   "note": ""
+  },
+  {
+   "id": "n2026-666",
+   "name": "신금호2역세권",
+   "sgg": "성동구",
+   "kind": "redev",
+   "biz_type": "도시정비형 재개발",
+   "stage": "designated",
+   "dates": {
+    "designated": "2026-11-26"
+   },
+   "lot_text": "금호동2가421-1",
+   "notice": "서울특별시 고시 제2026-666호",
+   "source_url": "https://news.seoul.go.kr/citybuild/archives/544477",
+   "note": ""
+  },
+  {
+   "id": "n2026-671",
+   "name": "망우동 509번지 일대",
+   "sgg": "중랑구",
+   "kind": "moatown",
+   "biz_type": "모아타운",
+   "stage": "notified",
+   "dates": {
+    "notified": "2026-11-26"
+   },
+   "lot_text": "망우동509",
+   "notice": "서울특별시 고시 제2026-671호",
+   "source_url": "https://news.seoul.go.kr/citybuild/archives/544477",
+   "note": ""
+  }
+ ]
+}

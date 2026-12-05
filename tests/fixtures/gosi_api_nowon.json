@@ -1,0 +1,36 @@
+{
+  "NowonNewsGosiList": {
+    "list_total_count": 4,
+    "RESULT": {"CODE": "INFO-000", "MESSAGE": "정상 처리되었습니다."},
+    "row": [
+      {
+        "TITLE": "상계동 재건축 정비계획 입안 공고",
+        "PUBDATE": "2026-12-03",
+        "DEPARTMENT": "도시계획과",
+        "LINK": "https://example.com/nowon/101",
+        "DESCRIPTION": "재건축 정비계획 입안을 공고합니다."
+      },
+      {
+        "TITLE": "노원구 도로 포장 공사 안내",
+        "PUBDATE": "2026-12-01",
+        "DEPARTMENT": "도로과",
+        "LINK": "https://example.com/nowon/100",
+        "DESCRIPTION": "포장 공사 구간을 안내합니다."
+      },
+      {
+        "TITLE": "월계동 재개발사업 정비구역 지정 고시",
+        "PUBDATE": "2026-11-30",
+        "DEPARTMENT": "도시계획과",
+        "LINK": "https://example.com/nowon/102",
+        "DESCRIPTION": "정비구역을 지정합니다."
+      },
+      {
+        "TITLE": "중계동 재건축 정비계획 결정 고시",
+        "PUBDATE": "2026-10-01",
+        "DEPARTMENT": "도시계획과",
+        "LINK": "https://example.com/nowon/090",
+        "DESCRIPTION": "정비계획을 결정합니다."
+      }
+    ]
+  }
+}
