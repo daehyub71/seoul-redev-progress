@@ -4,7 +4,7 @@ import { effectiveStage } from "./timeline";
 import type { Kind, StageGroup, Zone } from "./types";
 
 /** 지도에 켤 수 있는 레이어 */
-export const LAYER_KEYS = ["subway", "rail", "school", "onbid"] as const;
+export const LAYER_KEYS = ["subway", "rail", "school", "onbid", "small"] as const;
 export type LayerKey = (typeof LAYER_KEYS)[number];
 
 /** 정렬 기준 */
@@ -122,6 +122,23 @@ export function applyMapFilter(zones: Zone[], f: MapFilter): Zone[] {
     if (needle === "") return true;
     const hay = [z.name, z.sgg, z.lot ?? "", z.nearSubway?.name ?? ""].join("\n").toLowerCase();
     return hay.includes(needle);
+  });
+}
+
+/**
+ * 소규모 정비 구역 중 지도에 그릴 것. 레이어가 꺼져 있으면 빈 목록 — 검색도 레이어가 켜졌을 때만 적용한다 (F32).
+ * 유형 칩은 소규모에 없으므로 단계 묶음 · 평당가 구간 · 글자 검색만 본다.
+ * @param small 소규모 정비 구역 (site.small)
+ * @param f 걸러 보기 상태
+ */
+export function applySmallFilter(small: Zone[], f: MapFilter): Zone[] {
+  if (!f.layers.includes("small")) return [];
+  const needle = f.q.trim().toLowerCase();
+  return small.filter((z) => {
+    if (!f.groups.includes(stageGroup(effectiveStage(z)))) return false;
+    if (!matchesPpp(z, f.pppBand)) return false;
+    if (needle === "") return true;
+    return [z.name, z.sgg, z.lot ?? ""].join("\n").toLowerCase().includes(needle);
   });
 }
 

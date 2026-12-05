@@ -1,5 +1,5 @@
 {
- "note": "공식 자료(엑셀 2026-06-30 · 경계 2026-09) 뒤 서울시 결정 고시로 새로 지정된 구역(F24, D17). 날짜는 서울시보 주차의 목요일(반도아파트는 고시문 날짜). 대표 지번은 서울시보 원문 PDF(열린데이터광장 OA-23063)의 위치 문구. 다음 판 공식 자료에 같은 구역이 생기면 이 항목을 뺀다.",
+ "note": "공식 자료(엑셀 2026-06-30 · 경계 2026-09) 뒤 서울시 결정 고시로 새로 지정된 구역(F24, D17). 날짜는 서울시보 주차의 목요일(반도아파트는 고시문 날짜). 대표 지번은 서울시보 원문 PDF(열린데이터광장 OA-23063)의 위치 문구. 다음 판 공식 자료에 같은 구역이 생기면 이 항목을 뺀다. 신통 후보지(kind sintong · selected)는 서울시 선정위원회 결과(보도자료 · 신속통합기획 누리집)로 확인했고 경계 자료(2026-09 판)에 아직 없는 것만 넣는다 — id 는 n연도-s회차-연번(SPEC v0.6). 2026년 제1차 구의동 46 일대는 경계 자료의 「구의2동 A구역 주택재개발사업」(2026-09 판)과 같은 곳이라 넣지 않는다. 근거(basis): release = 서울시 보도자료 · 신속통합기획 누리집(날짜 있음), list = 정비사업 정보몽땅 목록에만 있음(선정일 미확인, 화면에 「확인 필요」).",
  "checked_on": "2026-12-05",
  "checker": "claude-main",
  "zones": [
@@ -257,6 +257,553 @@
    "notice": "서울특별시 고시 제2026-671호",
    "source_url": "https://news.seoul.go.kr/citybuild/archives/544477",
    "note": ""
+  },
+  {
+   "id": "n2025-s5-02",
+   "name": "행촌동 210-2 일대",
+   "sgg": "종로구",
+   "kind": "sintong",
+   "biz_type": "신속통합기획 주택재개발 후보지",
+   "stage": "selected",
+   "dates": {
+    "selected": "2025-11-03"
+   },
+   "lot_text": "행촌동210-2",
+   "notice": "신속통합기획 주택재개발 후보지 선정 (2025년 제5차 선정위원회)",
+   "source_url": "https://www.seoul.go.kr/news/news_report.do?nttNo=445987",
+   "note": ""
+  },
+  {
+   "id": "n2025-s5-03",
+   "name": "합정동 444-12 일대",
+   "sgg": "마포구",
+   "kind": "sintong",
+   "biz_type": "신속통합기획 주택재개발 후보지",
+   "stage": "selected",
+   "dates": {
+    "selected": "2025-11-03"
+   },
+   "lot_text": "합정동444-12",
+   "notice": "신속통합기획 주택재개발 후보지 선정 (2025년 제5차 선정위원회)",
+   "source_url": "https://www.seoul.go.kr/news/news_report.do?nttNo=445987",
+   "note": "대표 지번 합정동444-12 은 주소 색인에 건물 좌표가 없어 같은 본번 이웃 필지 합정동444-11 로 찍음(point_lot)",
+   "point_lot": "합정동444-11"
+  },
+  {
+   "id": "n2025-s5-04",
+   "name": "이태원동 214-37 일대",
+   "sgg": "용산구",
+   "kind": "sintong",
+   "biz_type": "신속통합기획 주택재개발 후보지",
+   "stage": "selected",
+   "dates": {
+    "selected": "2025-11-03"
+   },
+   "lot_text": "이태원동214-37",
+   "notice": "신속통합기획 주택재개발 후보지 선정 (2025년 제5차 선정위원회)",
+   "source_url": "https://www.seoul.go.kr/news/news_report.do?nttNo=445987",
+   "note": ""
+  },
+  {
+   "id": "n2025-s5-05",
+   "name": "용산동2가 1-597 일대",
+   "sgg": "용산구",
+   "kind": "sintong",
+   "biz_type": "신속통합기획 주택재개발 후보지",
+   "stage": "selected",
+   "dates": {
+    "selected": "2025-11-03"
+   },
+   "lot_text": "용산동2가1-597",
+   "notice": "신속통합기획 주택재개발 후보지 선정 (2025년 제5차 선정위원회)",
+   "source_url": "https://www.seoul.go.kr/news/news_report.do?nttNo=445987",
+   "note": ""
+  },
+  {
+   "id": "n2025-s5-06",
+   "name": "녹번동 35-78 일대",
+   "sgg": "은평구",
+   "kind": "sintong",
+   "biz_type": "신속통합기획 주택재개발 후보지",
+   "stage": "selected",
+   "dates": {
+    "selected": "2025-11-03"
+   },
+   "lot_text": "녹번동35-78",
+   "notice": "신속통합기획 주택재개발 후보지 선정 (2025년 제5차 선정위원회)",
+   "source_url": "https://www.seoul.go.kr/news/news_report.do?nttNo=445987",
+   "note": ""
+  },
+  {
+   "id": "n2025-s5-07",
+   "name": "구로동 739-7 일대",
+   "sgg": "구로구",
+   "kind": "sintong",
+   "biz_type": "신속통합기획 주택재개발 후보지",
+   "stage": "selected",
+   "dates": {
+    "selected": "2025-11-03"
+   },
+   "lot_text": "구로동739-7",
+   "notice": "신속통합기획 주택재개발 후보지 선정 (2025년 제5차 선정위원회)",
+   "source_url": "https://www.seoul.go.kr/news/news_report.do?nttNo=445987",
+   "note": ""
+  },
+  {
+   "id": "n2025-s6-03",
+   "name": "신길동 90-31 일대",
+   "sgg": "영등포구",
+   "kind": "sintong",
+   "biz_type": "신속통합기획 주택재개발 후보지",
+   "stage": "selected",
+   "dates": {
+    "selected": "2025-12-16"
+   },
+   "lot_text": "신길동90-31",
+   "notice": "신속통합기획 주택재개발 후보지 선정 (2025년 제6차 선정위원회)",
+   "source_url": "https://www.seoul.go.kr/news/news_report.do?nttNo=448762",
+   "note": ""
+  },
+  {
+   "id": "n2025-s6-04",
+   "name": "정릉동 16-179 일대",
+   "sgg": "성북구",
+   "kind": "sintong",
+   "biz_type": "신속통합기획 주택재개발 후보지",
+   "stage": "selected",
+   "dates": {
+    "selected": "2025-12-16"
+   },
+   "lot_text": "정릉동16-179",
+   "notice": "신속통합기획 주택재개발 후보지 선정 (2025년 제6차 선정위원회)",
+   "source_url": "https://www.seoul.go.kr/news/news_report.do?nttNo=448762",
+   "note": ""
+  },
+  {
+   "id": "n2025-s6-05",
+   "name": "행당동 300-1 일대",
+   "sgg": "성동구",
+   "kind": "sintong",
+   "biz_type": "신속통합기획 주택재개발 후보지",
+   "stage": "selected",
+   "dates": {
+    "selected": "2025-12-16"
+   },
+   "lot_text": "행당동300-1",
+   "notice": "신속통합기획 주택재개발 후보지 선정 (2025년 제6차 선정위원회)",
+   "source_url": "https://www.seoul.go.kr/news/news_report.do?nttNo=448762",
+   "note": ""
+  },
+  {
+   "id": "n2025-s6-06",
+   "name": "신수동 250 일대",
+   "sgg": "마포구",
+   "kind": "sintong",
+   "biz_type": "신속통합기획 주택재개발 후보지",
+   "stage": "selected",
+   "dates": {
+    "selected": "2025-12-16"
+   },
+   "lot_text": "신수동250",
+   "notice": "신속통합기획 주택재개발 후보지 선정 (2025년 제6차 선정위원회)",
+   "source_url": "https://www.seoul.go.kr/news/news_report.do?nttNo=448762",
+   "note": "대표 지번 신수동250 은 주소 색인에 건물 좌표가 없어 같은 본번 이웃 필지 신수동250-1 로 찍음(point_lot)",
+   "point_lot": "신수동250-1"
+  },
+  {
+   "id": "n2025-s6-07",
+   "name": "수유동 310-15 일대",
+   "sgg": "강북구",
+   "kind": "sintong",
+   "biz_type": "신속통합기획 주택재개발 후보지",
+   "stage": "selected",
+   "dates": {
+    "selected": "2025-12-16"
+   },
+   "lot_text": "수유동310-15",
+   "notice": "신속통합기획 주택재개발 후보지 선정 (2025년 제6차 선정위원회)",
+   "source_url": "https://www.seoul.go.kr/news/news_report.do?nttNo=448762",
+   "note": ""
+  },
+  {
+   "id": "n2025-s6-08",
+   "name": "신사동 300 일대",
+   "sgg": "은평구",
+   "kind": "sintong",
+   "biz_type": "신속통합기획 주택재개발 후보지",
+   "stage": "selected",
+   "dates": {
+    "selected": "2025-12-16"
+   },
+   "lot_text": "신사동300",
+   "notice": "신속통합기획 주택재개발 후보지 선정 (2025년 제6차 선정위원회)",
+   "source_url": "https://www.seoul.go.kr/news/news_report.do?nttNo=448762",
+   "note": ""
+  },
+  {
+   "id": "n2026-s1-01",
+   "name": "개봉동 66-15 일대",
+   "sgg": "구로구",
+   "kind": "sintong",
+   "biz_type": "신속통합기획 주택재개발 후보지",
+   "stage": "selected",
+   "dates": {
+    "selected": "2026-02-23"
+   },
+   "lot_text": "개봉동66-15",
+   "notice": "신속통합기획 주택재개발 후보지 선정 (2026년 제1차 선정위원회)",
+   "source_url": "https://www.seoul.go.kr/news/news_report.do?nttNo=452868",
+   "note": ""
+  },
+  {
+   "id": "n2026-s1-02",
+   "name": "구로동 792-3 일대",
+   "sgg": "구로구",
+   "kind": "sintong",
+   "biz_type": "신속통합기획 주택재개발 후보지",
+   "stage": "selected",
+   "dates": {
+    "selected": "2026-02-23"
+   },
+   "lot_text": "구로동792-3",
+   "notice": "신속통합기획 주택재개발 후보지 선정 (2026년 제1차 선정위원회)",
+   "source_url": "https://www.seoul.go.kr/news/news_report.do?nttNo=452868",
+   "note": "원문 표는 792-3, 본문은 792-33 — 표 값을 따름"
+  },
+  {
+   "id": "n2026-s1-05",
+   "name": "옥천동 123-2 일대",
+   "sgg": "서대문구",
+   "kind": "sintong",
+   "biz_type": "신속통합기획 주택재개발 후보지",
+   "stage": "selected",
+   "dates": {
+    "selected": "2026-02-23"
+   },
+   "lot_text": "옥천동123-2",
+   "notice": "신속통합기획 주택재개발 후보지 선정 (2026년 제1차 선정위원회)",
+   "source_url": "https://www.seoul.go.kr/news/news_report.do?nttNo=452868",
+   "note": ""
+  },
+  {
+   "id": "n2026-s2-02",
+   "name": "수유동 442-10 일대",
+   "sgg": "강북구",
+   "kind": "sintong",
+   "biz_type": "신속통합기획 주택재개발 후보지",
+   "stage": "selected",
+   "dates": {
+    "selected": "2026-04-29"
+   },
+   "lot_text": "수유동442-10",
+   "notice": "신속통합기획 주택재개발 후보지 선정 (2026년 제2차 선정위원회)",
+   "source_url": "https://news.seoul.go.kr/citybuild/archives/544416",
+   "note": "조건부 선정"
+  },
+  {
+   "id": "n2026-s3-02",
+   "name": "신길동 113-5 일대",
+   "sgg": "영등포구",
+   "kind": "sintong",
+   "biz_type": "신속통합기획 주택재개발 후보지",
+   "stage": "selected",
+   "dates": {
+    "selected": "2026-07-29"
+   },
+   "lot_text": "신길동113-5",
+   "notice": "신속통합기획 주택재개발 후보지 선정 (2026년 제3차 선정위원회)",
+   "source_url": "https://www.seoul.go.kr/news/news_report.do?nttNo=462965",
+   "note": ""
+  },
+  {
+   "id": "n2026-s3-03",
+   "name": "갈현동 510-1 일대",
+   "sgg": "은평구",
+   "kind": "sintong",
+   "biz_type": "신속통합기획 주택재개발 후보지",
+   "stage": "selected",
+   "dates": {
+    "selected": "2026-07-29"
+   },
+   "lot_text": "갈현동510-1",
+   "notice": "신속통합기획 주택재개발 후보지 선정 (2026년 제3차 선정위원회)",
+   "source_url": "https://www.seoul.go.kr/news/news_report.do?nttNo=462965",
+   "note": ""
+  },
+  {
+   "id": "n2026-s4-01",
+   "name": "독산동 992 일대",
+   "sgg": "금천구",
+   "kind": "sintong",
+   "biz_type": "신속통합기획 주택재개발 후보지",
+   "stage": "selected",
+   "dates": {
+    "selected": "2026-11-12"
+   },
+   "lot_text": "독산동992",
+   "notice": "신속통합기획 주택재개발 후보지 선정 (2026년 제4차 선정위원회)",
+   "source_url": "https://seoulboard.seoul.go.kr/comm/getFile?srvcId=BBSTY1&upperNo=470318&fileTy=ATTACH&fileNo=2&bbsNo=158",
+   "note": "제4차 선정위원회는 10-30 · 11-12 두 번 열렸고 원문에 곳별 날짜가 없어 끝난 날(11-12)로 적음"
+  },
+  {
+   "id": "n2026-s4-02",
+   "name": "대림동 680 일대",
+   "sgg": "영등포구",
+   "kind": "sintong",
+   "biz_type": "신속통합기획 주택재개발 후보지",
+   "stage": "selected",
+   "dates": {
+    "selected": "2026-11-12"
+   },
+   "lot_text": "대림동680",
+   "notice": "신속통합기획 주택재개발 후보지 선정 (2026년 제4차 선정위원회)",
+   "source_url": "https://seoulboard.seoul.go.kr/comm/getFile?srvcId=BBSTY1&upperNo=470318&fileTy=ATTACH&fileNo=2&bbsNo=158",
+   "note": "제4차 선정위원회는 10-30 · 11-12 두 번 열렸고 원문에 곳별 날짜가 없어 끝난 날(11-12)로 적음"
+  },
+  {
+   "id": "n2026-s4-03",
+   "name": "쌍문동 710 일대",
+   "sgg": "도봉구",
+   "kind": "sintong",
+   "biz_type": "신속통합기획 주택재개발 후보지",
+   "stage": "selected",
+   "dates": {
+    "selected": "2026-11-12"
+   },
+   "lot_text": "쌍문동710",
+   "notice": "신속통합기획 주택재개발 후보지 선정 (2026년 제4차 선정위원회)",
+   "source_url": "https://seoulboard.seoul.go.kr/comm/getFile?srvcId=BBSTY1&upperNo=470318&fileTy=ATTACH&fileNo=2&bbsNo=158",
+   "note": "제4차 선정위원회는 10-30 · 11-12 두 번 열렸고 원문에 곳별 날짜가 없어 끝난 날(11-12)로 적음"
+  },
+  {
+   "id": "n2026-s4-04",
+   "name": "천호동 137-1 일대",
+   "sgg": "강동구",
+   "kind": "sintong",
+   "biz_type": "신속통합기획 주택재개발 후보지",
+   "stage": "selected",
+   "dates": {
+    "selected": "2026-11-12"
+   },
+   "lot_text": "천호동137-1",
+   "notice": "신속통합기획 주택재개발 후보지 선정 (2026년 제4차 선정위원회)",
+   "source_url": "https://seoulboard.seoul.go.kr/comm/getFile?srvcId=BBSTY1&upperNo=470318&fileTy=ATTACH&fileNo=2&bbsNo=158",
+   "note": "제4차 선정위원회는 10-30 · 11-12 두 번 열렸고 원문에 곳별 날짜가 없어 끝난 날(11-12)로 적음"
+  },
+  {
+   "id": "n2026-s4-05",
+   "name": "대조동 212 일대",
+   "sgg": "은평구",
+   "kind": "sintong",
+   "biz_type": "신속통합기획 주택재개발 후보지",
+   "stage": "selected",
+   "dates": {
+    "selected": "2026-11-12"
+   },
+   "lot_text": "대조동212",
+   "notice": "신속통합기획 주택재개발 후보지 선정 (2026년 제4차 선정위원회)",
+   "source_url": "https://seoulboard.seoul.go.kr/comm/getFile?srvcId=BBSTY1&upperNo=470318&fileTy=ATTACH&fileNo=2&bbsNo=158",
+   "note": "제4차 선정위원회는 10-30 · 11-12 두 번 열렸고 원문에 곳별 날짜가 없어 끝난 날(11-12)로 적음"
+  },
+  {
+   "id": "n2026-s4-06",
+   "name": "용두동 39 일대",
+   "sgg": "동대문구",
+   "kind": "sintong",
+   "biz_type": "신속통합기획 주택재개발 후보지",
+   "stage": "selected",
+   "dates": {
+    "selected": "2026-11-12"
+   },
+   "lot_text": "용두동39",
+   "notice": "신속통합기획 주택재개발 후보지 선정 (2026년 제4차 선정위원회)",
+   "source_url": "https://seoulboard.seoul.go.kr/comm/getFile?srvcId=BBSTY1&upperNo=470318&fileTy=ATTACH&fileNo=2&bbsNo=158",
+   "note": "대표 지번 용두동39 은 주소 색인에 건물 좌표가 없어 같은 본번 이웃 필지 용두동39-4 로 찍음(point_lot) · 제4차 선정위원회는 10-30 · 11-12 두 번 열렸고 원문에 곳별 날짜가 없어 끝난 날(11-12)로 적음",
+   "point_lot": "용두동39-4"
+  },
+  {
+   "id": "n2026-l-01",
+   "name": "용답동 15 일대",
+   "sgg": "성동구",
+   "kind": "sintong",
+   "biz_type": "신속통합기획 주택재개발 후보지",
+   "stage": "selected",
+   "dates": {},
+   "basis": "list",
+   "lot_text": "용답동15",
+   "notice": "신속통합기획 주택재개발 후보지 (정비사업 정보몽땅 '26년 수시 선정 목록)",
+   "source_url": "https://cleanup.seoul.go.kr/cleanup/view/publicIntgrPlanArea.do",
+   "note": "정비사업 정보몽땅 「신속통합기획 > 재개발 공모 선정구역 > 후보지 수시 선정구역 '26년」 목록(구역면적 95,889.5㎡)에만 있고 서울시 보도자료를 찾지 못함 — 선정일 미확인(확인 필요)."
+  },
+  {
+   "id": "n2026-l-02",
+   "name": "창동 608 일대",
+   "sgg": "도봉구",
+   "kind": "sintong",
+   "biz_type": "신속통합기획 주택재개발 후보지",
+   "stage": "selected",
+   "dates": {},
+   "basis": "list",
+   "lot_text": "창동608",
+   "notice": "신속통합기획 주택재개발 후보지 (정비사업 정보몽땅 '26년 수시 선정 목록)",
+   "source_url": "https://cleanup.seoul.go.kr/cleanup/view/publicIntgrPlanArea.do",
+   "note": "정비사업 정보몽땅 「신속통합기획 > 재개발 공모 선정구역 > 후보지 수시 선정구역 '26년」 목록(구역면적 66,395.8㎡)에만 있고 서울시 보도자료를 찾지 못함 — 선정일 미확인(확인 필요). 대표 지번에 건물 좌표가 없어 이웃 필지 창동608-1 로 찍음(point_lot).",
+   "point_lot": "창동608-1"
+  },
+  {
+   "id": "n2026-l-03",
+   "name": "용산동2가 44-3 일대",
+   "sgg": "용산구",
+   "kind": "sintong",
+   "biz_type": "신속통합기획 주택재개발 후보지",
+   "stage": "selected",
+   "dates": {},
+   "basis": "list",
+   "lot_text": "용산동2가44-3",
+   "notice": "신속통합기획 주택재개발 후보지 (정비사업 정보몽땅 '26년 수시 선정 목록)",
+   "source_url": "https://cleanup.seoul.go.kr/cleanup/view/publicIntgrPlanArea.do",
+   "note": "정비사업 정보몽땅 「신속통합기획 > 재개발 공모 선정구역 > 후보지 수시 선정구역 '26년」 목록(구역면적 73,070.5㎡)에만 있고 서울시 보도자료를 찾지 못함 — 선정일 미확인(확인 필요)."
+  },
+  {
+   "id": "n2026-l-04",
+   "name": "원효로4가 110-1 일대",
+   "sgg": "용산구",
+   "kind": "sintong",
+   "biz_type": "신속통합기획 주택재개발 후보지",
+   "stage": "selected",
+   "dates": {},
+   "basis": "list",
+   "lot_text": "원효로4가110-1",
+   "notice": "신속통합기획 주택재개발 후보지 (정비사업 정보몽땅 '26년 수시 선정 목록)",
+   "source_url": "https://cleanup.seoul.go.kr/cleanup/view/publicIntgrPlanArea.do",
+   "note": "정비사업 정보몽땅 「신속통합기획 > 재개발 공모 선정구역 > 후보지 수시 선정구역 '26년」 목록(구역면적 14,526㎡)에만 있고 서울시 보도자료를 찾지 못함 — 선정일 미확인(확인 필요)."
+  },
+  {
+   "id": "n2026-l-05",
+   "name": "수유동 486 일대",
+   "sgg": "강북구",
+   "kind": "sintong",
+   "biz_type": "신속통합기획 주택재개발 후보지",
+   "stage": "selected",
+   "dates": {},
+   "basis": "list",
+   "lot_text": "수유동486",
+   "notice": "신속통합기획 주택재개발 후보지 (정비사업 정보몽땅 '26년 수시 선정 목록)",
+   "source_url": "https://cleanup.seoul.go.kr/cleanup/view/publicIntgrPlanArea.do",
+   "note": "정비사업 정보몽땅 「신속통합기획 > 재개발 공모 선정구역 > 후보지 수시 선정구역 '26년」 목록(구역면적 72,364㎡)에만 있고 서울시 보도자료를 찾지 못함 — 선정일 미확인(확인 필요)."
+  },
+  {
+   "id": "n2026-l-06",
+   "name": "천호동 392-9 일대",
+   "sgg": "강동구",
+   "kind": "sintong",
+   "biz_type": "신속통합기획 주택재개발 후보지",
+   "stage": "selected",
+   "dates": {},
+   "basis": "list",
+   "lot_text": "천호동392-9",
+   "notice": "신속통합기획 주택재개발 후보지 (정비사업 정보몽땅 '26년 수시 선정 목록)",
+   "source_url": "https://cleanup.seoul.go.kr/cleanup/view/publicIntgrPlanArea.do",
+   "note": "정비사업 정보몽땅 「신속통합기획 > 재개발 공모 선정구역 > 후보지 수시 선정구역 '26년」 목록(구역면적 40,592.7㎡)에만 있고 서울시 보도자료를 찾지 못함 — 선정일 미확인(확인 필요)."
+  },
+  {
+   "id": "n2026-l-07",
+   "name": "사당동 77-24 일대",
+   "sgg": "동작구",
+   "kind": "sintong",
+   "biz_type": "신속통합기획 주택재개발 후보지",
+   "stage": "selected",
+   "dates": {},
+   "basis": "list",
+   "lot_text": "사당동77-24",
+   "notice": "신속통합기획 주택재개발 후보지 (정비사업 정보몽땅 '26년 수시 선정 목록)",
+   "source_url": "https://cleanup.seoul.go.kr/cleanup/view/publicIntgrPlanArea.do",
+   "note": "정비사업 정보몽땅 「신속통합기획 > 재개발 공모 선정구역 > 후보지 수시 선정구역 '26년」 목록(구역면적 25,194.8㎡)에만 있고 서울시 보도자료를 찾지 못함 — 선정일 미확인(확인 필요)."
+  },
+  {
+   "id": "n2026-l-08",
+   "name": "노량진동 205-269 일대",
+   "sgg": "동작구",
+   "kind": "sintong",
+   "biz_type": "신속통합기획 주택재개발 후보지",
+   "stage": "selected",
+   "dates": {},
+   "basis": "list",
+   "lot_text": "노량진동205-269",
+   "notice": "신속통합기획 주택재개발 후보지 (정비사업 정보몽땅 '26년 수시 선정 목록)",
+   "source_url": "https://cleanup.seoul.go.kr/cleanup/view/publicIntgrPlanArea.do",
+   "note": "정비사업 정보몽땅 「신속통합기획 > 재개발 공모 선정구역 > 후보지 수시 선정구역 '26년」 목록(구역면적 59,308.3㎡)에만 있고 서울시 보도자료를 찾지 못함 — 선정일 미확인(확인 필요)."
+  },
+  {
+   "id": "n2026-l-09",
+   "name": "구로동 400 일대",
+   "sgg": "구로구",
+   "kind": "sintong",
+   "biz_type": "신속통합기획 주택재개발 후보지",
+   "stage": "selected",
+   "dates": {},
+   "basis": "list",
+   "lot_text": "구로동400",
+   "notice": "신속통합기획 주택재개발 후보지 (정비사업 정보몽땅 '26년 수시 선정 목록)",
+   "source_url": "https://cleanup.seoul.go.kr/cleanup/view/publicIntgrPlanArea.do",
+   "note": "정비사업 정보몽땅 「신속통합기획 > 재개발 공모 선정구역 > 후보지 수시 선정구역 '26년」 목록(구역면적 27,306.8㎡)에만 있고 서울시 보도자료를 찾지 못함 — 선정일 미확인(확인 필요). 대표 지번에 건물 좌표가 없어 이웃 필지 구로동400-1 로 찍음(point_lot).",
+   "point_lot": "구로동400-1"
+  },
+  {
+   "id": "n2026-l-10",
+   "name": "온수동 62 일대",
+   "sgg": "구로구",
+   "kind": "sintong",
+   "biz_type": "신속통합기획 주택재개발 후보지",
+   "stage": "selected",
+   "dates": {},
+   "basis": "list",
+   "lot_text": "온수동62",
+   "notice": "신속통합기획 주택재개발 후보지 (정비사업 정보몽땅 '26년 수시 선정 목록)",
+   "source_url": "https://cleanup.seoul.go.kr/cleanup/view/publicIntgrPlanArea.do",
+   "note": "정비사업 정보몽땅 「신속통합기획 > 재개발 공모 선정구역 > 후보지 수시 선정구역 '26년」 목록(구역면적 10,927㎡)에만 있고 서울시 보도자료를 찾지 못함 — 선정일 미확인(확인 필요)."
+  },
+  {
+   "id": "n2026-l-11",
+   "name": "불광동 16-111 일대",
+   "sgg": "은평구",
+   "kind": "sintong",
+   "biz_type": "신속통합기획 주택재개발 후보지",
+   "stage": "selected",
+   "dates": {},
+   "basis": "list",
+   "lot_text": "불광동16-111",
+   "notice": "신속통합기획 주택재개발 후보지 (정비사업 정보몽땅 '26년 수시 선정 목록)",
+   "source_url": "https://cleanup.seoul.go.kr/cleanup/view/publicIntgrPlanArea.do",
+   "note": "정비사업 정보몽땅 「신속통합기획 > 재개발 공모 선정구역 > 후보지 수시 선정구역 '26년」 목록(구역면적 38,296.4㎡)에만 있고 서울시 보도자료를 찾지 못함 — 선정일 미확인(확인 필요)."
+  },
+  {
+   "id": "n2026-l-12",
+   "name": "북가좌동 3-191 일대",
+   "sgg": "서대문구",
+   "kind": "sintong",
+   "biz_type": "신속통합기획 주택재개발 후보지",
+   "stage": "selected",
+   "dates": {},
+   "basis": "list",
+   "lot_text": "북가좌동3-191",
+   "notice": "신속통합기획 주택재개발 후보지 (정비사업 정보몽땅 '26년 수시 선정 목록)",
+   "source_url": "https://cleanup.seoul.go.kr/cleanup/view/publicIntgrPlanArea.do",
+   "note": "정비사업 정보몽땅 「신속통합기획 > 재개발 공모 선정구역 > 후보지 수시 선정구역 '26년」 목록(구역면적 77,001.2㎡)에만 있고 서울시 보도자료를 찾지 못함 — 선정일 미확인(확인 필요). 단서: 서대문구 · 서울시의원 보도(2026-05 초)는 '2026년 제2차 선정위원회(5월 6일)'에서 선정됐다고 함 — 서울시 원문 미확인."
+  },
+  {
+   "id": "n2026-l-13",
+   "name": "연희동 170-14 일대",
+   "sgg": "서대문구",
+   "kind": "sintong",
+   "biz_type": "신속통합기획 주택재개발 후보지",
+   "stage": "selected",
+   "dates": {},
+   "basis": "list",
+   "lot_text": "연희동170-14",
+   "notice": "신속통합기획 주택재개발 후보지 (정비사업 정보몽땅 '26년 수시 선정 목록)",
+   "source_url": "https://cleanup.seoul.go.kr/cleanup/view/publicIntgrPlanArea.do",
+   "note": "정비사업 정보몽땅 「신속통합기획 > 재개발 공모 선정구역 > 후보지 수시 선정구역 '26년」 목록(구역면적 35,623.6㎡)에만 있고 서울시 보도자료를 찾지 못함 — 선정일 미확인(확인 필요). 단서: 서대문구 · 서울시의원 보도(2026-05 초)는 '2026년 제2차 선정위원회(5월 6일)'에서 선정됐다고 함 — 서울시 원문 미확인."
   }
  ]
 }

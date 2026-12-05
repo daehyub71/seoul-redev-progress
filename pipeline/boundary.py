@@ -55,6 +55,34 @@ PROPEL_STAGE: Final = {
     "PP0802": "proposed",
 }
 
+# 소규모 정비(가로주택 · 자율주택 · 소규모재건축 · 소규모재개발). 대형 구역과 따로 다룬다(SPEC §소규모).
+SMALL_SCLAS: Final = {
+    "BZ202": "garo",
+    "BZ203": "jayul",
+    "BZ204": "small_rebuild",
+    "BZ205": "small_redev",
+}
+# 소규모 정비 추진 단계 코드 → 단계(유형과 무관하게 한 표). 「완료」는 산출물에서 뺀다.
+SMALL_PROPEL_STAGE: Final = {
+    "PP0500": "prep",
+    "PP0501": "association",
+    "PP0502": "design_review",
+    "PP0503": "project",
+    "PP0504": "construction",
+    "PP0505": "completed",
+    "PP0601": "prep",
+    "PP0602": "design_review",
+    "PP0603": "project",
+    "PP0604": "construction",
+    "PP0605": "completed",
+    "PP0701": "prep",
+    "PP0702": "association",
+    "PP0703": "design_review",
+    "PP0704": "project",
+    "PP0705": "construction",
+    "PP0706": "completed",
+}
+
 _EARTH_R: Final = 6371008.8
 _M_PER_DEG_LAT: Final = 110574.0
 _M_PER_DEG_LNG_EQ: Final = 111320.0
@@ -81,6 +109,7 @@ class Polygon:
         created: 생성일 ISO 날짜(YYYY-MM-DD).
         area_m2: 5174 미터 좌표로 잰 넓이(구멍 뺀 값).
         rings: WGS84 (lng, lat) 고리들, 단순화 전, 소수 7자리.
+        small_type: 소규모 정비면 SMALL_SCLAS 값(garo · jayul · small_rebuild · small_redev), 아니면 빈 값.
     """
 
     pid: str
@@ -93,6 +122,7 @@ class Polygon:
     created: str
     area_m2: float
     rings: Rings
+    small_type: str = ""
 
 
 def _ring_signed_area(ring: Sequence[Point]) -> float:
@@ -402,30 +432,65 @@ def select_scope(records: Sequence[Record]) -> list[Polygon]:
         if stage is None:
             pid = rec.attrs.get("PRESENT_SN")
             raise BoundaryError(f"알 수 없는 추진 단계 코드: {propel!r} (PRESENT_SN={pid})")
-        rings_5174 = [[(x, y) for x, y in ring] for ring in rec.rings if ring]
-        area = _planar_area(rings_5174)
-        rings_wgs: list[tuple[Point, ...]] = []
-        for ring in rings_5174:
-            converted = []
-            for x, y in ring:
-                lng, lat = epsg5174_to_wgs84(x, y)
-                converted.append((round(lng, _ROUND_COORD), round(lat, _ROUND_COORD)))
-            rings_wgs.append(tuple(converted))
-        polys.append(
-            Polygon(
-                pid=rec.attrs.get("PRESENT_SN", ""),
-                name=rec.attrs.get("DGM_NM", ""),
-                sgg_code=rec.attrs.get("SIGNGU_SE", ""),
-                kind=kind,
-                sclas=sclas,
-                propel=propel,
-                stage=stage,
-                created=_iso_date(rec.attrs.get("CREATE_DAT", "")),
-                area_m2=area,
-                rings=tuple(rings_wgs),
-            )
-        )
+        polys.append(_make_polygon(rec, kind, sclas, propel, stage))
     return polys
+
+
+def select_small(records: Sequence[Record]) -> list[Polygon]:
+    """소규모 정비(BZ202~BZ205) 도형만 골라 Polygon 으로 바꾼다. 빈 도형은 건너뛴다.
+
+    완료(PP0505 · PP0605 · PP0706)도 포함해 돌려준다. 산출물에서 뺄지는 호출하는 쪽이 정한다.
+
+    Args:
+        records: 경계 자료 레코드(EPSG:5174).
+
+    Returns:
+        소규모 도형 목록(입력 순서 유지). kind 는 "small", small_type 은 유형이다.
+
+    Raises:
+        BoundaryError: 추진 단계 코드가 소규모 표에 없을 때.
+    """
+    polys: list[Polygon] = []
+    for rec in records:
+        sclas = rec.attrs.get("SCLAS_CL", "")
+        small_type = SMALL_SCLAS.get(sclas)
+        if small_type is None or _is_empty(rec):
+            continue
+        propel = rec.attrs.get("PROPEL_CD", "")
+        stage = SMALL_PROPEL_STAGE.get(propel)
+        if stage is None:
+            pid = rec.attrs.get("PRESENT_SN")
+            raise BoundaryError(f"알 수 없는 소규모 추진 단계 코드: {propel!r} (PRESENT_SN={pid})")
+        polys.append(_make_polygon(rec, "small", sclas, propel, stage, small_type))
+    return polys
+
+
+def _make_polygon(
+    rec: Record, kind: str, sclas: str, propel: str, stage: str, small_type: str = ""
+) -> Polygon:
+    """경계 레코드 하나를 Polygon 으로 바꾼다(넓이는 5174, 고리는 WGS84 소수 7자리)."""
+    rings_5174 = [[(x, y) for x, y in ring] for ring in rec.rings if ring]
+    area = _planar_area(rings_5174)
+    rings_wgs: list[tuple[Point, ...]] = []
+    for ring in rings_5174:
+        converted = []
+        for x, y in ring:
+            lng, lat = epsg5174_to_wgs84(x, y)
+            converted.append((round(lng, _ROUND_COORD), round(lat, _ROUND_COORD)))
+        rings_wgs.append(tuple(converted))
+    return Polygon(
+        pid=rec.attrs.get("PRESENT_SN", ""),
+        name=rec.attrs.get("DGM_NM", ""),
+        sgg_code=rec.attrs.get("SIGNGU_SE", ""),
+        kind=kind,
+        sclas=sclas,
+        propel=propel,
+        stage=stage,
+        created=_iso_date(rec.attrs.get("CREATE_DAT", "")),
+        area_m2=area,
+        rings=tuple(rings_wgs),
+        small_type=small_type,
+    )
 
 
 def scope_report(records: Sequence[Record]) -> dict[str, int]:

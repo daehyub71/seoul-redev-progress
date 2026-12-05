@@ -1,6 +1,6 @@
 # PLAN — seoul-redev-progress
 
-> v0.4 · 2026-12-05 (v0.3 → v0.4: 노선도판 F31 — `pipeline/metro.py` · T6-12 · T6-13) · 이전 v0.3 · 2026-12-05 · SPEC v0.4 기준 (v0.2 → v0.3: 실거래 2006년~(국토부 API) · 지번 · 구역별 파일, 보조 레이어(기존 지하철 · 학교) 모듈, M4 범위 넓힘 · M6에 비교 · 첫 화면 목록 · 바탕 전환 — v0.1 → v0.2: 고시 직접 수집 · 새 구역 · 실거래가 추가, 마일스톤 M4 실거래가 신설로 DESIGN · 웹 · 배포가 M5 · M6 · M7로 밀림)
+> v0.5 · 2026-12-05 (v0.4 → v0.5: 소규모 정비 레이어 M8 — SPEC v0.6 F32 · D29) · 이전 v0.4 (v0.3 → v0.4: 노선도판 F31 — `pipeline/metro.py` · T6-12 · T6-13) · 이전 v0.3 · 2026-12-05 · SPEC v0.4 기준 (v0.2 → v0.3: 실거래 2006년~(국토부 API) · 지번 · 구역별 파일, 보조 레이어(기존 지하철 · 학교) 모듈, M4 범위 넓힘 · M6에 비교 · 첫 화면 목록 · 바탕 전환 — v0.1 → v0.2: 고시 직접 수집 · 새 구역 · 실거래가 추가, 마일스톤 M4 실거래가 신설로 DESIGN · 웹 · 배포가 M5 · M6 · M7로 밀림)
 
 ## 1. 구조
 
@@ -52,7 +52,7 @@ OSM Overpass ─▶ pipeline.subway ─▶ data/subway.geojson        (기존 �
 | `pipeline/subway.py` | OSM Overpass로 운영 중 지하철 노선 · 역 받기 · 단순화 (v0.3) | F27 |
 | `pipeline/schools.py` | 학교위치표준데이터에서 서울 운영 초 · 중 · 고 추리기 (v0.3) | F28 |
 | `pipeline/metro.py` | 지하철 선형에서 역 순서(이웃 역) · 격자 자리 계산 → `data/metro.json` (v0.4) | F31 |
-| `pipeline/build.py` | 전체를 묶어 `data/*.json` 쓰기 · 새 구역(`data/new_zones.json`) 합치기 · 데이터 검사 | N5 · F22 · F24 |
+| `pipeline/build.py` | 전체를 묶어 `data/*.json` 쓰기 · 새 구역(`data/new_zones.json`) 합치기 · 소규모 정비 `data/small_zones.{json,geojson}` 쓰기(v0.5) · 데이터 검사 | N5 · F22 · F24 · F32 |
 | `web/` | prepare(받기 · 겹침 계산) · 지도(레이어 7종 · 바탕 전환) · 필터 · 상세(실거래 · 진행현황) · 비교 · 첫 화면 목록 | F11~F19 · F25~F30 |
 
 주소 색인은 `sudogwon-onbid/feed/addr_index.py`를 경로로 읽어 쓴다(복사하지 않음). 색인이 없으면 지번 좌표 대체만 건너뛴다.
@@ -69,6 +69,7 @@ OSM Overpass ─▶ pipeline.subway ─▶ data/subway.geojson        (기존 �
 | M5 | DESIGN — Claude Design 캔버스 시안 (지도 레이어 · 실거래 탭 · 진행현황 · 비교 · 첫 화면 목록 · 모바일) | 사용자 합의 · DESIGN.md |
 | M6 | 웹 | AC5 · AC9 · AC10 · 화면 점검 |
 | M7 | 주간 실행 · 배포 · 공개 | AC6 · 보안 점검 · README 2종 |
+| M8 | 소규모 정비 레이어 (v0.5, SPEC v0.6 F32) — boundary 소규모 단계표 · build 별도 파일 · trades 가 두 경계를 함께 읽음 · 웹 레이어 · 상세 | AC11 · verify.sh all · 화면 점검 |
 
 M1~M4는 화면이 없어 M5 합의 전에 진행한다. M5 시안은 실제 경계 · 실거래 요약 자료로 만든다.
 

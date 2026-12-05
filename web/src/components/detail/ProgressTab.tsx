@@ -44,6 +44,8 @@ function ItemRow({ item }: { item: Item }) {
 export default function ProgressTab({ zone, officialAsOf, items }: ProgressTabProps) {
   const steps = timelineSteps(zone);
   const unplacedUpdate = zone.update && !steps.some((s) => s.confirmed) ? zone.update : null;
+  // 소규모 정비: 경계 자료의 단계명만 있고 날짜와 소식 · 영상은 없다 (F32)
+  const isSmall = zone.kind === "small";
 
   return (
     <div className="flex flex-col gap-[18px]">
@@ -101,11 +103,18 @@ export default function ProgressTab({ zone, officialAsOf, items }: ProgressTabPr
           </p>
         ) : null}
         <div className="rounded-lg bg-[#F4F5F7] px-3.5 py-3 text-[13px] leading-relaxed text-[#3A3F4A]">
-          날짜는 서울시 정비사업 추진현황({officialAsOf} 기준). 그 뒤 서울시 · 구청 고시로 확인된 변경은{" "}
-          <b className="text-[#1F5BD6]">확인됨</b> 표시와 출처 링크로 따로 붙는다.
+          {isSmall ? (
+            "경계 자료의 단계명 · 날짜 없음 (서울플랜+ 경계 2026-09 판)"
+          ) : (
+            <>
+              날짜는 서울시 정비사업 추진현황({officialAsOf} 기준). 그 뒤 서울시 · 구청 고시로 확인된 변경은{" "}
+              <b className="text-[#1F5BD6]">확인됨</b> 표시와 출처 링크로 따로 붙는다.
+            </>
+          )}
         </div>
       </div>
 
+{isSmall ? null : (
       <div>
         <h2 className="m-0 mb-2 text-base font-bold text-[#1B1F27]">소식 · 영상</h2>
         {items.length === 0 ? (
@@ -123,8 +132,9 @@ export default function ProgressTab({ zone, officialAsOf, items }: ProgressTabPr
           확인됨 = 1차 출처(서울시 · 구청 고시, 보도자료)와 대조됨. 확인 중 = 1차 출처를 아직 못 찾음. 공식 자료와 다름 = 공식 자료와 내용이 달라 단계는 바꾸지 않음.
         </p>
       </div>
+        )}
 
-      <div>
+            <div>
         <h2 className="m-0 mb-2 text-base font-bold text-[#1B1F27]">주변</h2>
         <div className="flex flex-col gap-1.5 text-[13px] text-[#3A3F4A]">
           {zone.nearSubway ? (

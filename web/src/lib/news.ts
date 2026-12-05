@@ -53,10 +53,10 @@ export function newZoneDate(zone: Zone): string {
   return first ?? zone.newZone?.checkedOn ?? "";
 }
 
-/** 새로 생긴 구역(newZone 있음)을 날짜 최신순으로 정렬한다. */
+/** 새로 생긴 구역(newZone 있음)을 날짜 최신순으로 정렬한다. 신통 후보지(결정고시 아님, SPEC v0.6 D30)는 뺀다. */
 export function newZoneRows(zones: Zone[]): Zone[] {
   return zones
-    .filter((z) => Boolean(z.newZone))
+    .filter((z) => Boolean(z.newZone) && z.kind !== "sintong")
     .sort((a, b) => {
       const da = newZoneDate(a);
       const db = newZoneDate(b);
@@ -79,10 +79,16 @@ export function priceBuckets(zones: Zone[]): PriceBucket[] {
   });
 }
 
-/** 정비사업 종류별 구역 수 */
-export function kindCounts(zones: Zone[]): Record<Kind, number> {
-  const out: Record<Kind, number> = { redev: 0, rebuild: 0, sintong: 0, moatown: 0 };
-  for (const z of zones) out[z.kind] += 1;
+/** 큰 구역 종류 (소규모 정비는 소식 화면의 구역 수에 넣지 않는다) */
+export type BigKind = Exclude<Kind, "small">;
+
+/** 정비사업 종류별 구역 수. 소규모 정비(small)는 세지 않는다. */
+export function kindCounts(zones: Zone[]): Record<BigKind, number> {
+  const out: Record<BigKind, number> = { redev: 0, rebuild: 0, sintong: 0, moatown: 0 };
+  for (const z of zones) {
+    if (z.kind === "small") continue;
+    out[z.kind] += 1;
+  }
   return out;
 }
 

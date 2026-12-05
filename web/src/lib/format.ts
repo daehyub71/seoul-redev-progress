@@ -1,9 +1,11 @@
 // 화면 표시용 상수와 숫자 · 단계 변환 함수.
-import type { Kind, Stage, StageGroup, Verdict, Zone } from "./types";
+import type { Kind, SmallType, Stage, StageGroup, Verdict, Zone } from "./types";
 
 /** 단계 → 5묶음 (DESIGN §3): 0 후보 · 1 지정 · 2 사업 · 3 관리처분 · 4 착공 */
 export function stageGroup(stage: Stage): StageGroup {
   switch (stage) {
+    case "prep":
+      return 0;
     case "planned":
     case "planning":
     case "proposed":
@@ -32,7 +34,8 @@ export const GROUP_LABEL = ["후보·선정·고시", "구역지정·추진위",
 
 /** 단계 이름 */
 export const STAGE_LABEL: Record<Stage, string> = {
-  planned: "후보지",
+  prep: "추진 중",
+  planned: "기획 완료", // 신통 기획 완료(경계 자료 PP0103)
   planning: "계획 수립",
   proposed: "제안",
   selected: "후보지 선정",
@@ -52,6 +55,15 @@ export const KIND_LABEL: Record<Kind, string> = {
   rebuild: "재건축",
   sintong: "신통기획",
   moatown: "모아타운",
+  small: "소규모 정비",
+};
+
+/** 소규모 정비 세부 유형 이름 (F32) */
+export const SMALL_TYPE_LABEL: Record<SmallType, string> = {
+  garo: "가로주택",
+  jayul: "자율주택",
+  small_rebuild: "소규모재건축",
+  small_redev: "소규모재개발",
 };
 
 /** 검증 판정 표시 (제목에 「불일치」가 있으면 conflict) */
@@ -87,4 +99,32 @@ export function zonePpp(zone: Zone): number | null {
   const ppp = zone.trades?.landPpp;
   if (!ppp) return null;
   return ppp.old31?.median ?? ppp.mid11_30?.median ?? ppp.new10?.median ?? null;
+}
+
+/**
+ * 소규모 정비 이름을 라벨용으로 줄인다 — (가칭) · 번지 · 일대 · 「…정비사업」 꼬리를 뗀다.
+ * @param name 경계 자료 이름
+ */
+export function shortSmallName(name: string): string {
+  return name
+    .replace(/\(가칭\)\s*/g, "")
+    .replace(/\s*(가로주택|자율주택|소규모재건축|소규모재개발)?정비사업$/, "")
+    .replace(/\s*(가로주택|자율주택|소규모재건축|소규모재개발)사업$/, "")
+    .replace(/\s*일[대원재]$/, "")
+    .replace(/번지\s*$/, "")
+    .replace(/번지/, "")
+    .trim();
+}
+
+/**
+ * 새 구역의 근거 표식 (SPEC v0.6 D30) — 신통 후보지만: 서울시 보도자료 기준 / 정보몽땅 목록 · 확인 필요.
+ * 결정고시로 들어온 새 구역 · 공식 자료 구역은 null.
+ * @param zone 구역
+ */
+export function newZoneBasisTag(zone: Zone): { short: string; long: string; caution: boolean } | null {
+  if (!zone.newZone || zone.kind !== "sintong") return null;
+  if (zone.newZone.basis === "list") {
+    return { short: "확인 필요", long: "확인 필요 — 정비사업 정보몽땅 목록에만 있고 서울시 보도자료 · 선정일 미확인", caution: true };
+  }
+  return { short: "보도자료", long: "서울시 보도자료 기준 — 경계 자료 반영 전", caution: false };
 }

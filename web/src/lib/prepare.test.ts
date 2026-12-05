@@ -173,3 +173,51 @@ describe("buildSite — 원격 자료가 없을 때도 조립된다", () => {
     expect(z.trades?.count24m).toBe(3);
   });
 });
+
+describe("buildSite — 소규모 정비 (F32)", () => {
+  const big: RawZone = {
+    id: "z1", name: "큰구역", sgg: "성북구", kind: "redev", stage: "selected", center: { lat: 37.6, lng: 127.0 }, geo: "boundary", update: null,
+  };
+  const small: RawZone = {
+    id: "s123", name: "가상소규모", sgg: "종로구", kind: "small", small_type: "garo", stage: "prep",
+    center: { lat: 37.58, lng: 126.98 }, geo: "boundary", update: null,
+  };
+  const square = (lng: number, lat: number) => ({
+    type: "Polygon",
+    coordinates: [[[lng - 0.002, lat - 0.002], [lng + 0.002, lat - 0.002], [lng + 0.002, lat + 0.002], [lng - 0.002, lat + 0.002], [lng - 0.002, lat - 0.002]]],
+  });
+  const base: SiteInputs = {
+    builtAt: "2026-12-05T00:00:00Z",
+    zones: { official_as_of: "2026-06-30", zones: [big] },
+    geojson: { features: [{ properties: { id: "z1" }, geometry: square(127.0, 37.6) }] },
+    tradesIndex: { as_of: "2026-12-03", zones: { s123: { count_24m: 1, land_ppp: null, latest: null } } },
+    items: { items: [] },
+    subway: { features: [] },
+    rail: null,
+    onbidFeed: null,
+    sources: { rail: { ok: false }, onbid: { ok: false } },
+  };
+
+  it("small_zones 가 있으면 site.small 에 smallType · 경계 · 실거래 요약을 붙이고, 큰 구역에는 넣지 않는다", () => {
+    const site = buildSite({
+      ...base,
+      smallZones: [small],
+      smallGeojson: { features: [{ properties: { id: "s123" }, geometry: square(126.98, 37.58) }] },
+    });
+    expect(site.zones.map((z) => z.id)).toEqual(["z1"]);
+    expect(site.small).toHaveLength(1);
+    expect(site.small[0]).toMatchObject({ id: "s123", kind: "small", smallType: "garo", stage: "prep", hasBoundary: true });
+    expect(site.small[0].trades?.count24m).toBe(1);
+  });
+
+  it("small_zones 가 없으면 small 은 빈 목록이고 큰 구역은 그대로", () => {
+    const site = buildSite(base);
+    expect(site.small).toEqual([]);
+    expect(site.zones[0].smallType).toBeNull();
+  });
+
+  it("경계 자료가 없으면 중심만 있고 hasBoundary 는 false", () => {
+    const site = buildSite({ ...base, smallZones: [small], smallGeojson: null });
+    expect(site.small[0]).toMatchObject({ hasBoundary: false, smallType: "garo" });
+  });
+});

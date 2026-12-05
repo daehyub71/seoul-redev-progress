@@ -2,7 +2,9 @@ import { describe, expect, it } from "vitest";
 
 import {
   DEFAULT_MAP_FILTER,
+  type LayerKey,
   applyMapFilter,
+  applySmallFilter,
   matchesPpp,
   parseMapQuery,
   sortZones,
@@ -16,6 +18,7 @@ function zone(over: Partial<Zone> & { id: string }): Zone {
     name: "테스트구역",
     sgg: "동작구",
     kind: "redev",
+    smallType: null,
     stage: "planned" as Stage,
     center: { lat: 37.5, lng: 126.99 },
     geo: "boundary",
@@ -134,5 +137,33 @@ describe("sortZones — 정렬", () => {
   });
   it("평당가 높은 순 (없으면 뒤)", () => {
     expect(sortZones([a, b, c], "ppp").map((z) => z.id)).toEqual(["a", "b", "c"]);
+  });
+});
+
+describe("소규모 정비 레이어 (F32)", () => {
+  const small = [
+    zone({ id: "s1", name: "가로주택A", kind: "small", smallType: "garo", stage: "prep" }),
+    zone({ id: "s2", name: "자율주택B", kind: "small", smallType: "jayul", stage: "association" }),
+  ];
+
+  it("레이어가 꺼져 있으면 검색과 상관없이 빈 목록 (기본 상태)", () => {
+    expect(applySmallFilter(small, DEFAULT_MAP_FILTER)).toEqual([]);
+    expect(applySmallFilter(small, { ...DEFAULT_MAP_FILTER, q: "가로" })).toEqual([]);
+  });
+
+  it("레이어를 켜면 글자 검색이 소규모 구역에도 적용된다", () => {
+    const on = { ...DEFAULT_MAP_FILTER, layers: ["subway", "small"] as LayerKey[] };
+    expect(applySmallFilter(small, on).map((z) => z.id)).toEqual(["s1", "s2"]);
+    expect(applySmallFilter(small, { ...on, q: "자율" }).map((z) => z.id)).toEqual(["s2"]);
+  });
+
+  it("단계 묶음 필터는 추진 중(0묶음)을 거른다", () => {
+    const on = { ...DEFAULT_MAP_FILTER, layers: ["small"] as LayerKey[], groups: [2 as const] };
+    expect(applySmallFilter(small, on).map((z) => z.id)).toEqual(["s2"]);
+  });
+
+  it("쿼리 layers=small 을 읽고 쓴다", () => {
+    expect(parseMapQuery("layers=subway,small").layers).toEqual(["subway", "small"]);
+    expect(toMapQuery({ ...DEFAULT_MAP_FILTER, layers: ["subway", "small"] })).toBe("layers=subway%2Csmall");
   });
 });

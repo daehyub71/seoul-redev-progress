@@ -121,6 +121,36 @@
    "note": "서울시 시보 주차 글: [서울특별시 고시 제2026-673호] 중곡1동 A구역 주택정비형 재개발사업 정비계획 결정 및 정비구역 지정. 경계 자료(9월 판)는 신통 · 모아 후보 단계. 날짜는 주차 목요일(시보 발행일)까지만 대조.",
    "checked_on": "2026-12-05",
    "checker": "claude-main"
+  },
+  {
+   "id": "2026-12-05-09",
+   "zone_id": "b11000UQ120PS202407010945",
+   "claim": "망원동 416-53 일대(망원1) 신속통합기획 가이드라인 확정",
+   "stage": "planned",
+   "date": "2026-10-02",
+   "households": null,
+   "floors": null,
+   "lead_urls": [],
+   "primary_url": "https://news.seoul.go.kr/citybuild/archives/542298",
+   "verdict": "confirmed",
+   "note": "서울시 신속통합기획 누리집 대상지 기록 추진 경위 '10.02. 신속통합기획 가이드라인 확정'. 경계 자료(9월 판)는 대상지선정(추진중). 망원동 416-53 지번이 망원1 경계 안에 있음(주소 색인 건물 좌표).",
+   "checked_on": "2026-12-05",
+   "checker": "claude-main"
+  },
+  {
+   "id": "2026-12-05-10",
+   "zone_id": "b11000UQ120PS202407010946",
+   "claim": "성북동 3-38 일대(성북3) 신속통합기획 확정",
+   "stage": "planned",
+   "date": "2026-10-22",
+   "households": null,
+   "floors": null,
+   "lead_urls": [],
+   "primary_url": "https://www.seoul.go.kr/news/news_report.do?nttNo=468636",
+   "verdict": "confirmed",
+   "note": "서울시 보도자료 2026-10-22 '성북동 3-38 일대 신속통합기획 확정'. 날짜는 보도자료 등록일(확정일 별도 표기 없음). 성북동 3-38 지번이 성북3 경계 안.",
+   "checked_on": "2026-12-05",
+   "checker": "claude-main"
   }
  ]
 }

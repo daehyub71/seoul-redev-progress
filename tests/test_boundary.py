@@ -264,3 +264,63 @@ def test_module_exposes_public_names() -> None:
         "distance_m",
     ):
         assert hasattr(boundary, name)
+
+
+# ---------------------------------------------------------------- 소규모 정비(BZ202~BZ205)
+
+
+def test_boundary_small_sclas_maps_to_small_types() -> None:
+    assert boundary.SMALL_SCLAS == {
+        "BZ202": "garo",
+        "BZ203": "jayul",
+        "BZ204": "small_rebuild",
+        "BZ205": "small_redev",
+    }
+    assert not set(boundary.SMALL_SCLAS) & set(SCOPE_SCLAS)
+
+
+def test_boundary_small_stage_table_covers_each_type_codes() -> None:
+    assert boundary.SMALL_PROPEL_STAGE["PP0500"] == "prep"
+    assert boundary.SMALL_PROPEL_STAGE["PP0505"] == "completed"
+    assert boundary.SMALL_PROPEL_STAGE["PP0601"] == "prep"
+    assert boundary.SMALL_PROPEL_STAGE["PP0605"] == "completed"
+    assert boundary.SMALL_PROPEL_STAGE["PP0701"] == "prep"
+    assert boundary.SMALL_PROPEL_STAGE["PP0706"] == "completed"
+
+
+def test_boundary_select_small_builds_small_polygons() -> None:
+    recs = [
+        _rec("S1", "가로A", "BZ202", "PP0501", (_square5174(BASE_X, BASE_Y, 50.0),)),
+        _rec("S2", "자율B", "BZ203", "PP0603", (_square5174(BASE_X, BASE_Y, 50.0),)),
+        _rec("S3", "재건C", "BZ204", "PP0704", (_square5174(BASE_X, BASE_Y, 50.0),)),
+        _rec("S4", "재개D", "BZ205", "PP0702", (_square5174(BASE_X, BASE_Y, 50.0),)),
+    ]
+    polys = boundary.select_small(recs)
+    assert [(p.pid, p.kind, p.small_type, p.stage) for p in polys] == [
+        ("S1", "small", "garo", "association"),
+        ("S2", "small", "jayul", "project"),
+        ("S3", "small", "small_rebuild", "project"),
+        ("S4", "small", "small_redev", "association"),
+    ]
+    assert polys[0].area_m2 == pytest.approx(2500.0, rel=1e-9)
+
+
+def test_boundary_select_small_unknown_propel_raises() -> None:
+    rec = _rec("S9", "이상", "BZ202", "PP0999", (_square5174(BASE_X, BASE_Y, 10.0),))
+    with pytest.raises(BoundaryError, match="PP0999"):
+        boundary.select_small([rec])
+
+
+def test_boundary_select_small_skips_empty_and_big_scope() -> None:
+    recs = [
+        _rec("S1", "빈", "BZ202", "PP0501", ((),)),
+        _rec("B1", "재개발", "BZ102", "PP0206", (_square5174(BASE_X, BASE_Y, 10.0),)),
+        _rec("S2", "가로", "BZ202", "PP0500", (_square5174(BASE_X, BASE_Y, 10.0),)),
+    ]
+    assert [p.pid for p in boundary.select_small(recs)] == ["S2"]
+
+
+def test_boundary_select_scope_ignores_small_sclas() -> None:
+    rec = _rec("S1", "가로", "BZ202", "PP0501", (_square5174(BASE_X, BASE_Y, 10.0),))
+    assert boundary.select_scope([rec]) == []
+    assert scope_report([rec])["out_of_scope"] == 1

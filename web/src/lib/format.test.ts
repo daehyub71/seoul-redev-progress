@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 
-import { formatAmount, formatMan, GROUP_COLOR, GROUP_LABEL, KIND_LABEL, STAGE_LABEL, stageGroup, VERDICT_STYLE, zonePpp } from "./format";
+import { formatAmount, formatMan, newZoneBasisTag, GROUP_COLOR, GROUP_LABEL, KIND_LABEL, SMALL_TYPE_LABEL, shortSmallName, STAGE_LABEL, stageGroup, VERDICT_STYLE, zonePpp } from "./format";
 import type { Stage, Zone } from "./types";
 
 describe("stageGroup — 단계 5묶음 (DESIGN §3)", () => {
@@ -21,11 +21,11 @@ describe("표시 상수", () => {
     expect(GROUP_COLOR).toEqual(["#7B8494", "#2F66C8", "#1E3F9A", "#B54F08", "#23272F"]);
     expect(GROUP_LABEL).toEqual(["후보·선정·고시", "구역지정·추진위", "조합·심의·사업시행", "관리처분", "착공"]);
   });
-  it("단계 이름 12개 · 종류 이름 4개", () => {
-    expect(Object.keys(STAGE_LABEL)).toHaveLength(12);
-    expect(STAGE_LABEL.planned).toBe("후보지");
+  it("단계 이름 13개(추진 중 포함) · 종류 이름 5개", () => {
+    expect(Object.keys(STAGE_LABEL)).toHaveLength(13);
+    expect(STAGE_LABEL.planned).toBe("기획 완료"); // 경계 자료 PP0103 「신속통합기획/기획완료」
     expect(STAGE_LABEL.construction).toBe("착공");
-    expect(KIND_LABEL).toEqual({ redev: "재개발", rebuild: "재건축", sintong: "신통기획", moatown: "모아타운" });
+    expect(KIND_LABEL).toEqual({ redev: "재개발", rebuild: "재건축", sintong: "신통기획", moatown: "모아타운", small: "소규모 정비" });
   });
   it("검증 판정 스타일", () => {
     expect(VERDICT_STYLE.confirmed).toEqual({ label: "확인됨", fg: "#1F5BD6", bg: "#EAF1FF" });
@@ -64,5 +64,36 @@ describe("zonePpp — 연식 구간 중앙값 우선순위", () => {
   it("실거래가 없거나 밴드가 없으면 null (단독 참고값은 쓰지 않는다)", () => {
     expect(zonePpp(base)).toBeNull();
     expect(zonePpp(withTrades({ new10: null, mid11_30: null, old31: null, detached: { median: 2347, n: 183, dongs: ["미아동"] } }))).toBeNull();
+  });
+});
+
+describe("소규모 정비 (F32) — 추진 중 단계 · 이름", () => {
+  it("prep 은 묶음 0 이고 이름은 「추진 중」", () => {
+    expect(stageGroup("prep")).toBe(0);
+    expect(STAGE_LABEL.prep).toBe("추진 중");
+  });
+
+  it("종류 이름과 세부 유형 이름", () => {
+    expect(KIND_LABEL.small).toBe("소규모 정비");
+    expect(SMALL_TYPE_LABEL).toEqual({ garo: "가로주택", jayul: "자율주택", small_rebuild: "소규모재건축", small_redev: "소규모재개발" });
+  });
+});
+
+describe("shortSmallName", () => {
+  it("drops (가칭) · 번지 · 일대 · 사업 꼬리를 떼어 짧게", () => {
+    expect(shortSmallName("(가칭) 합정동 433-45번지일대 가로주택정비사업")).toBe("합정동 433-45");
+    expect(shortSmallName("망원동 459번지 일대 가로주택정비사업")).toBe("망원동 459");
+    expect(shortSmallName("인경서진빌라 가로주택정비사업")).toBe("인경서진빌라");
+    expect(shortSmallName("성도.서광 가로주택정비사업")).toBe("성도.서광");
+  });
+});
+
+describe("newZoneBasisTag", () => {
+  const nz = (basis: "release" | "list") => ({ notice: "n", sourceUrl: "", checkedOn: "2026-12-05", basis });
+  it("신통 후보지만 근거 표식을 단다", () => {
+    expect(newZoneBasisTag({ kind: "sintong", newZone: nz("list") } as unknown as Zone)?.short).toBe("확인 필요");
+    expect(newZoneBasisTag({ kind: "sintong", newZone: nz("release") } as unknown as Zone)?.short).toBe("보도자료");
+    expect(newZoneBasisTag({ kind: "redev", newZone: nz("release") } as unknown as Zone)).toBeNull();
+    expect(newZoneBasisTag({ kind: "sintong", newZone: null } as unknown as Zone)).toBeNull();
   });
 });

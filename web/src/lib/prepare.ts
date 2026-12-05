@@ -12,6 +12,7 @@ import type {
   RailLine,
   RailStation,
   SiteData,
+  SmallType,
   SourceState,
   Stage,
   Tier,
@@ -32,6 +33,8 @@ export interface RawZone {
   stage: Stage;
   center: LatLng | null;
   geo: string;
+  /** 소규모 정비 세부 유형 (kind === "small" 일 때만, data/small_zones.json) */
+  small_type?: SmallType | null;
   biz_type?: string | null;
   lot_text?: string | null;
   road_text?: string | null;
@@ -41,7 +44,7 @@ export interface RawZone {
   existing_households?: number | null;
   dates?: Record<string, string>;
   update: { stage: Stage; date: string; source_url: string; checked_on: string } | null;
-  new_zone?: { notice: string; source_url: string; checked_on: string } | null;
+  new_zone?: { notice: string; source_url: string; checked_on: string; basis?: "release" | "list" } | null;
 }
 
 interface RawBand {
@@ -459,6 +462,7 @@ export function toZone(raw: RawZone & { center: LatLng }, src: ZoneSources): Zon
     name: raw.name,
     sgg: raw.sgg,
     kind: raw.kind,
+    smallType: raw.kind === "small" ? (raw.small_type ?? null) : null,
     stage: raw.stage,
     center: raw.center,
     geo: raw.geo,
@@ -475,7 +479,12 @@ export function toZone(raw: RawZone & { center: LatLng }, src: ZoneSources): Zon
       ? { stage: raw.update.stage, date: raw.update.date, sourceUrl: raw.update.source_url, checkedOn: raw.update.checked_on }
       : null,
     newZone: raw.new_zone
-      ? { notice: raw.new_zone.notice, sourceUrl: raw.new_zone.source_url, checkedOn: raw.new_zone.checked_on }
+      ? {
+          notice: raw.new_zone.notice,
+          sourceUrl: raw.new_zone.source_url,
+          checkedOn: raw.new_zone.checked_on,
+          basis: raw.new_zone.basis ?? "release",
+        }
       : null,
     trades: tradeRaw ? toTradeSummary(tradeRaw) : null,
     nearSubway: nearestSubway(raw.center, src.subway),
@@ -493,6 +502,10 @@ export interface SiteInputs {
   builtAt: string;
   zones: { official_as_of: string; zones: RawZone[] };
   geojson: { features: { properties: { id: string } | null; geometry: { type: string; coordinates: unknown } | null }[] };
+  /** 소규모 정비 (data/small_zones.json 의 zones) — 없으면 빈 목록 (F32) */
+  smallZones?: RawZone[];
+  /** 소규모 정비 경계 (data/small_zones.geojson) — 없으면 경계 없이 중심만 */
+  smallGeojson?: SiteInputs["geojson"] | null;
   tradesIndex: RawTradesIndex | null;
   items: { items: RawItem[] };
   subway: { features: GeoFeature[] };
@@ -501,15 +514,21 @@ export interface SiteInputs {
   sources: { rail: SourceState; onbid: SourceState };
 }
 
+/** GeoJSON 의 properties.id → geometry 맵 */
+function geometryMap(geojson: SiteInputs["geojson"]): Map<string, { type: string; coordinates: unknown }> {
+  const out = new Map<string, { type: string; coordinates: unknown }>();
+  for (const f of geojson.features) {
+    if (f.properties && f.geometry) out.set(f.properties.id, f.geometry);
+  }
+  return out;
+}
+
 /**
  * 원본 입력을 화면용 SiteData 한 개로 조립한다. 순수 함수이며 입출력은 하지 않는다.
  * @param input 빌드 입력
  */
 export function buildSite(input: SiteInputs): SiteData {
-  const boundaries = new Map<string, { type: string; coordinates: unknown }>();
-  for (const f of input.geojson.features) {
-    if (f.properties && f.geometry) boundaries.set(f.properties.id, f.geometry);
-  }
+  const boundaries = geometryMap(input.geojson);
 
   let railLines: RailLine[] | null = null;
   let railStations: RailStation[] | null = null;
@@ -523,6 +542,9 @@ export function buildSite(input: SiteInputs): SiteData {
   const onbid = input.onbidFeed ? toOnbidUnits(input.onbidFeed) : null;
   const subway = buildSubwayData({ features: input.subway.features });
   const src: ZoneSources = { boundaries, trades: input.tradesIndex, subway, rail: railStations, railLines, onbid };
+  // 소규모 정비는 경계 자료만 따로 쓴다 (같은 toZone 경로)
+  const smallSrc: ZoneSources = { ...src, boundaries: geometryMap(input.smallGeojson ?? { features: [] }) };
+  const small = (input.smallZones ?? []).flatMap((z) => (z.center ? [toZone({ ...z, center: z.center }, smallSrc)] : []));
 
   return {
     builtAt: input.builtAt,
@@ -531,6 +553,7 @@ export function buildSite(input: SiteInputs): SiteData {
     sources: input.sources,
     // 중심 좌표가 없는 구역(geo none)은 지도에 놓을 수 없어 빼고, 빼는 수는 scripts/prepare.ts 가 경고한다
     zones: input.zones.zones.flatMap((z) => (z.center ? [toZone({ ...z, center: z.center }, src)] : [])),
+    small,
     items: input.items.items.map(toItem),
     railLines,
     railStations,

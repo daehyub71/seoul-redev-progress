@@ -20,7 +20,15 @@ from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Any, Final
 
-from pipeline.boundary import PROPEL_STAGE, Polygon, centroid, contains, select_scope, simplify_rings
+from pipeline.boundary import (
+    PROPEL_STAGE,
+    Polygon,
+    centroid,
+    contains,
+    select_scope,
+    select_small,
+    simplify_rings,
+)
 from pipeline.fetch import DEFAULT_CACHE, VERSIONS_FILE
 from pipeline.items import build_items, host_allowed
 from pipeline.match import (
@@ -47,6 +55,10 @@ ZONES_NAME: Final = "zones.json"
 GEOJSON_NAME: Final = "zones.geojson"
 REPORT_NAME: Final = "build_report.json"
 ITEMS_NAME: Final = "items.json"
+# 소규모 정비(BZ202~BZ205)는 대형 구역 파일과 따로 쓴다. id 는 "s" + PRESENT_SN.
+SMALL_ZONES_NAME: Final = "small_zones.json"
+SMALL_GEOJSON_NAME: Final = "small_zones.geojson"
+SMALL_ID_PREFIX: Final = "s"
 NEW_ZONES_PATH: Final = ROOT / "data" / "new_zones.json"
 RESEARCH_DIR: Final = ROOT / "research"
 # F24 새 구역: 종류별로 허용하는 단계(D17). 재개발 · 재건축은 구역 지정, 모아타운은 관리계획 고시 단계.
@@ -54,8 +66,14 @@ NEW_ZONE_STAGES: Final[dict[str, frozenset[str]]] = {
     "redev": frozenset({"designated"}),
     "rebuild": frozenset({"designated"}),
     "moatown": frozenset({"notified"}),
+    # SPEC v0.6(2026-12-05): 경계 자료에 아직 없는 신통 후보지 — 서울시 선정위원회 결과로 확인된 것만
+    "sintong": frozenset({"selected"}),
 }
-NEW_ZONE_ID_RE: Final = re.compile(r"n\d{4}-\d{3}")
+# 고시 번호(n2026-447) · 신통 선정 회차-연번(n2025-s5-03) · 정보몽땅 목록 연번(n2026-l-01)
+NEW_ZONE_ID_RE: Final = re.compile(r"n\d{4}-(?:\d{3}|s\d-\d{2}|l-\d{2})")
+# 근거: release = 고시 · 서울시 보도자료(날짜 있음)
+#       list = 정비사업 정보몽땅 목록만(선정일 미확인, 화면에 「확인 필요」)
+NEW_ZONE_BASES: Final = frozenset({"release", "list"})
 NEW_ZONE_SGG: Final = frozenset(SGG_CODES.values())
 NEW_ZONE_REQUIRED: Final = ("name", "sgg", "kind", "stage", "dates", "lot_text", "notice", "source_url")
 SIMPLIFY_M: Final = 5.0
@@ -88,6 +106,10 @@ class Outputs:
         excel_rows: 엑셀 데이터 행 수(검사 ① 기준).
         items_doc: data/items.json 문서(소식 · 영상 항목).
         items_text: 그 본문(항목 문서를 만들지 않은 결과면 빈 문자열).
+        small_zones_doc: data/small_zones.json 문서(소규모 정비, 완료 제외).
+        small_zones_text: 그 본문.
+        small_geojson_doc: data/small_zones.geojson 문서.
+        small_geojson_text: 그 본문.
     """
 
     zones_doc: dict[str, Any]
@@ -99,6 +121,10 @@ class Outputs:
     excel_rows: int
     items_doc: dict[str, Any] = field(default_factory=dict)
     items_text: str = ""
+    small_zones_doc: dict[str, Any] = field(default_factory=dict)
+    small_zones_text: str = ""
+    small_geojson_doc: dict[str, Any] = field(default_factory=dict)
+    small_geojson_text: str = ""
 
 
 def _load_json(path: Path) -> dict[str, Any]:
@@ -254,6 +280,9 @@ def load_new_zones(path: Path, existing_ids: set[str]) -> list[dict[str, Any]]:
             raise NewZoneError(f"{where}: id 가 중복이거나 기존 구역과 겹친다")
         seen.add(zid)
         for key in NEW_ZONE_REQUIRED:
+            # dates 는 근거가 list 이면 비어 있어도 된다(아래에서 검사)
+            if key == "dates" and isinstance(entry.get(key), dict):
+                continue
             if not entry.get(key):
                 raise NewZoneError(f"{where}: {key} 이 비어 있다")
         if entry["sgg"] not in NEW_ZONE_SGG:
@@ -264,14 +293,19 @@ def load_new_zones(path: Path, existing_ids: set[str]) -> list[dict[str, Any]]:
         stage = entry["stage"]
         if stage not in NEW_ZONE_STAGES[kind]:
             raise NewZoneError(f"{where}: {kind} 에 허용되지 않은 단계: {stage}")
+        basis = entry.get("basis", "release")
+        if basis not in NEW_ZONE_BASES:
+            raise NewZoneError(f"{where}: 모르는 근거: {basis}")
         dates = entry["dates"]
-        if not isinstance(dates, dict) or stage not in dates:
+        if not isinstance(dates, dict) or (stage not in dates and basis != "list"):
             raise NewZoneError(f"{where}: dates 에 단계 {stage} 의 날짜가 없다")
         for key, value in dates.items():
             if not _iso_ok(value):
                 raise NewZoneError(f"{where}: 날짜가 ISO 가 아니다({key}): {value}")
         if parse_lot(str(entry["lot_text"])) is None:
             raise NewZoneError(f"{where}: 지번을 읽을 수 없다: {entry['lot_text']}")
+        if entry.get("point_lot") and parse_lot(str(entry["point_lot"])) is None:
+            raise NewZoneError(f"{where}: point_lot 지번을 읽을 수 없다: {entry['point_lot']}")
         if not is_primary_url(entry["source_url"]):
             raise NewZoneError(f"{where}: source_url 호스트가 go.kr 이 아니다")
         entries.append(entry)
@@ -289,7 +323,8 @@ def new_zone_doc(entry: Mapping[str, Any], checked_on: str, geocoder: Geocoder |
     Returns:
         구역 문서. geo 는 "building"(건물 좌표) · "approx"(동 중심) · "none".
     """
-    lot = parse_lot(str(entry["lot_text"]))
+    # 좌표는 point_lot(대표 지번에 건물 좌표가 없을 때 고른 이웃 필지)이 있으면 그것으로 찍는다
+    lot = parse_lot(str(entry.get("point_lot") or entry["lot_text"]))
     point = geocoder(str(entry["sgg"]), lot) if geocoder is not None and lot is not None else None
     if point is None:
         center, geo = None, "none"
@@ -323,6 +358,7 @@ def new_zone_doc(entry: Mapping[str, Any], checked_on: str, geocoder: Geocoder |
             "notice": entry["notice"],
             "source_url": entry["source_url"],
             "checked_on": checked_on,
+            "basis": entry.get("basis", "release"),
         },
     }
 
@@ -373,6 +409,55 @@ def _excel_doc(
         "center": center,
         "geo": geo,
     }
+
+
+def small_zone_doc(poly: Polygon) -> dict[str, Any]:
+    """소규모 정비 도형 하나의 구역 문서(small_zones.json 항목).
+
+    Args:
+        poly: select_small 이 준 도형(kind 는 "small").
+
+    Returns:
+        구역 문서. 중심은 대형 구역과 같은 규칙(도형 중심, 소수 6자리)으로 잡는다.
+    """
+    center, geo = _center_of(poly, None)
+    return {
+        "id": f"{SMALL_ID_PREFIX}{poly.pid}",
+        "pid": poly.pid,
+        "name": poly.name,
+        "sgg": None if poly.sgg_code == CITY_WIDE_SGG else SGG_CODES.get(poly.sgg_code),
+        "kind": "small",
+        "small_type": poly.small_type,
+        "stage": poly.stage,
+        "center": center,
+        "geo": geo,
+        "created": poly.created,
+    }
+
+
+def build_small_files(
+    kept: Sequence[Polygon], boundary_version: str
+) -> tuple[dict[str, Any], str, dict[str, Any], str]:
+    """소규모 정비 도형(완료 제외된 목록)으로 small_zones.json · small_zones.geojson 을 만든다.
+
+    Args:
+        kept: 산출에 넣을 소규모 도형.
+        boundary_version: 경계 자료 버전(zones.json 과 같은 값).
+
+    Returns:
+        (small_zones 문서, 본문, geojson 문서, 본문). 구역은 id 순, 도형은 대형 구역과 같은 단순화를 거친다.
+    """
+    docs = sorted((small_zone_doc(p) for p in kept), key=lambda d: str(d["id"]))
+    zones_doc: dict[str, Any] = {"boundary_version": boundary_version, "count": len(docs), "zones": docs}
+    features: list[dict[str, Any]] = []
+    for poly in sorted(kept, key=lambda p: f"{SMALL_ID_PREFIX}{p.pid}"):
+        geometry = polygon_geometry(simplify_rings(poly.rings, tolerance_m=SIMPLIFY_M))
+        features.append(
+            {"type": "Feature", "geometry": geometry, "properties": {"id": f"{SMALL_ID_PREFIX}{poly.pid}"}}
+        )
+    geo_doc: dict[str, Any] = {"type": "FeatureCollection", "features": features}
+    geo_text = json.dumps(geo_doc, ensure_ascii=False, separators=(",", ":"), sort_keys=True) + "\n"
+    return zones_doc, dump_json(zones_doc), geo_doc, geo_text
 
 
 def build_outputs(
@@ -536,6 +621,11 @@ def build_outputs(
     geojson_doc: dict[str, Any] = {"type": "FeatureCollection", "features": features}
     geojson_text = json.dumps(geojson_doc, ensure_ascii=False, separators=(",", ":"), sort_keys=True) + "\n"
 
+    small_all = select_small(records)
+    small_excluded = [p for p in small_all if p.stage == "completed"]
+    small_kept = [p for p in small_all if p.stage != "completed"]
+    small_doc, small_text, small_geo_doc, small_geo_text = build_small_files(small_kept, boundary_version)
+
     report = _report(
         zones_doc,
         excel_rows,
@@ -553,6 +643,11 @@ def build_outputs(
     report["counts"]["new_zones"] = len(new_docs)
     report["counts"]["new_zone_geo"] = dict(Counter(d["geo"] for d in new_docs))
     report["new_zone_overlaps"] = new_overlaps
+    report["counts"]["small"] = {
+        "kept": len(small_kept),
+        "completed_excluded": len(small_excluded),
+        "by_type": dict(Counter(p.small_type for p in small_kept)),
+    }
     report_text = dump_json(report)
     return Outputs(
         zones_doc=zones_doc,
@@ -564,6 +659,10 @@ def build_outputs(
         excel_rows=excel_rows,
         items_doc=items_doc,
         items_text=items_text,
+        small_zones_doc=small_doc,
+        small_zones_text=small_text,
+        small_geojson_doc=small_geo_doc,
+        small_geojson_text=small_geo_text,
     )
 
 
@@ -694,6 +793,29 @@ def check_outputs(outputs: Outputs, out_dir: Path) -> list[str]:
     for item in items:
         if item["type"] == "news" and not host_allowed(item["url"]):
             failures.append(f"⑪ 소식 항목 {item['id']} 의 주소가 허용 도메인 밖이다")
+    # ⑭~⑯ 소규모 정비 파일: 재현 · geojson id 가 small_zones.json 에 있다 · id 규칙(s 접두, 중복·겹침 없음)
+    small_docs: list[dict[str, Any]] = outputs.small_zones_doc.get("zones", [])
+    small_ids = {str(d["id"]) for d in small_docs}
+    if outputs.small_zones_text:
+        for name, text in (
+            (SMALL_ZONES_NAME, outputs.small_zones_text),
+            (SMALL_GEOJSON_NAME, outputs.small_geojson_text),
+        ):
+            path = out_dir / name
+            if not path.is_file() or path.read_bytes() != text.encode("utf-8"):
+                failures.append(f"⑭ {name} 재현 안 됨 (파일 없음 또는 내용 다름)")
+    for feat in outputs.small_geojson_doc.get("features", []):
+        fid = feat["properties"]["id"]
+        if fid not in small_ids:
+            failures.append(f"⑮ small_zones.geojson 의 id 가 small_zones.json 에 없음: {fid}")
+    for sid, n in sorted(Counter(str(d["id"]) for d in small_docs).items()):
+        if n > 1:
+            failures.append(f"⑯ 소규모 id 중복: {sid} ({n}개)")
+    for sid in sorted(small_ids):
+        if not sid.startswith(SMALL_ID_PREFIX):
+            failures.append(f"⑯ 소규모 id 는 {SMALL_ID_PREFIX} 로 시작해야 한다: {sid}")
+        if sid in ids:
+            failures.append(f"⑯ 소규모 id 가 구역 id 와 겹친다: {sid}")
     # ⑬ 새 구역(F24): 수가 보고서와 같고, 모두 출처 · 확인 날짜를 가진다
     new_docs = [d for d in docs if d["source"] == "new"]
     expected_new = outputs.report.get("counts", {}).get("new_zones", 0)
@@ -708,8 +830,8 @@ def check_outputs(outputs: Outputs, out_dir: Path) -> list[str]:
     if index_path.is_file():
         trade_zones = json.loads(index_path.read_text(encoding="utf-8"))["zones"]
         for zid in trade_zones:
-            if zid not in ids:
-                failures.append(f"⑫ 실거래 구역 id 가 zones.json 에 없음: {zid}")
+            if zid not in ids and zid not in small_ids:
+                failures.append(f"⑫ 실거래 구역 id 가 zones.json · small_zones.json 에 없음: {zid}")
         trade_dir = out_dir / "trades"
         for zone_file in sorted(trade_dir.glob("*.json")) if trade_dir.is_dir() else []:
             if zone_file.stem not in trade_zones:
@@ -755,7 +877,8 @@ def main(argv: Sequence[str] | None = None) -> int:
     summary = (
         f"구역 {len(outputs.zones_doc['zones'])} (엑셀 맞춤 {counts['matched_total']} · "
         f"경계만 {sum(counts['boundary_only'].values())} · 제외 {counts['excluded_completed']} · "
-        f"새 구역 {counts['new_zones']})"
+        f"새 구역 {counts['new_zones']} · 소규모 {counts['small']['kept']}"
+        f"(완료 제외 {counts['small']['completed_excluded']}))"
     )
     if args.check:
         failures = check_outputs(outputs, args.out)
@@ -772,6 +895,8 @@ def main(argv: Sequence[str] | None = None) -> int:
         GEOJSON_NAME: outputs.geojson_text,
         REPORT_NAME: outputs.report_text,
         ITEMS_NAME: outputs.items_text,
+        SMALL_ZONES_NAME: outputs.small_zones_text,
+        SMALL_GEOJSON_NAME: outputs.small_geojson_text,
     }
     changed = [name for name, text in texts.items() if write_if_changed(args.out / name, text)]
     state = "갱신: " + ", ".join(changed) if changed else "내용 같음(다시 쓰지 않음)"

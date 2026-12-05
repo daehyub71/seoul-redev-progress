@@ -3,7 +3,8 @@ import type { Kind, Stage, Zone } from "./types";
 
 /** 단계 순서 — 종류와 무관하게 진행 순서를 잡는다 (신통 · 모아타운 · 재개발 경로가 섞여도 비교 가능). */
 const STAGE_ORDER: Record<Stage, number> = {
-  planned: 0, proposed: 1, selected: 2, planning: 3, notified: 4, designated: 5,
+  // 신통: 후보지 선정(selected) → 기획 완료(planned) → 구역 지정. planned 는 「기획 완료」(경계 자료 PP0103)
+  prep: -1, proposed: 0, selected: 1, planned: 2, planning: 3, notified: 4, designated: 5,
   committee: 6, association: 7, design_review: 8, project: 9, disposal: 10, construction: 11,
 };
 
@@ -24,12 +25,22 @@ const REDEV_PATH: PathItem[] = [
   { stage: null, label: "준공", dateKeys: [] },
 ];
 
+/** 소규모 정비 경로 (F32) — 날짜는 경계 자료에 없어 붙이지 않는다 */
+const SMALL_PATH: PathItem[] = [
+  { stage: "prep", label: "추진 중", dateKeys: [] },
+  { stage: "association", label: "조합 설립", dateKeys: [] },
+  { stage: "design_review", label: "건축 심의", dateKeys: [] },
+  { stage: "project", label: "사업시행인가", dateKeys: [] },
+  { stage: "construction", label: "착공", dateKeys: [] },
+];
+
 const PATHS: Record<Kind, PathItem[]> = {
+  small: SMALL_PATH,
   redev: REDEV_PATH,
   rebuild: REDEV_PATH,
   sintong: [
     { stage: "selected", label: "후보지 선정", dateKeys: [] },
-    { stage: "planning", label: "계획 수립", dateKeys: [] },
+    { stage: "planned", label: "기획 완료", dateKeys: [] },
     ...REDEV_PATH,
   ],
   moatown: [

@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 
-import { newZoneDate, newZoneRows, priceBuckets, recentNotices, recentUpdates, searchHref } from "./news";
+import { kindCounts, newZoneDate, newZoneRows, priceBuckets, recentNotices, recentUpdates, searchHref } from "./news";
 import type { Item, Zone } from "./types";
 
 function item(id: string, published: string | null): Item {
@@ -37,12 +37,21 @@ describe("recentUpdates", () => {
 describe("newZoneRows", () => {
   it("uses the first stage date and sorts newest first", () => {
     const zones = [
-      zone("a", { dates: { designated: "2026-10-29" }, newZone: { notice: "n", sourceUrl: "", checkedOn: "2026-12-05" } }),
-      zone("b", { dates: { notified: "2026-11-26" }, newZone: { notice: "n", sourceUrl: "", checkedOn: "2026-12-05" } }),
+      zone("a", { dates: { designated: "2026-10-29" }, newZone: { notice: "n", sourceUrl: "", checkedOn: "2026-12-05", basis: "release" } }),
+      zone("b", { dates: { notified: "2026-11-26" }, newZone: { notice: "n", sourceUrl: "", checkedOn: "2026-12-05", basis: "release" } }),
       zone("c"),
     ];
     expect(newZoneRows(zones).map((z) => z.id)).toEqual(["b", "a"]);
     expect(newZoneDate(zones[0])).toBe("2026-10-29");
+  });
+
+  it("leaves out sintong candidates (not a decision notice)", () => {
+    const nz = { notice: "n", sourceUrl: "", checkedOn: "2026-12-05", basis: "release" as const };
+    const zones = [
+      zone("a", { dates: { designated: "2026-10-29" }, newZone: nz }),
+      zone("s", { kind: "sintong", stage: "selected", dates: { selected: "2026-11-12" }, newZone: nz }),
+    ];
+    expect(newZoneRows(zones).map((z) => z.id)).toEqual(["a"]);
   });
 });
 
@@ -70,5 +79,12 @@ describe("priceBuckets", () => {
 describe("searchHref", () => {
   it("builds a home link with the trimmed query", () => {
     expect(searchHref("  홍제 4구역 ")).toBe("/?q=%ED%99%8D%EC%A0%9C%204%EA%B5%AC%EC%97%AD");
+  });
+});
+
+describe("kindCounts — 소규모 정비는 세지 않는다 (F32)", () => {
+  it("큰 구역 종류만 센다", () => {
+    const zones = [zone("a"), zone("b", { kind: "small" }), zone("c", { kind: "moatown" })];
+    expect(kindCounts(zones)).toEqual({ redev: 1, rebuild: 0, sintong: 0, moatown: 1 });
   });
 });

@@ -21,7 +21,7 @@
   "geo": {
    "approx": 2,
    "boundary": 695,
-   "building": 27,
+   "building": 64,
    "dong_center": 2,
    "none": 1
   },
@@ -34,9 +34,19 @@
   "merged_sintong": 127,
   "new_zone_geo": {
    "approx": 2,
-   "building": 15
+   "building": 52
   },
-  "new_zones": 17,
+  "new_zones": 54,
+  "small": {
+   "by_type": {
+    "garo": 687,
+    "jayul": 22,
+    "small_rebuild": 95,
+    "small_redev": 16
+   },
+   "completed_excluded": 97,
+   "kept": 820
+  },
   "stage_gap": 3,
   "unmatched": {
    "no_candidate": 15
@@ -2213,6 +2223,22 @@
     "zone_id": "b11000UQ120PS202407010944"
    },
    {
+    "date": "2026-10-02",
+    "from": "selected",
+    "name": "망원1",
+    "record_id": "2026-12-05-09",
+    "to": "planned",
+    "zone_id": "b11000UQ120PS202407010945"
+   },
+   {
+    "date": "2026-10-22",
+    "from": "selected",
+    "name": "성북3",
+    "record_id": "2026-12-05-10",
+    "to": "planned",
+    "zone_id": "b11000UQ120PS202407010946"
+   },
+   {
     "date": "2026-07-02",
     "from": "planned",
     "name": "미아동 345-1 일대",
@@ -2350,7 +2376,7 @@
    }
   ],
   "verdict_counts": {
-   "confirmed": 22,
+   "confirmed": 24,
    "conflict": 0,
    "pending": 1
   }

@@ -54,6 +54,9 @@ ZONE_DIR_NAME: Final[str] = "trades"
 REPORT_NAME: Final[str] = "trades_report.json"
 ZONES_NAME: Final[str] = "zones.json"
 GEOJSON_NAME: Final[str] = "zones.geojson"
+# 소규모 정비 구역(build 가 만든다). 있으면 대형 구역과 합쳐 실거래를 붙인다.
+SMALL_ZONES_NAME: Final[str] = "small_zones.json"
+SMALL_GEOJSON_NAME: Final[str] = "small_zones.geojson"
 SIZE_LIMIT_BYTES: Final[int] = 1_500_000
 ZONE_LIMIT_BYTES: Final[int] = 300_000
 DEFAULT_ENV_FILE: Final[Path] = ROOT / ".env.local"
@@ -1067,6 +1070,38 @@ def build_document(
     return outputs, report
 
 
+def load_zone_sources(out_dir: Path) -> tuple[dict[str, Any], list[dict[str, Any]]]:
+    """실거래 붙이기에 쓸 구역 도형 문서와 구역 목록을 읽는다.
+
+    대형 구역(zones.*)에 소규모 정비(small_zones.*)가 있으면 features 와 목록을 뒤에 이어 붙인다.
+    소규모 파일은 둘 다 있어야 쓴다.
+
+    Args:
+        out_dir: data/ 폴더.
+
+    Returns:
+        (geojson 문서, 구역 목록). 목록의 소규모 항목은 kind 가 "small" 이다.
+    """
+    geojson: dict[str, Any] = json.loads((out_dir / GEOJSON_NAME).read_text(encoding="utf-8"))
+    meta: list[dict[str, Any]] = json.loads((out_dir / ZONES_NAME).read_text(encoding="utf-8"))["zones"]
+    small_geo = out_dir / SMALL_GEOJSON_NAME
+    small_meta = out_dir / SMALL_ZONES_NAME
+    if small_geo.is_file() and small_meta.is_file():
+        small_features = json.loads(small_geo.read_text(encoding="utf-8"))["features"]
+        small_zones = json.loads(small_meta.read_text(encoding="utf-8"))["zones"]
+        geojson = {**geojson, "features": [*geojson["features"], *small_features]}
+        meta = [*meta, *small_zones]
+    return geojson, meta
+
+
+def _small_zone_ids(out_dir: Path) -> set[str]:
+    """small_zones.json 의 구역 id 들(파일이 없으면 빈 집합)."""
+    path = out_dir / SMALL_ZONES_NAME
+    if not path.is_file():
+        return set()
+    return {str(z["id"]) for z in json.loads(path.read_text(encoding="utf-8"))["zones"]}
+
+
 def _check(
     outputs: Mapping[str, str],
     report: Mapping[str, Any],
@@ -1092,7 +1127,7 @@ def _check(
         failures.append(f"더 이상 만들지 않는 {LEGACY_NAME} 이 남아 있음")
 
     zones_doc = json.loads((out_dir / ZONES_NAME).read_text(encoding="utf-8"))
-    ids = {z["id"] for z in zones_doc["zones"]}
+    ids = {z["id"] for z in zones_doc["zones"]} | _small_zone_ids(out_dir)
     index_text = outputs[INDEX_NAME]
     index = json.loads(index_text)
     for zid, entry in index["zones"].items():
@@ -1207,6 +1242,7 @@ def _check_fast(out_dir: Path) -> list[str]:
     if set(index) != _ALLOWED_INDEX_KEYS:
         failures.append(f"색인 최상위 칸이 허용 목록과 다름: {sorted(set(index) ^ _ALLOWED_INDEX_KEYS)}")
     zone_ids = {str(z["id"]) for z in json.loads(zones_path.read_text(encoding="utf-8"))["zones"]}
+    zone_ids |= _small_zone_ids(out_dir)
     listed = set(index["zones"])
     for zid in sorted(listed - zone_ids):
         failures.append(f"구역 id 가 zones.json 에 없음: {zid}")
@@ -1293,8 +1329,7 @@ def main(argv: Sequence[str] | None = None) -> int:
 
     from pipeline import molit
 
-    zones_geojson = json.loads((args.out / GEOJSON_NAME).read_text(encoding="utf-8"))
-    zones_meta = json.loads((args.out / ZONES_NAME).read_text(encoding="utf-8"))["zones"]
+    zones_geojson, zones_meta = load_zone_sources(args.out)
     rows = read_cache(args.cache, years, cggs)
     molit_input = molit.build_input(molit.CACHE_DIR, rows)
     outputs, report = build_document(

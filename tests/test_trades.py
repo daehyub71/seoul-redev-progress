@@ -993,3 +993,79 @@ def test_trades_fast_check_flags_missing_file_when_trades_in_period(tmp_path: Pa
     (tmp_path / "trades" / "zA.json").unlink()
 
     assert any("zA" in line for line in _check_fast(tmp_path))
+
+
+# ---------------------------------------------------------------- 소규모 정비 구역(small_zones.*)
+
+
+def _write_zone_sources(folder: Path, with_small: bool) -> None:
+    """data/ 모양의 구역 파일(도형은 자리표시)을 임시 폴더에 쓴다."""
+
+    def feature(zid: str) -> dict[str, Any]:
+        return {"type": "Feature", "properties": {"id": zid}, "geometry": None}
+
+    (folder / "zones.geojson").write_text(
+        json.dumps({"type": "FeatureCollection", "features": [feature("zA")]}), encoding="utf-8"
+    )
+    (folder / "zones.json").write_text(
+        json.dumps({"zones": [{"id": "zA", "sgg": "양천구", "lot_text": "신정동 1012-22"}]}), encoding="utf-8"
+    )
+    if with_small:
+        (folder / "small_zones.geojson").write_text(
+            json.dumps({"type": "FeatureCollection", "features": [feature("s1")]}), encoding="utf-8"
+        )
+        (folder / "small_zones.json").write_text(
+            json.dumps({"zones": [{"id": "s1", "kind": "small", "sgg": "마포구"}]}), encoding="utf-8"
+        )
+
+
+def test_trades_load_zone_sources_adds_small_features_and_meta(tmp_path: Path) -> None:
+    from pipeline.trades import load_zone_sources
+
+    _write_zone_sources(tmp_path, with_small=True)
+
+    geo, meta = load_zone_sources(tmp_path)
+
+    assert [f["properties"]["id"] for f in geo["features"]] == ["zA", "s1"]
+    assert [m["id"] for m in meta] == ["zA", "s1"]
+    assert meta[1]["kind"] == "small"
+
+
+def test_trades_load_zone_sources_without_small_files(tmp_path: Path) -> None:
+    from pipeline.trades import load_zone_sources
+
+    _write_zone_sources(tmp_path, with_small=False)
+
+    geo, meta = load_zone_sources(tmp_path)
+
+    assert [f["properties"]["id"] for f in geo["features"]] == ["zA"]
+    assert [m["id"] for m in meta] == ["zA"]
+
+
+def _outputs_with_small_zone() -> dict[str, str]:
+    """구역 zA 출력에 같은 거래를 가진 소규모 구역 sA 를 더한 출력(색인 · 구역 파일)."""
+    outputs = _valid_outputs()
+    index = json.loads(outputs["trades_index.json"])
+    index["zones"]["sA"] = index["zones"]["zA"]
+    zone = json.loads(outputs["trades/zA.json"])
+    zone["zone_id"] = "sA"
+    outputs["trades_index.json"] = json.dumps(index, ensure_ascii=False) + "\n"
+    outputs["trades/sA.json"] = json.dumps(zone, ensure_ascii=False) + "\n"
+    return outputs
+
+
+def test_trades_fast_check_accepts_small_zone_id_in_small_file(tmp_path: Path) -> None:
+    from pipeline.trades import _check_fast
+
+    _write_outputs(tmp_path, _outputs_with_small_zone(), ["zA"])
+    (tmp_path / "small_zones.json").write_text(json.dumps({"zones": [{"id": "sA"}]}), encoding="utf-8")
+
+    assert _check_fast(tmp_path) == []
+
+
+def test_trades_fast_check_flags_small_zone_id_missing_from_both(tmp_path: Path) -> None:
+    from pipeline.trades import _check_fast
+
+    _write_outputs(tmp_path, _outputs_with_small_zone(), ["zA"])
+
+    assert any("sA" in line and "zones.json" in line for line in _check_fast(tmp_path))

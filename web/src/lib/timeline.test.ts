@@ -9,7 +9,7 @@ function zone(kind: Kind, stage: Stage, over: Partial<Zone> = {}): Zone {
     geo: "boundary", hasBoundary: true, bizType: null, lot: null, road: null,
     households: null, householdsSale: null, householdsRental: null, existingHouseholds: null,
     dates: {}, update: null, newZone: null, trades: null, nearSubway: null, nearRail: null,
-    nearRailLine: null, onbidInside: 0, onbid500m: 0, ...over,
+    nearRailLine: null, onbidInside: 0, onbid500m: 0, smallType: null, ...over,
   };
 }
 
@@ -20,9 +20,9 @@ describe("timelineSteps — 종류별 단계 순서", () => {
       "구역 지정", "추진위 승인", "조합 설립", "건축 심의", "사업시행인가", "관리처분인가", "착공", "준공",
     ]);
   });
-  it("신통기획은 후보지 선정 · 계획 수립을 앞에 붙인다", () => {
-    const labels = timelineSteps(zone("sintong", "planning")).map((s) => s.label);
-    expect(labels.slice(0, 3)).toEqual(["후보지 선정", "계획 수립", "구역 지정"]);
+  it("신통기획은 후보지 선정 · 기획 완료를 앞에 붙인다 (SPEC §1.2 ⓐ → ⓑ)", () => {
+    const labels = timelineSteps(zone("sintong", "planned")).map((s) => s.label);
+    expect(labels.slice(0, 3)).toEqual(["후보지 선정", "기획 완료", "구역 지정"]);
     expect(labels).toHaveLength(10);
   });
   it("모아타운은 대상지 선정 · 관리계획 고시 · 조합 · 사업시행 · 착공", () => {
@@ -56,6 +56,15 @@ describe("timelineSteps — 완료 · 현재 · 날짜", () => {
 });
 
 describe("effectiveStage · 확인된 변경", () => {
+  it("신통 기획 완료(planned)는 후보지 선정(selected) 뒤 단계", () => {
+    const z = zone("sintong", "selected", {
+      update: { stage: "planned", date: "2026-10-02", sourceUrl: "https://example.test/m", checkedOn: "2026-12-05" },
+    });
+    expect(effectiveStage(z)).toBe("planned");
+    const labels = timelineSteps(z).map((s) => s.label);
+    expect(labels.slice(0, 2)).toEqual(["후보지 선정", "기획 완료"]);
+    expect(timelineSteps(z).find((s) => s.current)?.label).toBe("기획 완료");
+  });
   it("확인된 단계 변경이 있으면 그 단계가 현재", () => {
     const z = zone("sintong", "selected", {
       update: { stage: "designated", date: "2026-11-19", sourceUrl: "https://example.test/a", checkedOn: "2026-12-04" },
@@ -94,5 +103,20 @@ describe("designationDate — 구역 지정 날짜 (zone_first 우선)", () => {
   it("타임라인의 구역 지정 칸도 같은 날짜를 쓴다", () => {
     const z = zone("redev", "designated", { dates: { designated: "2026-01-02", zone_first: "2025-04-03" } });
     expect(timelineSteps(z).find((s) => s.stage === "designated")?.date).toBe("2025-04-03");
+  });
+});
+
+describe("timelineSteps — 소규모 정비 (F32)", () => {
+  it("추진 중 → 조합 설립 → 건축 심의 → 사업시행인가 → 착공, 날짜 없음", () => {
+    const steps = timelineSteps(zone("small", "design_review"));
+    expect(steps.map((s) => s.label)).toEqual(["추진 중", "조합 설립", "건축 심의", "사업시행인가", "착공"]);
+    expect(steps.every((s) => s.date === null)).toBe(true);
+    expect(steps.find((s) => s.current)?.label).toBe("건축 심의");
+  });
+
+  it("추진 중 단계는 맨 앞 칸이 현재 단계", () => {
+    const steps = timelineSteps(zone("small", "prep"));
+    expect(steps[0]).toMatchObject({ label: "추진 중", current: true, done: true });
+    expect(steps[1].done).toBe(false);
   });
 });

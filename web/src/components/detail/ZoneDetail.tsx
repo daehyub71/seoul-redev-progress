@@ -3,7 +3,7 @@
 import { useRouter } from "next/navigation";
 import { useState } from "react";
 
-import { GROUP_COLOR, KIND_LABEL, STAGE_LABEL, stageGroup } from "@/lib/format";
+import { GROUP_COLOR, KIND_LABEL, newZoneBasisTag, SMALL_TYPE_LABEL, STAGE_LABEL, stageGroup } from "@/lib/format";
 import { addId, compareHref, readStoredIds, writeStoredIds } from "@/lib/compare";
 import { effectiveStage } from "@/lib/timeline";
 import type { Item, Zone } from "@/lib/types";
@@ -54,6 +54,10 @@ export default function ZoneDetail({ zone, items, officialAsOf, tradesAsOf, onCl
     router.push(compareHref(next));
   }
 
+  // 소규모 정비는 세부 유형 이름으로 적고, 비교 담기 단추는 없다 (F32)
+  const isSmall = zone.kind === "small";
+  const kindText = zone.smallType ? SMALL_TYPE_LABEL[zone.smallType] : KIND_LABEL[zone.kind];
+
   const tabClass = (key: Tab) =>
     tab === key
       ? "flex-1 h-11 border-0 border-b-2 border-[#1F5BD6] bg-white text-[15px] font-bold text-[#1F5BD6] cursor-pointer"
@@ -68,7 +72,7 @@ export default function ZoneDetail({ zone, items, officialAsOf, tradesAsOf, onCl
               {STAGE_LABEL[stage]}
             </span>
             <span className="text-xs text-[#5A6170]">
-              {[KIND_LABEL[zone.kind], zone.bizType, zone.sgg].filter(Boolean).join(" · ")}
+              {[kindText, zone.bizType, zone.sgg].filter(Boolean).join(" · ")}
             </span>
           </span>
           <button
@@ -97,13 +101,15 @@ export default function ZoneDetail({ zone, items, officialAsOf, tradesAsOf, onCl
         </div>
 
         <div className="mt-1 flex flex-wrap items-center gap-2">
-          <button
-            type="button"
-            onClick={addToCompare}
-            className="h-9 rounded-lg border border-[#1F5BD6] px-3.5 text-[13px] font-bold text-[#1F5BD6] hover:bg-[#EAF1FF]"
-          >
-            + 비교에 담기
-          </button>
+          {isSmall ? null : (
+            <button
+              type="button"
+              onClick={addToCompare}
+              className="h-9 rounded-lg border border-[#1F5BD6] px-3.5 text-[13px] font-bold text-[#1F5BD6] hover:bg-[#EAF1FF]"
+            >
+              + 비교에 담기
+            </button>
+          )}
           <span className="text-xs text-[#5A6170]">
             공식 자료 {officialAsOf} · 실거래 {tradesAsOf}까지
           </span>
@@ -111,7 +117,11 @@ export default function ZoneDetail({ zone, items, officialAsOf, tradesAsOf, onCl
 
         {zone.newZone ? (
           <p className="m-0 rounded-lg bg-[#FFF3D6] px-3 py-2 text-[13px] leading-relaxed text-[#8A5A00]">
-            공식 자료 뒤 새로 지정 — {zone.newZone.notice}{" "}
+            {/* 신통 후보지는 지정 고시가 아니라 선정위원회 결과 — 근거(보도자료 · 정보몽땅 목록)를 따로 표시 (SPEC v0.6 D30) */}
+            {newZoneBasisTag(zone) ? (
+              <b className="mb-1 block">{newZoneBasisTag(zone)?.long}</b>
+            ) : null}
+            공식 자료 뒤 새로 {zone.kind === "sintong" ? "선정 · 경계 자료 반영 전(위치는 대표 지번 점)" : "지정"} — {zone.newZone.notice}{" "}
             <a href={zone.newZone.sourceUrl} target="_blank" rel="noopener noreferrer" className="font-bold underline">
               출처
             </a>

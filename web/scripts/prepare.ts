@@ -5,7 +5,7 @@ import { existsSync } from "node:fs";
 import { cp, mkdir, readFile, readdir, writeFile } from "node:fs/promises";
 import path from "node:path";
 
-import { buildSite, type FeedItem, type LinesJson, type RawItem, type RawStation, type RawTradesIndex, type RawZone, type SectionsGeojson } from "../src/lib/prepare";
+import { buildSite, type FeedItem, type LinesJson, type RawItem, type RawStation, type RawTradesIndex, type RawZone, type SectionsGeojson, type SiteInputs } from "../src/lib/prepare";
 import type { SiteData, SourceState } from "../src/lib/types";
 
 const RAIL_BASE = "https://seoul-rail-progress.vercel.app/data/";
@@ -127,6 +127,14 @@ async function main(): Promise<void> {
   const geojson = await readDataJson<{ features: { properties: { id: string } | null; geometry: { type: string; coordinates: unknown } | null }[] }>("zones.geojson");
   const items = await readDataJson<{ items: RawItem[] }>("items.json");
   const subway = await readDataJson<{ features: never[] }>("subway.geojson");
+  // 소규모 정비 (F32): 파일이 없으면 빈 목록 — 빌드는 실패하지 않는다
+  const smallZones = existsSync(path.join(DATA_DIR, "small_zones.json"))
+    ? (await readDataJson<{ zones: RawZone[] }>("small_zones.json")).zones
+    : [];
+  const smallGeojson = existsSync(path.join(DATA_DIR, "small_zones.geojson"))
+    ? await readDataJson<SiteInputs["geojson"]>("small_zones.geojson")
+    : null;
+  if (smallZones.length === 0) console.warn("안내: data/small_zones.json 이 없어 소규모 정비는 0곳으로 빌드한다");
   const tradesIndex: RawTradesIndex | null = existsSync(path.join(DATA_DIR, "trades_index.json"))
     ? await readDataJson<RawTradesIndex>("trades_index.json")
     : null;
@@ -142,6 +150,8 @@ async function main(): Promise<void> {
     builtAt: new Date().toISOString(),
     zones,
     geojson,
+    smallZones,
+    smallGeojson,
     tradesIndex,
     items,
     subway,
@@ -151,6 +161,7 @@ async function main(): Promise<void> {
   });
 
   await copyAsIs(["zones.geojson", "subway.geojson", "schools.json", "metro.json"]);
+  if (smallGeojson !== null) await copyAsIs(["small_zones.geojson"]);
   const tradeFiles = await copyTrades();
 
   const json = JSON.stringify(site);
@@ -159,7 +170,7 @@ async function main(): Promise<void> {
   const mb = (Buffer.byteLength(json, "utf8") / 1024 / 1024).toFixed(2);
   const withRail = site.zones.filter((z) => z.nearRail !== null).length;
   console.log(
-    `site.json: 구역 ${site.zones.length} · 소식 ${site.items.length} · 역 ${site.railStations?.length ?? "없음"} · 노선 구간 ${site.railLines?.length ?? "없음"} · 공매 ${site.onbid?.length ?? "없음"} · 실거래 파일 ${tradeFiles} · 근처 철도 ${withRail} · ${mb} MB`,
+    `site.json: 구역 ${site.zones.length} · 소규모 ${site.small.length} · 소식 ${site.items.length} · 역 ${site.railStations?.length ?? "없음"} · 노선 구간 ${site.railLines?.length ?? "없음"} · 공매 ${site.onbid?.length ?? "없음"} · 실거래 파일 ${tradeFiles} · 근처 철도 ${withRail} · ${mb} MB`,
   );
   console.log(`sources: rail ${site.sources.rail.ok ? "ok" : `실패(${site.sources.rail.note})`} · onbid ${site.sources.onbid.ok ? "ok" : `실패(${site.sources.onbid.note})`}`);
 }

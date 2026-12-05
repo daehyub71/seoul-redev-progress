@@ -2,7 +2,7 @@
 // 지도판 (첫 화면) — 걸러 보기 칩 · 구역 목록 · 지도 · 구역 상세. 걸러 보기 상태는 주소창 쿼리가 쥔다.
 import type L from "leaflet";
 import dynamic from "next/dynamic";
-import { useCallback, useMemo, useState, useSyncExternalStore } from "react";
+import { useCallback, useEffect, useMemo, useState, useSyncExternalStore } from "react";
 
 import ZoneDetail from "@/components/detail/ZoneDetail";
 import TopBar from "@/components/TopBar";
@@ -11,7 +11,7 @@ import MapOverlays from "@/components/map/MapOverlays";
 import MobileSheet, { type SheetLevel } from "@/components/map/MobileSheet";
 import ZoneList from "@/components/map/ZoneList";
 import type { BaseKey, MapView } from "@/components/map/constants";
-import { type MapFilter, applyMapFilter, parseMapQuery, sortZones, toMapQuery } from "@/lib/filter";
+import { type MapFilter, applyMapFilter, applySmallFilter, parseMapQuery, sortZones, toMapQuery } from "@/lib/filter";
 import { useSite } from "@/lib/useSite";
 import type { Zone } from "@/lib/types";
 
@@ -70,16 +70,33 @@ export default function MapPage() {
   }, []);
 
   const zones = site?.zones ?? NO_ZONES;
+  const small = site?.small ?? NO_ZONES;
   const passing = useMemo(() => applyMapFilter(zones, filter), [zones, filter]);
   const inScreen = useMemo(
     () => (view === null ? passing : passing.filter((z) => inView(z.center.lat, z.center.lng, view.bounds))),
     [passing, view],
   );
   const listed = useMemo(() => sortZones(inScreen, filter.sort), [inScreen, filter.sort]);
-  const selected = useMemo(
-    () => (filter.zone === null ? null : (zones.find((z) => z.id === filter.zone) ?? null)),
-    [zones, filter.zone],
+  // 소규모 정비 구역 (F32) — 레이어가 꺼져 있으면 지도에 그리지 않고, 고른 구역이면 상세를 위해 찾아 둔다
+  const selectedSmall = useMemo(
+    () => (filter.zone === null ? null : (small.find((z) => z.id === filter.zone) ?? null)),
+    [small, filter.zone],
   );
+  const selected = useMemo(
+    () => (filter.zone === null ? null : (zones.find((z) => z.id === filter.zone) ?? selectedSmall)),
+    [zones, selectedSmall, filter.zone],
+  );
+  const smallShown = useMemo(() => {
+    if (!filter.layers.includes("small")) return NO_ZONES;
+    const list = applySmallFilter(small, filter);
+    return selectedSmall === null || list.includes(selectedSmall) ? list : [...list, selectedSmall];
+  }, [small, filter, selectedSmall]);
+
+  // 소규모 구역을 주소창으로 열면 레이어를 켜서 그 구역에 맞춘다
+  const selectedIsSmall = selectedSmall !== null;
+  useEffect(() => {
+    if (selectedIsSmall && !filter.layers.includes("small")) update({ layers: [...filter.layers, "small"] });
+  }, [selectedIsSmall, filter.layers, update]);
 
   const selectZone = useCallback(
     (id: string) => {
@@ -170,6 +187,7 @@ export default function MapPage() {
           {site ? (
             <MapCanvas
               zones={passing}
+              small={smallShown}
               site={site}
               selectedId={filter.zone}
               layers={filter.layers}

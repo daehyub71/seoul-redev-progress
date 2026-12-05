@@ -1,8 +1,11 @@
-// 화면용 자료 계약 — SPEC v0.4 F11 · F12 · F15~F17 · F25~F30, DESIGN v1.0.
+// 화면용 자료 계약 — SPEC v0.6 F32(소규모 정비) · v0.4 F11 · F12 · F15~F17 · F25~F30, DESIGN v1.0.
 // 이 파일은 주 세션이 고정한다. 바꿀 때는 주 세션과 맞추고 테스트와 함께 바꾼다.
 
-export type Kind = "redev" | "rebuild" | "sintong" | "moatown";
+export type Kind = "redev" | "rebuild" | "sintong" | "moatown" | "small";
+/** 소규모 정비 세부 유형 (F32, kind === "small" 일 때만) — 가로주택 · 자율주택 · 소규모재건축 · 소규모재개발 */
+export type SmallType = "garo" | "jayul" | "small_rebuild" | "small_redev";
 export type Stage =
+  | "prep" // 소규모 「추진 중」(조합설립 추진 · 연번부여 · 주민합의체 구성) — 묶음 0
   | "planned" | "planning" | "proposed" | "selected" | "notified"
   | "designated" | "committee"
   | "association" | "design_review" | "project"
@@ -26,7 +29,8 @@ export interface TradeSummary {
 /** 공식 자료 뒤 1차 출처로 확인된 단계 변경 (zones.json update) */
 export interface StageUpdate { stage: Stage; date: string; sourceUrl: string; checkedOn: string }
 /** 공식 자료 뒤 결정고시로 새로 생긴 구역 (zones.json new_zone) */
-export interface NewZone { notice: string; sourceUrl: string; checkedOn: string }
+/** basis: release = 고시 · 서울시 보도자료(날짜 있음), list = 정비사업 정보몽땅 목록에만 있음(선정일 미확인 · 확인 필요) — SPEC v0.6 D30 */
+export interface NewZone { notice: string; sourceUrl: string; checkedOn: string; basis: "release" | "list" }
 
 export interface Near { name: string; line: string; distM: number }
 export interface NearRail extends Near { tier: Tier }
@@ -36,6 +40,7 @@ export interface Zone {
   name: string;
   sgg: string;
   kind: Kind;
+  smallType: SmallType | null; // kind === "small" 일 때만 값
   stage: Stage;
   center: LatLng;
   geo: string; // boundary · building · ... (zones.json geo)
@@ -89,7 +94,8 @@ export interface SiteData {
   officialAsOf: string; // zones.json official_as_of
   tradesAsOf: string; // trades_index.json as_of
   sources: { rail: SourceState; onbid: SourceState };
-  zones: Zone[];
+  zones: Zone[]; // 큰 구역 (재개발 · 재건축 · 신통 · 모아타운) — 소규모는 넣지 않는다
+  small: Zone[]; // 소규모 정비 (F32, data/small_zones.json — 없으면 []). 소식 · 노선도 · 비교 · 구역 수에는 쓰지 않는다
   items: Item[];
   railLines: RailLine[] | null;
   railStations: RailStation[] | null;

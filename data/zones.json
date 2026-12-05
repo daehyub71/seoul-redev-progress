@@ -1,7 +1,7 @@
 {
  "boundary_created_max": "2026-09-04",
  "boundary_version": "532_UQ120_도시계획사업(서울플랜+)_202609.zip",
- "count": 727,
+ "count": 764,
  "geocoder_month": "2026-10",
  "official_as_of": "2026-06-30",
  "zones": [
@@ -60,7 +60,13 @@
    "sintong": [],
    "source": "boundary",
    "stage": "selected",
-   "update": null
+   "update": {
+    "checked_on": "2026-12-05",
+    "date": "2026-10-02",
+    "record_id": "2026-12-05-09",
+    "source_url": "https://news.seoul.go.kr/citybuild/archives/542298",
+    "stage": "planned"
+   }
   },
   {
    "center": {
@@ -77,7 +83,13 @@
    "sintong": [],
    "source": "boundary",
    "stage": "selected",
-   "update": null
+   "update": {
+    "checked_on": "2026-12-05",
+    "date": "2026-10-22",
+    "record_id": "2026-12-05-10",
+    "source_url": "https://www.seoul.go.kr/news/news_report.do?nttNo=468636",
+    "stage": "planned"
+   }
   },
   {
    "center": {
@@ -3742,6 +3754,462 @@
    "update": null
   },
   {
+   "biz_type": "신속통합기획 주택재개발 후보지",
+   "boundary_stage": null,
+   "center": {
+    "lat": 37.574832,
+    "lng": 126.962996
+   },
+   "dates": {
+    "selected": "2025-11-03"
+   },
+   "existing_households": null,
+   "geo": "building",
+   "households": null,
+   "households_rental": null,
+   "households_sale": null,
+   "id": "n2025-s5-02",
+   "kind": "sintong",
+   "linked": [],
+   "lot_text": "행촌동210-2",
+   "match": null,
+   "name": "행촌동 210-2 일대",
+   "new_zone": {
+    "basis": "release",
+    "checked_on": "2026-12-05",
+    "notice": "신속통합기획 주택재개발 후보지 선정 (2025년 제5차 선정위원회)",
+    "source_url": "https://www.seoul.go.kr/news/news_report.do?nttNo=445987"
+   },
+   "pid": null,
+   "promo": false,
+   "public": false,
+   "road_text": null,
+   "sgg": "종로구",
+   "sintong": [],
+   "source": "new",
+   "stage": "selected",
+   "stage_gap": false,
+   "update": null
+  },
+  {
+   "biz_type": "신속통합기획 주택재개발 후보지",
+   "boundary_stage": null,
+   "center": {
+    "lat": 37.550713,
+    "lng": 126.906435
+   },
+   "dates": {
+    "selected": "2025-11-03"
+   },
+   "existing_households": null,
+   "geo": "building",
+   "households": null,
+   "households_rental": null,
+   "households_sale": null,
+   "id": "n2025-s5-03",
+   "kind": "sintong",
+   "linked": [],
+   "lot_text": "합정동444-12",
+   "match": null,
+   "name": "합정동 444-12 일대",
+   "new_zone": {
+    "basis": "release",
+    "checked_on": "2026-12-05",
+    "notice": "신속통합기획 주택재개발 후보지 선정 (2025년 제5차 선정위원회)",
+    "source_url": "https://www.seoul.go.kr/news/news_report.do?nttNo=445987"
+   },
+   "pid": null,
+   "promo": false,
+   "public": false,
+   "road_text": null,
+   "sgg": "마포구",
+   "sintong": [],
+   "source": "new",
+   "stage": "selected",
+   "stage_gap": false,
+   "update": null
+  },
+  {
+   "biz_type": "신속통합기획 주택재개발 후보지",
+   "boundary_stage": null,
+   "center": {
+    "lat": 37.538696,
+    "lng": 126.99167
+   },
+   "dates": {
+    "selected": "2025-11-03"
+   },
+   "existing_households": null,
+   "geo": "building",
+   "households": null,
+   "households_rental": null,
+   "households_sale": null,
+   "id": "n2025-s5-04",
+   "kind": "sintong",
+   "linked": [],
+   "lot_text": "이태원동214-37",
+   "match": null,
+   "name": "이태원동 214-37 일대",
+   "new_zone": {
+    "basis": "release",
+    "checked_on": "2026-12-05",
+    "notice": "신속통합기획 주택재개발 후보지 선정 (2025년 제5차 선정위원회)",
+    "source_url": "https://www.seoul.go.kr/news/news_report.do?nttNo=445987"
+   },
+   "pid": null,
+   "promo": false,
+   "public": false,
+   "road_text": null,
+   "sgg": "용산구",
+   "sintong": [],
+   "source": "new",
+   "stage": "selected",
+   "stage_gap": false,
+   "update": null
+  },
+  {
+   "biz_type": "신속통합기획 주택재개발 후보지",
+   "boundary_stage": null,
+   "center": {
+    "lat": 37.546253,
+    "lng": 126.984443
+   },
+   "dates": {
+    "selected": "2025-11-03"
+   },
+   "existing_households": null,
+   "geo": "building",
+   "households": null,
+   "households_rental": null,
+   "households_sale": null,
+   "id": "n2025-s5-05",
+   "kind": "sintong",
+   "linked": [],
+   "lot_text": "용산동2가1-597",
+   "match": null,
+   "name": "용산동2가 1-597 일대",
+   "new_zone": {
+    "basis": "release",
+    "checked_on": "2026-12-05",
+    "notice": "신속통합기획 주택재개발 후보지 선정 (2025년 제5차 선정위원회)",
+    "source_url": "https://www.seoul.go.kr/news/news_report.do?nttNo=445987"
+   },
+   "pid": null,
+   "promo": false,
+   "public": false,
+   "road_text": null,
+   "sgg": "용산구",
+   "sintong": [],
+   "source": "new",
+   "stage": "selected",
+   "stage_gap": false,
+   "update": null
+  },
+  {
+   "biz_type": "신속통합기획 주택재개발 후보지",
+   "boundary_stage": null,
+   "center": {
+    "lat": 37.603123,
+    "lng": 126.934101
+   },
+   "dates": {
+    "selected": "2025-11-03"
+   },
+   "existing_households": null,
+   "geo": "building",
+   "households": null,
+   "households_rental": null,
+   "households_sale": null,
+   "id": "n2025-s5-06",
+   "kind": "sintong",
+   "linked": [],
+   "lot_text": "녹번동35-78",
+   "match": null,
+   "name": "녹번동 35-78 일대",
+   "new_zone": {
+    "basis": "release",
+    "checked_on": "2026-12-05",
+    "notice": "신속통합기획 주택재개발 후보지 선정 (2025년 제5차 선정위원회)",
+    "source_url": "https://www.seoul.go.kr/news/news_report.do?nttNo=445987"
+   },
+   "pid": null,
+   "promo": false,
+   "public": false,
+   "road_text": null,
+   "sgg": "은평구",
+   "sintong": [],
+   "source": "new",
+   "stage": "selected",
+   "stage_gap": false,
+   "update": null
+  },
+  {
+   "biz_type": "신속통합기획 주택재개발 후보지",
+   "boundary_stage": null,
+   "center": {
+    "lat": 37.488124,
+    "lng": 126.886085
+   },
+   "dates": {
+    "selected": "2025-11-03"
+   },
+   "existing_households": null,
+   "geo": "building",
+   "households": null,
+   "households_rental": null,
+   "households_sale": null,
+   "id": "n2025-s5-07",
+   "kind": "sintong",
+   "linked": [],
+   "lot_text": "구로동739-7",
+   "match": null,
+   "name": "구로동 739-7 일대",
+   "new_zone": {
+    "basis": "release",
+    "checked_on": "2026-12-05",
+    "notice": "신속통합기획 주택재개발 후보지 선정 (2025년 제5차 선정위원회)",
+    "source_url": "https://www.seoul.go.kr/news/news_report.do?nttNo=445987"
+   },
+   "pid": null,
+   "promo": false,
+   "public": false,
+   "road_text": null,
+   "sgg": "구로구",
+   "sintong": [],
+   "source": "new",
+   "stage": "selected",
+   "stage_gap": false,
+   "update": null
+  },
+  {
+   "biz_type": "신속통합기획 주택재개발 후보지",
+   "boundary_stage": null,
+   "center": {
+    "lat": 37.511215,
+    "lng": 126.920282
+   },
+   "dates": {
+    "selected": "2025-12-16"
+   },
+   "existing_households": null,
+   "geo": "building",
+   "households": null,
+   "households_rental": null,
+   "households_sale": null,
+   "id": "n2025-s6-03",
+   "kind": "sintong",
+   "linked": [],
+   "lot_text": "신길동90-31",
+   "match": null,
+   "name": "신길동 90-31 일대",
+   "new_zone": {
+    "basis": "release",
+    "checked_on": "2026-12-05",
+    "notice": "신속통합기획 주택재개발 후보지 선정 (2025년 제6차 선정위원회)",
+    "source_url": "https://www.seoul.go.kr/news/news_report.do?nttNo=448762"
+   },
+   "pid": null,
+   "promo": false,
+   "public": false,
+   "road_text": null,
+   "sgg": "영등포구",
+   "sintong": [],
+   "source": "new",
+   "stage": "selected",
+   "stage_gap": false,
+   "update": null
+  },
+  {
+   "biz_type": "신속통합기획 주택재개발 후보지",
+   "boundary_stage": null,
+   "center": {
+    "lat": 37.602215,
+    "lng": 127.018579
+   },
+   "dates": {
+    "selected": "2025-12-16"
+   },
+   "existing_households": null,
+   "geo": "building",
+   "households": null,
+   "households_rental": null,
+   "households_sale": null,
+   "id": "n2025-s6-04",
+   "kind": "sintong",
+   "linked": [],
+   "lot_text": "정릉동16-179",
+   "match": null,
+   "name": "정릉동 16-179 일대",
+   "new_zone": {
+    "basis": "release",
+    "checked_on": "2026-12-05",
+    "notice": "신속통합기획 주택재개발 후보지 선정 (2025년 제6차 선정위원회)",
+    "source_url": "https://www.seoul.go.kr/news/news_report.do?nttNo=448762"
+   },
+   "pid": null,
+   "promo": false,
+   "public": false,
+   "road_text": null,
+   "sgg": "성북구",
+   "sintong": [],
+   "source": "new",
+   "stage": "selected",
+   "stage_gap": false,
+   "update": null
+  },
+  {
+   "biz_type": "신속통합기획 주택재개발 후보지",
+   "boundary_stage": null,
+   "center": {
+    "lat": 37.560032,
+    "lng": 127.030947
+   },
+   "dates": {
+    "selected": "2025-12-16"
+   },
+   "existing_households": null,
+   "geo": "building",
+   "households": null,
+   "households_rental": null,
+   "households_sale": null,
+   "id": "n2025-s6-05",
+   "kind": "sintong",
+   "linked": [],
+   "lot_text": "행당동300-1",
+   "match": null,
+   "name": "행당동 300-1 일대",
+   "new_zone": {
+    "basis": "release",
+    "checked_on": "2026-12-05",
+    "notice": "신속통합기획 주택재개발 후보지 선정 (2025년 제6차 선정위원회)",
+    "source_url": "https://www.seoul.go.kr/news/news_report.do?nttNo=448762"
+   },
+   "pid": null,
+   "promo": false,
+   "public": false,
+   "road_text": null,
+   "sgg": "성동구",
+   "sintong": [],
+   "source": "new",
+   "stage": "selected",
+   "stage_gap": false,
+   "update": null
+  },
+  {
+   "biz_type": "신속통합기획 주택재개발 후보지",
+   "boundary_stage": null,
+   "center": {
+    "lat": 37.546144,
+    "lng": 126.938542
+   },
+   "dates": {
+    "selected": "2025-12-16"
+   },
+   "existing_households": null,
+   "geo": "building",
+   "households": null,
+   "households_rental": null,
+   "households_sale": null,
+   "id": "n2025-s6-06",
+   "kind": "sintong",
+   "linked": [],
+   "lot_text": "신수동250",
+   "match": null,
+   "name": "신수동 250 일대",
+   "new_zone": {
+    "basis": "release",
+    "checked_on": "2026-12-05",
+    "notice": "신속통합기획 주택재개발 후보지 선정 (2025년 제6차 선정위원회)",
+    "source_url": "https://www.seoul.go.kr/news/news_report.do?nttNo=448762"
+   },
+   "pid": null,
+   "promo": false,
+   "public": false,
+   "road_text": null,
+   "sgg": "마포구",
+   "sintong": [],
+   "source": "new",
+   "stage": "selected",
+   "stage_gap": false,
+   "update": null
+  },
+  {
+   "biz_type": "신속통합기획 주택재개발 후보지",
+   "boundary_stage": null,
+   "center": {
+    "lat": 37.642432,
+    "lng": 127.015638
+   },
+   "dates": {
+    "selected": "2025-12-16"
+   },
+   "existing_households": null,
+   "geo": "building",
+   "households": null,
+   "households_rental": null,
+   "households_sale": null,
+   "id": "n2025-s6-07",
+   "kind": "sintong",
+   "linked": [],
+   "lot_text": "수유동310-15",
+   "match": null,
+   "name": "수유동 310-15 일대",
+   "new_zone": {
+    "basis": "release",
+    "checked_on": "2026-12-05",
+    "notice": "신속통합기획 주택재개발 후보지 선정 (2025년 제6차 선정위원회)",
+    "source_url": "https://www.seoul.go.kr/news/news_report.do?nttNo=448762"
+   },
+   "pid": null,
+   "promo": false,
+   "public": false,
+   "road_text": null,
+   "sgg": "강북구",
+   "sintong": [],
+   "source": "new",
+   "stage": "selected",
+   "stage_gap": false,
+   "update": null
+  },
+  {
+   "biz_type": "신속통합기획 주택재개발 후보지",
+   "boundary_stage": null,
+   "center": {
+    "lat": 37.591961,
+    "lng": 126.902059
+   },
+   "dates": {
+    "selected": "2025-12-16"
+   },
+   "existing_households": null,
+   "geo": "building",
+   "households": null,
+   "households_rental": null,
+   "households_sale": null,
+   "id": "n2025-s6-08",
+   "kind": "sintong",
+   "linked": [],
+   "lot_text": "신사동300",
+   "match": null,
+   "name": "신사동 300 일대",
+   "new_zone": {
+    "basis": "release",
+    "checked_on": "2026-12-05",
+    "notice": "신속통합기획 주택재개발 후보지 선정 (2025년 제6차 선정위원회)",
+    "source_url": "https://www.seoul.go.kr/news/news_report.do?nttNo=448762"
+   },
+   "pid": null,
+   "promo": false,
+   "public": false,
+   "road_text": null,
+   "sgg": "은평구",
+   "sintong": [],
+   "source": "new",
+   "stage": "selected",
+   "stage_gap": false,
+   "update": null
+  },
+  {
    "biz_type": "도시정비형 재개발",
    "boundary_stage": null,
    "center": {
@@ -3763,6 +4231,7 @@
    "match": null,
    "name": "오목교역 역세권 활성화사업",
    "new_zone": {
+    "basis": "release",
     "checked_on": "2026-12-05",
     "notice": "서울특별시 고시 제2026-447호",
     "source_url": "https://news.seoul.go.kr/citybuild/archives/541619"
@@ -3800,6 +4269,7 @@
    "match": null,
    "name": "사가정역세권",
    "new_zone": {
+    "basis": "release",
     "checked_on": "2026-12-05",
     "notice": "서울특별시 고시 제2026-559호",
     "source_url": "https://news.seoul.go.kr/citybuild/archives/542896"
@@ -3837,6 +4307,7 @@
    "match": null,
    "name": "신금호역세권",
    "new_zone": {
+    "basis": "release",
     "checked_on": "2026-12-05",
     "notice": "서울특별시 고시 제2026-560호",
     "source_url": "https://news.seoul.go.kr/citybuild/archives/542896"
@@ -3874,6 +4345,7 @@
    "match": null,
    "name": "남영동4-1",
    "new_zone": {
+    "basis": "release",
     "checked_on": "2026-12-05",
     "notice": "서울특별시 고시 제2026-569호",
     "source_url": "https://news.seoul.go.kr/citybuild/archives/543191"
@@ -3911,6 +4383,7 @@
    "match": null,
    "name": "충무로1",
    "new_zone": {
+    "basis": "release",
     "checked_on": "2026-12-05",
     "notice": "서울특별시 고시 제2026-576호",
     "source_url": "https://news.seoul.go.kr/citybuild/archives/543191"
@@ -3948,6 +4421,7 @@
    "match": null,
    "name": "충무로2",
    "new_zone": {
+    "basis": "release",
     "checked_on": "2026-12-05",
     "notice": "서울특별시 고시 제2026-577호",
     "source_url": "https://news.seoul.go.kr/citybuild/archives/543191"
@@ -3985,6 +4459,7 @@
    "match": null,
    "name": "충무로3",
    "new_zone": {
+    "basis": "release",
     "checked_on": "2026-12-05",
     "notice": "서울특별시 고시 제2026-578호",
     "source_url": "https://news.seoul.go.kr/citybuild/archives/543191"
@@ -4022,6 +4497,7 @@
    "match": null,
    "name": "충무로4",
    "new_zone": {
+    "basis": "release",
     "checked_on": "2026-12-05",
     "notice": "서울특별시 고시 제2026-579호",
     "source_url": "https://news.seoul.go.kr/citybuild/archives/543191"
@@ -4059,6 +4535,7 @@
    "match": null,
    "name": "충무로5",
    "new_zone": {
+    "basis": "release",
     "checked_on": "2026-12-05",
     "notice": "서울특별시 고시 제2026-580호",
     "source_url": "https://news.seoul.go.kr/citybuild/archives/543191"
@@ -4096,6 +4573,7 @@
    "match": null,
    "name": "광흥창역세권",
    "new_zone": {
+    "basis": "release",
     "checked_on": "2026-12-05",
     "notice": "서울특별시 고시 제2026-590호",
     "source_url": "https://news.seoul.go.kr/citybuild/archives/543626"
@@ -4133,6 +4611,7 @@
    "match": null,
    "name": "면목역세권",
    "new_zone": {
+    "basis": "release",
     "checked_on": "2026-12-05",
     "notice": "서울특별시 고시 제2026-599호",
     "source_url": "https://news.seoul.go.kr/citybuild/archives/543800"
@@ -4170,6 +4649,7 @@
    "match": null,
    "name": "구의3동 587-58번지 일대",
    "new_zone": {
+    "basis": "release",
     "checked_on": "2026-12-05",
     "notice": "서울특별시 고시 제2026-601호",
     "source_url": "https://news.seoul.go.kr/citybuild/archives/543800"
@@ -4207,6 +4687,7 @@
    "match": null,
    "name": "불광역세권(녹번동)",
    "new_zone": {
+    "basis": "release",
     "checked_on": "2026-12-05",
     "notice": "서울특별시 고시 제2026-643호",
     "source_url": "https://news.seoul.go.kr/citybuild/archives/544265"
@@ -4244,6 +4725,7 @@
    "match": null,
    "name": "대림역세권",
    "new_zone": {
+    "basis": "release",
     "checked_on": "2026-12-05",
     "notice": "서울특별시 고시 제2026-648호",
     "source_url": "https://news.seoul.go.kr/citybuild/archives/544265"
@@ -4281,6 +4763,7 @@
    "match": null,
    "name": "반도아파트",
    "new_zone": {
+    "basis": "release",
     "checked_on": "2026-12-05",
     "notice": "서울특별시 고시 제2026-653호",
     "source_url": "https://news.seoul.go.kr/citybuild/archives/544111"
@@ -4318,6 +4801,7 @@
    "match": null,
    "name": "신금호2역세권",
    "new_zone": {
+    "basis": "release",
     "checked_on": "2026-12-05",
     "notice": "서울특별시 고시 제2026-666호",
     "source_url": "https://news.seoul.go.kr/citybuild/archives/544477"
@@ -4355,6 +4839,7 @@
    "match": null,
    "name": "망우동 509번지 일대",
    "new_zone": {
+    "basis": "release",
     "checked_on": "2026-12-05",
     "notice": "서울특별시 고시 제2026-671호",
     "source_url": "https://news.seoul.go.kr/citybuild/archives/544477"
@@ -4367,6 +4852,930 @@
    "sintong": [],
    "source": "new",
    "stage": "notified",
+   "stage_gap": false,
+   "update": null
+  },
+  {
+   "biz_type": "신속통합기획 주택재개발 후보지",
+   "boundary_stage": null,
+   "center": {
+    "lat": 37.563153,
+    "lng": 127.055546
+   },
+   "dates": {},
+   "existing_households": null,
+   "geo": "building",
+   "households": null,
+   "households_rental": null,
+   "households_sale": null,
+   "id": "n2026-l-01",
+   "kind": "sintong",
+   "linked": [],
+   "lot_text": "용답동15",
+   "match": null,
+   "name": "용답동 15 일대",
+   "new_zone": {
+    "basis": "list",
+    "checked_on": "2026-12-05",
+    "notice": "신속통합기획 주택재개발 후보지 (정비사업 정보몽땅 '26년 수시 선정 목록)",
+    "source_url": "https://cleanup.seoul.go.kr/cleanup/view/publicIntgrPlanArea.do"
+   },
+   "pid": null,
+   "promo": false,
+   "public": false,
+   "road_text": null,
+   "sgg": "성동구",
+   "sintong": [],
+   "source": "new",
+   "stage": "selected",
+   "stage_gap": false,
+   "update": null
+  },
+  {
+   "biz_type": "신속통합기획 주택재개발 후보지",
+   "boundary_stage": null,
+   "center": {
+    "lat": 37.64582,
+    "lng": 127.039639
+   },
+   "dates": {},
+   "existing_households": null,
+   "geo": "building",
+   "households": null,
+   "households_rental": null,
+   "households_sale": null,
+   "id": "n2026-l-02",
+   "kind": "sintong",
+   "linked": [],
+   "lot_text": "창동608",
+   "match": null,
+   "name": "창동 608 일대",
+   "new_zone": {
+    "basis": "list",
+    "checked_on": "2026-12-05",
+    "notice": "신속통합기획 주택재개발 후보지 (정비사업 정보몽땅 '26년 수시 선정 목록)",
+    "source_url": "https://cleanup.seoul.go.kr/cleanup/view/publicIntgrPlanArea.do"
+   },
+   "pid": null,
+   "promo": false,
+   "public": false,
+   "road_text": null,
+   "sgg": "도봉구",
+   "sintong": [],
+   "source": "new",
+   "stage": "selected",
+   "stage_gap": false,
+   "update": null
+  },
+  {
+   "biz_type": "신속통합기획 주택재개발 후보지",
+   "boundary_stage": null,
+   "center": {
+    "lat": 37.541741,
+    "lng": 126.986654
+   },
+   "dates": {},
+   "existing_households": null,
+   "geo": "building",
+   "households": null,
+   "households_rental": null,
+   "households_sale": null,
+   "id": "n2026-l-03",
+   "kind": "sintong",
+   "linked": [],
+   "lot_text": "용산동2가44-3",
+   "match": null,
+   "name": "용산동2가 44-3 일대",
+   "new_zone": {
+    "basis": "list",
+    "checked_on": "2026-12-05",
+    "notice": "신속통합기획 주택재개발 후보지 (정비사업 정보몽땅 '26년 수시 선정 목록)",
+    "source_url": "https://cleanup.seoul.go.kr/cleanup/view/publicIntgrPlanArea.do"
+   },
+   "pid": null,
+   "promo": false,
+   "public": false,
+   "road_text": null,
+   "sgg": "용산구",
+   "sintong": [],
+   "source": "new",
+   "stage": "selected",
+   "stage_gap": false,
+   "update": null
+  },
+  {
+   "biz_type": "신속통합기획 주택재개발 후보지",
+   "boundary_stage": null,
+   "center": {
+    "lat": 37.532648,
+    "lng": 126.954355
+   },
+   "dates": {},
+   "existing_households": null,
+   "geo": "building",
+   "households": null,
+   "households_rental": null,
+   "households_sale": null,
+   "id": "n2026-l-04",
+   "kind": "sintong",
+   "linked": [],
+   "lot_text": "원효로4가110-1",
+   "match": null,
+   "name": "원효로4가 110-1 일대",
+   "new_zone": {
+    "basis": "list",
+    "checked_on": "2026-12-05",
+    "notice": "신속통합기획 주택재개발 후보지 (정비사업 정보몽땅 '26년 수시 선정 목록)",
+    "source_url": "https://cleanup.seoul.go.kr/cleanup/view/publicIntgrPlanArea.do"
+   },
+   "pid": null,
+   "promo": false,
+   "public": false,
+   "road_text": null,
+   "sgg": "용산구",
+   "sintong": [],
+   "source": "new",
+   "stage": "selected",
+   "stage_gap": false,
+   "update": null
+  },
+  {
+   "biz_type": "신속통합기획 주택재개발 후보지",
+   "boundary_stage": null,
+   "center": {
+    "lat": 37.628451,
+    "lng": 127.013949
+   },
+   "dates": {},
+   "existing_households": null,
+   "geo": "building",
+   "households": null,
+   "households_rental": null,
+   "households_sale": null,
+   "id": "n2026-l-05",
+   "kind": "sintong",
+   "linked": [],
+   "lot_text": "수유동486",
+   "match": null,
+   "name": "수유동 486 일대",
+   "new_zone": {
+    "basis": "list",
+    "checked_on": "2026-12-05",
+    "notice": "신속통합기획 주택재개발 후보지 (정비사업 정보몽땅 '26년 수시 선정 목록)",
+    "source_url": "https://cleanup.seoul.go.kr/cleanup/view/publicIntgrPlanArea.do"
+   },
+   "pid": null,
+   "promo": false,
+   "public": false,
+   "road_text": null,
+   "sgg": "강북구",
+   "sintong": [],
+   "source": "new",
+   "stage": "selected",
+   "stage_gap": false,
+   "update": null
+  },
+  {
+   "biz_type": "신속통합기획 주택재개발 후보지",
+   "boundary_stage": null,
+   "center": {
+    "lat": 37.543459,
+    "lng": 127.13097
+   },
+   "dates": {},
+   "existing_households": null,
+   "geo": "building",
+   "households": null,
+   "households_rental": null,
+   "households_sale": null,
+   "id": "n2026-l-06",
+   "kind": "sintong",
+   "linked": [],
+   "lot_text": "천호동392-9",
+   "match": null,
+   "name": "천호동 392-9 일대",
+   "new_zone": {
+    "basis": "list",
+    "checked_on": "2026-12-05",
+    "notice": "신속통합기획 주택재개발 후보지 (정비사업 정보몽땅 '26년 수시 선정 목록)",
+    "source_url": "https://cleanup.seoul.go.kr/cleanup/view/publicIntgrPlanArea.do"
+   },
+   "pid": null,
+   "promo": false,
+   "public": false,
+   "road_text": null,
+   "sgg": "강동구",
+   "sintong": [],
+   "source": "new",
+   "stage": "selected",
+   "stage_gap": false,
+   "update": null
+  },
+  {
+   "biz_type": "신속통합기획 주택재개발 후보지",
+   "boundary_stage": null,
+   "center": {
+    "lat": 37.489672,
+    "lng": 126.980465
+   },
+   "dates": {},
+   "existing_households": null,
+   "geo": "building",
+   "households": null,
+   "households_rental": null,
+   "households_sale": null,
+   "id": "n2026-l-07",
+   "kind": "sintong",
+   "linked": [],
+   "lot_text": "사당동77-24",
+   "match": null,
+   "name": "사당동 77-24 일대",
+   "new_zone": {
+    "basis": "list",
+    "checked_on": "2026-12-05",
+    "notice": "신속통합기획 주택재개발 후보지 (정비사업 정보몽땅 '26년 수시 선정 목록)",
+    "source_url": "https://cleanup.seoul.go.kr/cleanup/view/publicIntgrPlanArea.do"
+   },
+   "pid": null,
+   "promo": false,
+   "public": false,
+   "road_text": null,
+   "sgg": "동작구",
+   "sintong": [],
+   "source": "new",
+   "stage": "selected",
+   "stage_gap": false,
+   "update": null
+  },
+  {
+   "biz_type": "신속통합기획 주택재개발 후보지",
+   "boundary_stage": null,
+   "center": {
+    "lat": 37.511361,
+    "lng": 126.947789
+   },
+   "dates": {},
+   "existing_households": null,
+   "geo": "building",
+   "households": null,
+   "households_rental": null,
+   "households_sale": null,
+   "id": "n2026-l-08",
+   "kind": "sintong",
+   "linked": [],
+   "lot_text": "노량진동205-269",
+   "match": null,
+   "name": "노량진동 205-269 일대",
+   "new_zone": {
+    "basis": "list",
+    "checked_on": "2026-12-05",
+    "notice": "신속통합기획 주택재개발 후보지 (정비사업 정보몽땅 '26년 수시 선정 목록)",
+    "source_url": "https://cleanup.seoul.go.kr/cleanup/view/publicIntgrPlanArea.do"
+   },
+   "pid": null,
+   "promo": false,
+   "public": false,
+   "road_text": null,
+   "sgg": "동작구",
+   "sintong": [],
+   "source": "new",
+   "stage": "selected",
+   "stage_gap": false,
+   "update": null
+  },
+  {
+   "biz_type": "신속통합기획 주택재개발 후보지",
+   "boundary_stage": null,
+   "center": {
+    "lat": 37.49142,
+    "lng": 126.880399
+   },
+   "dates": {},
+   "existing_households": null,
+   "geo": "building",
+   "households": null,
+   "households_rental": null,
+   "households_sale": null,
+   "id": "n2026-l-09",
+   "kind": "sintong",
+   "linked": [],
+   "lot_text": "구로동400",
+   "match": null,
+   "name": "구로동 400 일대",
+   "new_zone": {
+    "basis": "list",
+    "checked_on": "2026-12-05",
+    "notice": "신속통합기획 주택재개발 후보지 (정비사업 정보몽땅 '26년 수시 선정 목록)",
+    "source_url": "https://cleanup.seoul.go.kr/cleanup/view/publicIntgrPlanArea.do"
+   },
+   "pid": null,
+   "promo": false,
+   "public": false,
+   "road_text": null,
+   "sgg": "구로구",
+   "sintong": [],
+   "source": "new",
+   "stage": "selected",
+   "stage_gap": false,
+   "update": null
+  },
+  {
+   "biz_type": "신속통합기획 주택재개발 후보지",
+   "boundary_stage": null,
+   "center": {
+    "lat": 37.492399,
+    "lng": 126.818762
+   },
+   "dates": {},
+   "existing_households": null,
+   "geo": "building",
+   "households": null,
+   "households_rental": null,
+   "households_sale": null,
+   "id": "n2026-l-10",
+   "kind": "sintong",
+   "linked": [],
+   "lot_text": "온수동62",
+   "match": null,
+   "name": "온수동 62 일대",
+   "new_zone": {
+    "basis": "list",
+    "checked_on": "2026-12-05",
+    "notice": "신속통합기획 주택재개발 후보지 (정비사업 정보몽땅 '26년 수시 선정 목록)",
+    "source_url": "https://cleanup.seoul.go.kr/cleanup/view/publicIntgrPlanArea.do"
+   },
+   "pid": null,
+   "promo": false,
+   "public": false,
+   "road_text": null,
+   "sgg": "구로구",
+   "sintong": [],
+   "source": "new",
+   "stage": "selected",
+   "stage_gap": false,
+   "update": null
+  },
+  {
+   "biz_type": "신속통합기획 주택재개발 후보지",
+   "boundary_stage": null,
+   "center": {
+    "lat": 37.620912,
+    "lng": 126.933542
+   },
+   "dates": {},
+   "existing_households": null,
+   "geo": "building",
+   "households": null,
+   "households_rental": null,
+   "households_sale": null,
+   "id": "n2026-l-11",
+   "kind": "sintong",
+   "linked": [],
+   "lot_text": "불광동16-111",
+   "match": null,
+   "name": "불광동 16-111 일대",
+   "new_zone": {
+    "basis": "list",
+    "checked_on": "2026-12-05",
+    "notice": "신속통합기획 주택재개발 후보지 (정비사업 정보몽땅 '26년 수시 선정 목록)",
+    "source_url": "https://cleanup.seoul.go.kr/cleanup/view/publicIntgrPlanArea.do"
+   },
+   "pid": null,
+   "promo": false,
+   "public": false,
+   "road_text": null,
+   "sgg": "은평구",
+   "sintong": [],
+   "source": "new",
+   "stage": "selected",
+   "stage_gap": false,
+   "update": null
+  },
+  {
+   "biz_type": "신속통합기획 주택재개발 후보지",
+   "boundary_stage": null,
+   "center": {
+    "lat": 37.582164,
+    "lng": 126.917172
+   },
+   "dates": {},
+   "existing_households": null,
+   "geo": "building",
+   "households": null,
+   "households_rental": null,
+   "households_sale": null,
+   "id": "n2026-l-12",
+   "kind": "sintong",
+   "linked": [],
+   "lot_text": "북가좌동3-191",
+   "match": null,
+   "name": "북가좌동 3-191 일대",
+   "new_zone": {
+    "basis": "list",
+    "checked_on": "2026-12-05",
+    "notice": "신속통합기획 주택재개발 후보지 (정비사업 정보몽땅 '26년 수시 선정 목록)",
+    "source_url": "https://cleanup.seoul.go.kr/cleanup/view/publicIntgrPlanArea.do"
+   },
+   "pid": null,
+   "promo": false,
+   "public": false,
+   "road_text": null,
+   "sgg": "서대문구",
+   "sintong": [],
+   "source": "new",
+   "stage": "selected",
+   "stage_gap": false,
+   "update": null
+  },
+  {
+   "biz_type": "신속통합기획 주택재개발 후보지",
+   "boundary_stage": null,
+   "center": {
+    "lat": 37.577719,
+    "lng": 126.933596
+   },
+   "dates": {},
+   "existing_households": null,
+   "geo": "building",
+   "households": null,
+   "households_rental": null,
+   "households_sale": null,
+   "id": "n2026-l-13",
+   "kind": "sintong",
+   "linked": [],
+   "lot_text": "연희동170-14",
+   "match": null,
+   "name": "연희동 170-14 일대",
+   "new_zone": {
+    "basis": "list",
+    "checked_on": "2026-12-05",
+    "notice": "신속통합기획 주택재개발 후보지 (정비사업 정보몽땅 '26년 수시 선정 목록)",
+    "source_url": "https://cleanup.seoul.go.kr/cleanup/view/publicIntgrPlanArea.do"
+   },
+   "pid": null,
+   "promo": false,
+   "public": false,
+   "road_text": null,
+   "sgg": "서대문구",
+   "sintong": [],
+   "source": "new",
+   "stage": "selected",
+   "stage_gap": false,
+   "update": null
+  },
+  {
+   "biz_type": "신속통합기획 주택재개발 후보지",
+   "boundary_stage": null,
+   "center": {
+    "lat": 37.500788,
+    "lng": 126.846075
+   },
+   "dates": {
+    "selected": "2026-02-23"
+   },
+   "existing_households": null,
+   "geo": "building",
+   "households": null,
+   "households_rental": null,
+   "households_sale": null,
+   "id": "n2026-s1-01",
+   "kind": "sintong",
+   "linked": [],
+   "lot_text": "개봉동66-15",
+   "match": null,
+   "name": "개봉동 66-15 일대",
+   "new_zone": {
+    "basis": "release",
+    "checked_on": "2026-12-05",
+    "notice": "신속통합기획 주택재개발 후보지 선정 (2026년 제1차 선정위원회)",
+    "source_url": "https://www.seoul.go.kr/news/news_report.do?nttNo=452868"
+   },
+   "pid": null,
+   "promo": false,
+   "public": false,
+   "road_text": null,
+   "sgg": "구로구",
+   "sintong": [],
+   "source": "new",
+   "stage": "selected",
+   "stage_gap": false,
+   "update": null
+  },
+  {
+   "biz_type": "신속통합기획 주택재개발 후보지",
+   "boundary_stage": null,
+   "center": {
+    "lat": 37.486729,
+    "lng": 126.88846
+   },
+   "dates": {
+    "selected": "2026-02-23"
+   },
+   "existing_households": null,
+   "geo": "building",
+   "households": null,
+   "households_rental": null,
+   "households_sale": null,
+   "id": "n2026-s1-02",
+   "kind": "sintong",
+   "linked": [],
+   "lot_text": "구로동792-3",
+   "match": null,
+   "name": "구로동 792-3 일대",
+   "new_zone": {
+    "basis": "release",
+    "checked_on": "2026-12-05",
+    "notice": "신속통합기획 주택재개발 후보지 선정 (2026년 제1차 선정위원회)",
+    "source_url": "https://www.seoul.go.kr/news/news_report.do?nttNo=452868"
+   },
+   "pid": null,
+   "promo": false,
+   "public": false,
+   "road_text": null,
+   "sgg": "구로구",
+   "sintong": [],
+   "source": "new",
+   "stage": "selected",
+   "stage_gap": false,
+   "update": null
+  },
+  {
+   "biz_type": "신속통합기획 주택재개발 후보지",
+   "boundary_stage": null,
+   "center": {
+    "lat": 37.569981,
+    "lng": 126.960282
+   },
+   "dates": {
+    "selected": "2026-02-23"
+   },
+   "existing_households": null,
+   "geo": "building",
+   "households": null,
+   "households_rental": null,
+   "households_sale": null,
+   "id": "n2026-s1-05",
+   "kind": "sintong",
+   "linked": [],
+   "lot_text": "옥천동123-2",
+   "match": null,
+   "name": "옥천동 123-2 일대",
+   "new_zone": {
+    "basis": "release",
+    "checked_on": "2026-12-05",
+    "notice": "신속통합기획 주택재개발 후보지 선정 (2026년 제1차 선정위원회)",
+    "source_url": "https://www.seoul.go.kr/news/news_report.do?nttNo=452868"
+   },
+   "pid": null,
+   "promo": false,
+   "public": false,
+   "road_text": null,
+   "sgg": "서대문구",
+   "sintong": [],
+   "source": "new",
+   "stage": "selected",
+   "stage_gap": false,
+   "update": null
+  },
+  {
+   "biz_type": "신속통합기획 주택재개발 후보지",
+   "boundary_stage": null,
+   "center": {
+    "lat": 37.634953,
+    "lng": 127.016449
+   },
+   "dates": {
+    "selected": "2026-04-29"
+   },
+   "existing_households": null,
+   "geo": "building",
+   "households": null,
+   "households_rental": null,
+   "households_sale": null,
+   "id": "n2026-s2-02",
+   "kind": "sintong",
+   "linked": [],
+   "lot_text": "수유동442-10",
+   "match": null,
+   "name": "수유동 442-10 일대",
+   "new_zone": {
+    "basis": "release",
+    "checked_on": "2026-12-05",
+    "notice": "신속통합기획 주택재개발 후보지 선정 (2026년 제2차 선정위원회)",
+    "source_url": "https://news.seoul.go.kr/citybuild/archives/544416"
+   },
+   "pid": null,
+   "promo": false,
+   "public": false,
+   "road_text": null,
+   "sgg": "강북구",
+   "sintong": [],
+   "source": "new",
+   "stage": "selected",
+   "stage_gap": false,
+   "update": null
+  },
+  {
+   "biz_type": "신속통합기획 주택재개발 후보지",
+   "boundary_stage": null,
+   "center": {
+    "lat": 37.511978,
+    "lng": 126.91916
+   },
+   "dates": {
+    "selected": "2026-07-29"
+   },
+   "existing_households": null,
+   "geo": "building",
+   "households": null,
+   "households_rental": null,
+   "households_sale": null,
+   "id": "n2026-s3-02",
+   "kind": "sintong",
+   "linked": [],
+   "lot_text": "신길동113-5",
+   "match": null,
+   "name": "신길동 113-5 일대",
+   "new_zone": {
+    "basis": "release",
+    "checked_on": "2026-12-05",
+    "notice": "신속통합기획 주택재개발 후보지 선정 (2026년 제3차 선정위원회)",
+    "source_url": "https://www.seoul.go.kr/news/news_report.do?nttNo=462965"
+   },
+   "pid": null,
+   "promo": false,
+   "public": false,
+   "road_text": null,
+   "sgg": "영등포구",
+   "sintong": [],
+   "source": "new",
+   "stage": "selected",
+   "stage_gap": false,
+   "update": null
+  },
+  {
+   "biz_type": "신속통합기획 주택재개발 후보지",
+   "boundary_stage": null,
+   "center": {
+    "lat": 37.615922,
+    "lng": 126.912606
+   },
+   "dates": {
+    "selected": "2026-07-29"
+   },
+   "existing_households": null,
+   "geo": "building",
+   "households": null,
+   "households_rental": null,
+   "households_sale": null,
+   "id": "n2026-s3-03",
+   "kind": "sintong",
+   "linked": [],
+   "lot_text": "갈현동510-1",
+   "match": null,
+   "name": "갈현동 510-1 일대",
+   "new_zone": {
+    "basis": "release",
+    "checked_on": "2026-12-05",
+    "notice": "신속통합기획 주택재개발 후보지 선정 (2026년 제3차 선정위원회)",
+    "source_url": "https://www.seoul.go.kr/news/news_report.do?nttNo=462965"
+   },
+   "pid": null,
+   "promo": false,
+   "public": false,
+   "road_text": null,
+   "sgg": "은평구",
+   "sintong": [],
+   "source": "new",
+   "stage": "selected",
+   "stage_gap": false,
+   "update": null
+  },
+  {
+   "biz_type": "신속통합기획 주택재개발 후보지",
+   "boundary_stage": null,
+   "center": {
+    "lat": 37.473754,
+    "lng": 126.904272
+   },
+   "dates": {
+    "selected": "2026-11-12"
+   },
+   "existing_households": null,
+   "geo": "building",
+   "households": null,
+   "households_rental": null,
+   "households_sale": null,
+   "id": "n2026-s4-01",
+   "kind": "sintong",
+   "linked": [],
+   "lot_text": "독산동992",
+   "match": null,
+   "name": "독산동 992 일대",
+   "new_zone": {
+    "basis": "release",
+    "checked_on": "2026-12-05",
+    "notice": "신속통합기획 주택재개발 후보지 선정 (2026년 제4차 선정위원회)",
+    "source_url": "https://seoulboard.seoul.go.kr/comm/getFile?srvcId=BBSTY1&upperNo=470318&fileTy=ATTACH&fileNo=2&bbsNo=158"
+   },
+   "pid": null,
+   "promo": false,
+   "public": false,
+   "road_text": null,
+   "sgg": "금천구",
+   "sintong": [],
+   "source": "new",
+   "stage": "selected",
+   "stage_gap": false,
+   "update": null
+  },
+  {
+   "biz_type": "신속통합기획 주택재개발 후보지",
+   "boundary_stage": null,
+   "center": {
+    "lat": 37.500902,
+    "lng": 126.89982
+   },
+   "dates": {
+    "selected": "2026-11-12"
+   },
+   "existing_households": null,
+   "geo": "building",
+   "households": null,
+   "households_rental": null,
+   "households_sale": null,
+   "id": "n2026-s4-02",
+   "kind": "sintong",
+   "linked": [],
+   "lot_text": "대림동680",
+   "match": null,
+   "name": "대림동 680 일대",
+   "new_zone": {
+    "basis": "release",
+    "checked_on": "2026-12-05",
+    "notice": "신속통합기획 주택재개발 후보지 선정 (2026년 제4차 선정위원회)",
+    "source_url": "https://seoulboard.seoul.go.kr/comm/getFile?srvcId=BBSTY1&upperNo=470318&fileTy=ATTACH&fileNo=2&bbsNo=158"
+   },
+   "pid": null,
+   "promo": false,
+   "public": false,
+   "road_text": null,
+   "sgg": "영등포구",
+   "sintong": [],
+   "source": "new",
+   "stage": "selected",
+   "stage_gap": false,
+   "update": null
+  },
+  {
+   "biz_type": "신속통합기획 주택재개발 후보지",
+   "boundary_stage": null,
+   "center": {
+    "lat": 37.661614,
+    "lng": 127.038621
+   },
+   "dates": {
+    "selected": "2026-11-12"
+   },
+   "existing_households": null,
+   "geo": "building",
+   "households": null,
+   "households_rental": null,
+   "households_sale": null,
+   "id": "n2026-s4-03",
+   "kind": "sintong",
+   "linked": [],
+   "lot_text": "쌍문동710",
+   "match": null,
+   "name": "쌍문동 710 일대",
+   "new_zone": {
+    "basis": "release",
+    "checked_on": "2026-12-05",
+    "notice": "신속통합기획 주택재개발 후보지 선정 (2026년 제4차 선정위원회)",
+    "source_url": "https://seoulboard.seoul.go.kr/comm/getFile?srvcId=BBSTY1&upperNo=470318&fileTy=ATTACH&fileNo=2&bbsNo=158"
+   },
+   "pid": null,
+   "promo": false,
+   "public": false,
+   "road_text": null,
+   "sgg": "도봉구",
+   "sintong": [],
+   "source": "new",
+   "stage": "selected",
+   "stage_gap": false,
+   "update": null
+  },
+  {
+   "biz_type": "신속통합기획 주택재개발 후보지",
+   "boundary_stage": null,
+   "center": {
+    "lat": 37.542037,
+    "lng": 127.135145
+   },
+   "dates": {
+    "selected": "2026-11-12"
+   },
+   "existing_households": null,
+   "geo": "building",
+   "households": null,
+   "households_rental": null,
+   "households_sale": null,
+   "id": "n2026-s4-04",
+   "kind": "sintong",
+   "linked": [],
+   "lot_text": "천호동137-1",
+   "match": null,
+   "name": "천호동 137-1 일대",
+   "new_zone": {
+    "basis": "release",
+    "checked_on": "2026-12-05",
+    "notice": "신속통합기획 주택재개발 후보지 선정 (2026년 제4차 선정위원회)",
+    "source_url": "https://seoulboard.seoul.go.kr/comm/getFile?srvcId=BBSTY1&upperNo=470318&fileTy=ATTACH&fileNo=2&bbsNo=158"
+   },
+   "pid": null,
+   "promo": false,
+   "public": false,
+   "road_text": null,
+   "sgg": "강동구",
+   "sintong": [],
+   "source": "new",
+   "stage": "selected",
+   "stage_gap": false,
+   "update": null
+  },
+  {
+   "biz_type": "신속통합기획 주택재개발 후보지",
+   "boundary_stage": null,
+   "center": {
+    "lat": 37.615371,
+    "lng": 126.919573
+   },
+   "dates": {
+    "selected": "2026-11-12"
+   },
+   "existing_households": null,
+   "geo": "building",
+   "households": null,
+   "households_rental": null,
+   "households_sale": null,
+   "id": "n2026-s4-05",
+   "kind": "sintong",
+   "linked": [],
+   "lot_text": "대조동212",
+   "match": null,
+   "name": "대조동 212 일대",
+   "new_zone": {
+    "basis": "release",
+    "checked_on": "2026-12-05",
+    "notice": "신속통합기획 주택재개발 후보지 선정 (2026년 제4차 선정위원회)",
+    "source_url": "https://seoulboard.seoul.go.kr/comm/getFile?srvcId=BBSTY1&upperNo=470318&fileTy=ATTACH&fileNo=2&bbsNo=158"
+   },
+   "pid": null,
+   "promo": false,
+   "public": false,
+   "road_text": null,
+   "sgg": "은평구",
+   "sintong": [],
+   "source": "new",
+   "stage": "selected",
+   "stage_gap": false,
+   "update": null
+  },
+  {
+   "biz_type": "신속통합기획 주택재개발 후보지",
+   "boundary_stage": null,
+   "center": {
+    "lat": 37.573353,
+    "lng": 127.042111
+   },
+   "dates": {
+    "selected": "2026-11-12"
+   },
+   "existing_households": null,
+   "geo": "building",
+   "households": null,
+   "households_rental": null,
+   "households_sale": null,
+   "id": "n2026-s4-06",
+   "kind": "sintong",
+   "linked": [],
+   "lot_text": "용두동39",
+   "match": null,
+   "name": "용두동 39 일대",
+   "new_zone": {
+    "basis": "release",
+    "checked_on": "2026-12-05",
+    "notice": "신속통합기획 주택재개발 후보지 선정 (2026년 제4차 선정위원회)",
+    "source_url": "https://seoulboard.seoul.go.kr/comm/getFile?srvcId=BBSTY1&upperNo=470318&fileTy=ATTACH&fileNo=2&bbsNo=158"
+   },
+   "pid": null,
+   "promo": false,
+   "public": false,
+   "road_text": null,
+   "sgg": "동대문구",
+   "sintong": [],
+   "source": "new",
+   "stage": "selected",
    "stage_gap": false,
    "update": null
   },

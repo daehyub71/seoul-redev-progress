@@ -12,6 +12,7 @@ const LAYER_LABEL: Record<LayerKey, string> = {
   rail: "새 철도 노선",
   school: "학교",
   onbid: "공매 물건",
+  small: "소규모 정비",
 };
 
 interface FilterBarProps {

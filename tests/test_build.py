@@ -6,22 +6,27 @@
 from __future__ import annotations
 
 import json
+from dataclasses import replace
 from pathlib import Path
 from typing import Any
 
 import pytest
 
+from pipeline.boundary import Polygon
 from pipeline.build import (
     NewZoneError,
     Outputs,
+    build_small_files,
     check_outputs,
     find_zone_overlaps,
     load_new_zones,
     new_zone_doc,
     polygon_geometry,
+    small_zone_doc,
     write_if_changed,
 )
 from pipeline.match import Point
+from pipeline.zones import dump_json
 
 SQUARE = ((0.0, 0.0), (4.0, 0.0), (4.0, 4.0), (0.0, 4.0), (0.0, 0.0))
 HOLE = ((1.0, 1.0), (1.0, 2.0), (2.0, 2.0), (2.0, 1.0), (1.0, 1.0))  # 시계 방향(SQUARE 와 반대)
@@ -176,14 +181,25 @@ def test_build_new_zones_loads_valid_entries(tmp_path: Path) -> None:
     assert [e["id"] for e in entries] == ["n2026-447", "n2026-601"]
 
 
+def test_build_new_zones_accepts_sintong_candidate(tmp_path: Path) -> None:
+    # SPEC v0.6 F24 넓힘: 신통 후보지는 고시 번호가 없어 id 가 n연도-s회차-연번
+    cand = dict(NEW_ENTRY, id="n2025-s5-03", kind="sintong", stage="selected", sgg="마포구")
+    cand["dates"] = {"selected": "2025-11-03"}
+    entries = load_new_zones(_new_file(tmp_path, [cand]), set())
+    assert [e["id"] for e in entries] == ["n2025-s5-03"]
+
+
 @pytest.mark.parametrize(
     "patch",
     [
         {"id": "x2311"},  # 형식 오류(n2026-NNN 아님)
+        {"kind": "sintong", "stage": "designated"},  # 신통은 selected 만
+        {"id": "n2025-s5", "kind": "sintong", "stage": "selected", "dates": {"selected": "2025-11-03"}},
         {"sgg": "강원구"},  # 모르는 자치구
         {"stage": "notified"},  # 재개발은 designated 만
         {"kind": "moatown", "stage": "designated"},  # 모아타운은 notified 만
         {"kind": "bogus"},
+        {"basis": "rumor"},  # 근거는 release · list 만
         {"dates": {"designated": "2026-13-40"}},  # 날짜가 실제 날짜가 아님
         {"dates": {"committee": "2026-08-06"}},  # 단계의 날짜가 없음
         {"source_url": "https://example.com/notice"},  # go.kr 이 아님
@@ -239,7 +255,41 @@ def test_build_new_zone_doc_building_geo() -> None:
         "notice": "서울특별시 고시 제2026-447호",
         "source_url": "https://news.seoul.go.kr/citybuild/archives/541619",
         "checked_on": "2026-12-05",
+        "basis": "release",
     }
+
+
+def test_build_new_zones_list_basis_allows_missing_date(tmp_path: Path) -> None:
+    # 정보몽땅 목록에만 있고 선정일을 모르는 신통 후보지 — basis "list" 이면 날짜 없이 싣는다(확인 필요 표시)
+    cand = dict(NEW_ENTRY, id="n2026-l-01", kind="sintong", stage="selected", sgg="성동구")
+    cand.update(basis="list", dates={})
+    entries = load_new_zones(_new_file(tmp_path, [cand]), set())
+    assert entries[0]["basis"] == "list"
+
+
+def test_build_new_zones_release_basis_still_needs_date(tmp_path: Path) -> None:
+    cand = dict(NEW_ENTRY, id="n2026-s1-01", kind="sintong", stage="selected", dates={})
+    with pytest.raises(NewZoneError):
+        load_new_zones(_new_file(tmp_path, [cand]), set())
+
+
+def test_build_new_zone_doc_carries_basis() -> None:
+    doc = new_zone_doc(_entry(basis="list"), "2026-12-05", None)
+    assert doc["new_zone"]["basis"] == "list"
+    assert new_zone_doc(_entry(), "2026-12-05", None)["new_zone"]["basis"] == "release"
+
+
+def test_build_new_zone_doc_point_lot_geocodes_but_lot_text_stays() -> None:
+    # 대표 지번에 건물 좌표가 없으면 이웃 필지(point_lot)로 찍고, 화면 지번은 대표 지번 그대로
+    seen: list[int] = []
+
+    def geo(sgg: str, lot: Any) -> Point:
+        seen.append(lot.bu)
+        return Point(126.9064, 37.5507, "building")
+
+    doc = new_zone_doc(_entry(lot_text="합정동444-12", point_lot="합정동444-11"), "2026-12-05", geo)
+    assert seen == [11]
+    assert doc["lot_text"] == "합정동444-12"
 
 
 def test_build_new_zone_doc_dong_center_is_approx() -> None:
@@ -268,3 +318,130 @@ def test_build_check_counts_new_zones(tmp_path: Path) -> None:
     (tmp_path / "zones.geojson").write_text(out.geojson_text, encoding="utf-8")
     failures = check_outputs(out, tmp_path)
     assert any("새 구역" in f for f in failures)
+
+
+# ---------------------------------------------------------------- 소규모 정비 파일(small_zones.*)
+
+
+def _small_outputs(base: Outputs, small_zones: list[dict[str, Any]], features: list[str]) -> Outputs:
+    """기존 빌드 결과에 소규모 정비 파일 내용을 더한다."""
+    doc = {"boundary_version": "v1", "count": len(small_zones), "zones": small_zones}
+    geo_doc = {
+        "type": "FeatureCollection",
+        "features": [{"type": "Feature", "properties": {"id": fid}, "geometry": None} for fid in features],
+    }
+    return replace(
+        base,
+        small_zones_doc=doc,
+        small_zones_text=dump_json(doc),
+        small_geojson_doc=geo_doc,
+        small_geojson_text=json.dumps(geo_doc, ensure_ascii=False, separators=(",", ":"), sort_keys=True)
+        + "\n",
+    )
+
+
+def _small_zone(sid: str, small_type: str = "garo") -> dict[str, Any]:
+    return {
+        "id": sid,
+        "pid": sid[1:],
+        "name": "테스트",
+        "sgg": "강남구",
+        "kind": "small",
+        "small_type": small_type,
+        "stage": "association",
+        "center": {"lng": GOOD_CENTER[0], "lat": GOOD_CENTER[1]},
+        "geo": "boundary",
+        "created": "2023-01-15",
+    }
+
+
+def _write_all(tmp_path: Path, out: Outputs) -> None:
+    (tmp_path / "zones.json").write_text(out.zones_text, encoding="utf-8")
+    (tmp_path / "zones.geojson").write_text(out.geojson_text, encoding="utf-8")
+    (tmp_path / "build_report.json").write_text(out.report_text, encoding="utf-8")
+    (tmp_path / "small_zones.json").write_text(out.small_zones_text, encoding="utf-8")
+    (tmp_path / "small_zones.geojson").write_text(out.small_geojson_text, encoding="utf-8")
+
+
+def test_build_small_check_passes_when_consistent(tmp_path: Path) -> None:
+    base = _outputs([_zone("x1", *GOOD_CENTER)], ["x1"], excel_rows=1)
+    out = _small_outputs(base, [_small_zone("s11")], ["s11"])
+    _write_all(tmp_path, out)
+    assert check_outputs(out, tmp_path) == []
+
+
+def test_build_small_check_reports_geojson_id_missing_from_small_json(tmp_path: Path) -> None:
+    base = _outputs([_zone("x1", *GOOD_CENTER)], ["x1"], excel_rows=1)
+    out = _small_outputs(base, [_small_zone("s11")], ["s11", "s99"])
+    _write_all(tmp_path, out)
+    assert any("s99" in f and "small_zones.json" in f for f in check_outputs(out, tmp_path))
+
+
+def test_build_small_check_reports_bad_prefix_collision_and_duplicate(tmp_path: Path) -> None:
+    base = _outputs([_zone("s5", *GOOD_CENTER)], ["s5"], excel_rows=1)
+    out = _small_outputs(
+        base, [_small_zone("x1"), _small_zone("s5"), _small_zone("s7"), _small_zone("s7")], []
+    )
+    _write_all(tmp_path, out)
+    failures = check_outputs(out, tmp_path)
+    assert any("x1" in f and "s 로 시작" in f for f in failures)
+    assert any("s5" in f and "겹친다" in f for f in failures)
+    assert any("s7" in f and "중복" in f for f in failures)
+
+
+def test_build_small_check_reports_small_non_reproducible(tmp_path: Path) -> None:
+    base = _outputs([_zone("x1", *GOOD_CENTER)], ["x1"], excel_rows=1)
+    out = _small_outputs(base, [_small_zone("s11")], ["s11"])
+    _write_all(tmp_path, out)
+    (tmp_path / "small_zones.json").write_text("{}\n", encoding="utf-8")
+    assert any("small_zones.json 재현" in f for f in check_outputs(out, tmp_path))
+
+
+def test_build_check_trades_index_accepts_small_zone_id(tmp_path: Path) -> None:
+    """⑫: 실거래 색인의 id 는 zones.json 이나 small_zones.json 에 있으면 된다."""
+    base = _outputs([_zone("x1", *GOOD_CENTER)], ["x1"], excel_rows=1)
+    out = _small_outputs(base, [_small_zone("s11")], ["s11"])
+    _write_all(tmp_path, out)
+    (tmp_path / "trades_index.json").write_text(
+        json.dumps({"zones": {"x1": {}, "s11": {}}}), encoding="utf-8"
+    )
+    assert check_outputs(out, tmp_path) == []
+    (tmp_path / "trades_index.json").write_text(json.dumps({"zones": {"s77": {}}}), encoding="utf-8")
+    assert any("s77" in f and "⑫" in f for f in check_outputs(out, tmp_path))
+
+
+def test_build_small_zone_doc_fields_and_center() -> None:
+    poly = Polygon(
+        pid="123",
+        name="망원동 459 일대",
+        sgg_code="11440",
+        kind="small",
+        sclas="BZ202",
+        propel="PP0501",
+        stage="association",
+        created="2023-02-01",
+        area_m2=2500.0,
+        rings=(((126.9, 37.55), (126.91, 37.55), (126.91, 37.56), (126.9, 37.55)),),
+        small_type="garo",
+    )
+    doc = small_zone_doc(poly)
+    assert doc["id"] == "s123"
+    assert doc["kind"] == "small"
+    assert doc["small_type"] == "garo"
+    assert doc["stage"] == "association"
+    assert doc["sgg"] == "마포구"
+    assert doc["geo"] == "boundary"
+    assert doc["center"] is not None and set(doc["center"]) == {"lng", "lat"}
+
+
+def test_build_small_files_sorted_and_geojson_ids_match() -> None:
+    def poly(pid: str) -> Polygon:
+        ring = ((126.9, 37.55), (126.91, 37.55), (126.91, 37.56), (126.9, 37.55))
+        return Polygon(pid, "x", "11440", "small", "BZ202", "PP0501", "association", "", 1.0, (ring,), "garo")
+
+    zones_doc, zones_text, geo_doc, geo_text = build_small_files([poly("9"), poly("10")], "v1")
+    assert [z["id"] for z in zones_doc["zones"]] == ["s10", "s9"]
+    assert zones_doc["count"] == 2
+    assert zones_doc["boundary_version"] == "v1"
+    assert [f["properties"]["id"] for f in geo_doc["features"]] == ["s10", "s9"]
+    assert zones_text.endswith("\n") and geo_text.endswith("\n")
