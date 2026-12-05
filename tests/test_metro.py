@@ -304,8 +304,57 @@ def test_metro_real_line2_loop_survives_pruning(real_doc: dict[str, Any]) -> Non
 
 
 def test_metro_real_line7_edges_after_pruning(real_doc: dict[str, Any]) -> None:
-    # 지름길을 뺀 뒤에도 간선이 연결 역 - 1 보다 3개 많다(중계–중화 등) — 알려진 한계, 현재 값 고정
+    # 지름길을 뺀 뒤에도 간선이 연결 역 - 1 보다 4개 많다(중계–중화 등) — 알려진 한계, 현재 값 고정
     edge_ids = _edge_ids(real_doc, "7")
     touched = {sid for pair in edge_ids for sid in pair}
-    assert len(edge_ids) == 49
+    assert len(edge_ids) == 50
     assert len(touched) == 47
+
+
+# ---- 같은 이름 역 합치기 (400 m 안은 하나, 밖은 따로) ----
+
+
+def test_metro_same_name_within_400m_merged() -> None:
+    # 같은 이름 두 역이 177 m 떨어져 있으면 한 역으로 합치고 노선은 합집합이다
+    line = _line("T", [[(37.5, 127.00), (37.5, 127.01)]])
+    stations = [_station("강남", 37.5, 127.000), _station("강남", 37.5, 127.002)]
+    doc = metro.build_metro(_collection(line, *stations))
+    gangnam = [s for s in doc["stations"] if s["name"] == "강남"]
+    assert len(gangnam) == 1
+    assert gangnam[0]["lines"] == ["T"]
+
+
+def test_metro_same_name_over_400m_kept_separate() -> None:
+    # 884 m 떨어진 같은 이름 역은 따로 둔다(신촌 2호선 · 경의·중앙 같은 경우)
+    line = _line("T", [[(37.5, 127.00), (37.5, 127.02)]])
+    stations = [_station("신촌", 37.5, 127.00), _station("신촌", 37.5, 127.01)]
+    doc = metro.build_metro(_collection(line, *stations))
+    assert len([s for s in doc["stations"] if s["name"] == "신촌"]) == 2
+
+
+def test_metro_merged_station_edges_have_no_self_loop() -> None:
+    # 합친 두 '가' 사이에 간선이 생기면 안 되고, 가–나 간선은 합친 id 로 이어져야 한다
+    line = _line("T", [[(37.5, 127.000), (37.5, 127.002), (37.5, 127.02)]])
+    stations = [
+        _station("가", 37.5, 127.000),
+        _station("가", 37.5, 127.002),
+        _station("나", 37.5, 127.02),
+    ]
+    doc = metro.build_metro(_collection(line, *stations))
+    assert _edge_names(doc, "T") == {frozenset({"가", "나"})}
+    assert all(a != b for a, b in doc["lines"][0]["edges"])
+
+
+def test_metro_validate_reports_same_name_within_400m() -> None:
+    doc = metro.build_metro(
+        _collection(
+            _line("T", [[(37.5, 127.00), (37.5, 127.01)]]),
+            _station("가", 37.5, 127.000),
+            _station("나", 37.5, 127.01),
+        )
+    )
+    twin = dict(doc["stations"][0])
+    twin["id"] = "s9"
+    twin["x"] = doc["stations"][0]["x"] + metro.GRID
+    doc["stations"].append(twin)
+    assert any("같은 이름" in p for p in metro.validate_doc(doc))

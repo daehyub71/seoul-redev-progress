@@ -42,6 +42,7 @@ JOIN_M: Final[float] = 40.0  # 떨어진 조각 끝을 잇는 거리(m)
 STATION_LINE_M: Final[float] = 150.0  # 역이 노선에 속하는 거리(m)
 GAP_M: Final[float] = 8000.0  # 이보다 긴 그래프 경로는 빈 구간으로 본다(m)
 ISOLATED_MAX_RATIO: Final[float] = 0.03  # 노선에 속한 역 중 고립 허용 비율
+SAME_NAME_MERGE_M: Final[float] = 400.0  # 같은 이름 역을 하나로 합치는 거리(m)
 
 _LAT_M: Final[float] = 110540.0  # 위도 1° 의 길이(m)
 _LNG_M_EQUATOR: Final[float] = 111320.0  # 경도 1° 의 길이(적도, m)
@@ -355,6 +356,48 @@ def prune_shortcuts(
     return keep
 
 
+def _merge_same_name(raw: Sequence[tuple[str, float, float]]) -> list[tuple[str, float, float]]:
+    """같은 이름이고 SAME_NAME_MERGE_M 안에 있는 역을 하나로 합친다. 좌표는 평균을 쓴다.
+
+    합치는 것은 이어진 묶음 단위다(A–B, B–C 가 모두 가까우면 A·B·C 가 한 역). 묶음 순서는 입력 순서를 따른다.
+
+    Args:
+        raw: (이름, 위도, 경도) 목록.
+
+    Returns:
+        합친 뒤의 (이름, 위도, 경도) 목록.
+    """
+    parent = list(range(len(raw)))
+
+    def find(i: int) -> int:
+        while parent[i] != i:
+            parent[i] = parent[parent[i]]
+            i = parent[i]
+        return i
+
+    by_name: dict[str, list[int]] = defaultdict(list)
+    for i, (name, _, _) in enumerate(raw):
+        by_name[name].append(i)
+    for members in by_name.values():
+        for pos_a, i in enumerate(members):
+            for j in members[pos_a + 1 :]:
+                gap = _dist(_to_metres(raw[i][1], raw[i][2]), _to_metres(raw[j][1], raw[j][2]))
+                if gap <= SAME_NAME_MERGE_M:
+                    parent[find(j)] = find(i)
+
+    groups: dict[int, list[int]] = defaultdict(list)
+    for i in range(len(raw)):
+        groups[find(i)].append(i)
+    merged: list[tuple[str, float, float]] = []
+    for root in sorted(groups):
+        members = groups[root]
+        name = raw[root][0]
+        lat = sum(raw[i][1] for i in members) / len(members)
+        lng = sum(raw[i][2] for i in members) / len(members)
+        merged.append((name, lat, lng))
+    return merged
+
+
 def build_metro(collection: Mapping[str, Any]) -> dict[str, Any]:
     """subway.geojson 내용으로 노선도 문서 한 벌을 만든다.
 
@@ -390,6 +433,7 @@ def build_metro(collection: Mapping[str, Any]) -> dict[str, Any]:
                 (str(props.get("name") or ref), str(props.get("colour") or _DEFAULT_COLOUR)),
             )
 
+    raw_stations = _merge_same_name(raw_stations)
     raw_stations.sort(key=lambda s: (s[0], s[1], s[2]))
     station_ids = [f"s{i}" for i in range(len(raw_stations))]
     station_lines: list[list[str]] = [[] for _ in raw_stations]
@@ -521,6 +565,19 @@ def validate_doc(doc: Mapping[str, Any]) -> list[str]:
         station = by_id.get(sid)
         if station is not None and not refs <= set(station.get("lines", [])):
             problems.append(f"역 {sid}: 구간의 노선 {sorted(refs)} 이 역의 노선 목록에 없다")
+
+    by_name: dict[str, list[Mapping[str, Any]]] = defaultdict(list)
+    for st in stations:
+        by_name[str(st.get("name"))].append(st)
+    for name, group in by_name.items():
+        for pos_a, first in enumerate(group):
+            for second in group[pos_a + 1 :]:
+                gap = _dist(
+                    _to_metres(float(first["lat"]), float(first["lng"])),
+                    _to_metres(float(second["lat"]), float(second["lng"])),
+                )
+                if gap <= SAME_NAME_MERGE_M:
+                    problems.append(f"같은 이름 400m 안 역: {name} — {first['id']}, {second['id']}")
 
     with_lines = [st for st in stations if st.get("lines")]
     isolated = isolated_stations(doc)
