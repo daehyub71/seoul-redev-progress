@@ -33,7 +33,8 @@ ROOT: Final[Path] = Path(__file__).resolve().parent.parent
 SERVICE: Final[str] = "tbLnOpendataRtmsV"
 PAGE: Final[int] = 1000
 PERIOD_MONTHS: Final[int] = 24
-RECENT_MONTHS: Final[int] = 120
+# 구역 파일이 기준(ZONE_LIMIT_BYTES)을 넘으면 최근 이만큼의 연 단위로 행을 줄여 본다(10 → 7 → 5 → 3년).
+TRUNCATE_YEARS: Final[tuple[int, ...]] = (10, 7, 5, 3)
 PYEONG_M2: Final[float] = 3.3058
 MIN_BAND_N: Final[int] = 5
 BANDS: Final[tuple[str, ...]] = ("new10", "mid11_30", "old31", "detached")
@@ -449,15 +450,17 @@ def _parse(row: Mapping[str, Any]) -> tuple[Trade | None, str]:
         if not (re.fullmatch(r"\d{5}", cgg) and re.fullmatch(r"\d{5}", stdg)):
             raise _ParseError("법정동")
         mno = _text(row, "MNO")
-        if not mno.isdigit():
-            raise _ParseError("지번")
         bu_text = _text(row, "SNO")
+        # 서울시 단독/다가구는 지번이 비어 온다. 좌표는 없지만 동 참고값에는 쓰므로 버리지 않는다.
+        unlotted = use == "단독다가구" and not mno
+        if not unlotted and not mno.isdigit():
+            raise _ParseError("지번")
         if bu_text and not bu_text.isdigit():
             raise _ParseError("지번")
         area = _number(row, "ARCH_AREA")
         floor_value = _number(row, "FLR")
         floor = None if floor_value is None else int(round(floor_value))
-        lot_kind = _text(row, "LOTNO_SE")
+        lot_kind = "" if unlotted else _text(row, "LOTNO_SE")
         built_value = _optional_number(row, "ARCH_YR")
         trade = Trade(
             date=date,
@@ -468,8 +471,8 @@ def _parse(row: Mapping[str, Any]) -> tuple[Trade | None, str]:
             right=_text(row, "RGHT_SE"),
             code=cgg + stdg,
             san=lot_kind == "2",
-            bon=int(mno),
-            bu=int(bu_text) if bu_text else 0,
+            bon=0 if unlotted else int(mno),
+            bu=int(bu_text) if bu_text and not unlotted else 0,
             cancelled=bool(_text(row, "RTRCN_DAY")),
             lot_kind=lot_kind,
             land=_positive_or_none(_optional_number(row, "LAND_AREA")),
@@ -725,6 +728,8 @@ def _zone_file(
 ) -> dict[str, Any]:
     """구역별 파일 문서. rows_since 가 있으면 그 날짜 이후 행만 싣는다(월별 · 지번은 전부).
 
+    rows_from 은 행을 줄였을 때 그 기준 날짜(창 시작 1일, YYYY-MM-DD), 줄이지 않았으면 None.
+
     월별 ppp_detached 는 법정동 단위 단독/다가구 거래(pool)의 달별 중앙값이다(D26).
     """
     trades = [p.trade for p in items]
@@ -793,6 +798,7 @@ def _zone_file(
         "rows": rows,
         "lots": lots,
         "rows_truncated": rows_since is not None,
+        "rows_from": rows_since,
     }
 
 
@@ -882,8 +888,12 @@ def summarize(
         zone_index[zid] = _index_entry(items, pool, dongs, start, end)
         text = _dump(_zone_file(zid, items, pool, None))
         if len(text.encode("utf-8")) > ZONE_LIMIT_BYTES and end is not None:
-            cutoff = _shift_months(end, RECENT_MONTHS - 1).isoformat()
-            text = _dump(_zone_file(zid, items, pool, cutoff))
+            # 10년 → 7년 → 5년 → 3년 순으로 줄여 처음 기준 이하가 되는 것을 쓴다(없으면 3년).
+            for years in TRUNCATE_YEARS:
+                cutoff = _shift_months(end, years * 12 - 1).isoformat()
+                text = _dump(_zone_file(zid, items, pool, cutoff))
+                if len(text.encode("utf-8")) <= ZONE_LIMIT_BYTES:
+                    break
         outputs[f"{ZONE_DIR_NAME}/{zid}.json"] = text
     if sources is None:
         sources = [{"name": SOURCE_NAME, "fetched_through": fetched_through}]
@@ -1082,6 +1092,100 @@ def _check(
     return failures
 
 
+_ALLOWED_INDEX_KEYS: Final[frozenset[str]] = frozenset({"as_of", "sources", "zones"})
+_ALLOWED_ZONE_KEYS: Final[frozenset[str]] = frozenset(
+    {"zone_id", "monthly", "detached_scope", "rows", "lots", "rows_truncated", "rows_from"}
+)
+_ALLOWED_MONTH_KEYS: Final[frozenset[str]] = frozenset({"ym", "n", "ppp_multi", "ppp_detached"})
+_ALLOWED_ROW_KEYS: Final[frozenset[str]] = frozenset(
+    {"date", "use", "built", "lot", "floor", "amount", "area", "land", "ppp", "cancelled"}
+)
+_ALLOWED_LOT_KEYS: Final[frozenset[str]] = frozenset({"lot", "lat", "lng", "last_amount", "last_date"})
+
+
+def _check_zone_doc(zid: str, name: str, doc: Mapping[str, Any]) -> list[str]:
+    """구역 파일 하나의 모양 검사(칸 이름 · 행 날짜 · 줄이기 표시)."""
+    problems: list[str] = []
+    if set(doc) != _ALLOWED_ZONE_KEYS:
+        problems.append(f"{name} 최상위 칸이 허용 목록과 다름: {sorted(set(doc) ^ _ALLOWED_ZONE_KEYS)}")
+    if doc.get("zone_id") != zid:
+        problems.append(f"{name} zone_id 가 파일 이름과 다름")
+    for month in doc.get("monthly", []):
+        if set(month) != _ALLOWED_MONTH_KEYS:
+            problems.append(f"{name} 월별 칸이 허용 목록과 다름")
+            break
+    rows_from = doc.get("rows_from")
+    if (rows_from is not None) != bool(doc.get("rows_truncated")):
+        problems.append(f"{name} rows_from 과 rows_truncated 가 맞지 않음")
+    for row in doc.get("rows", []):
+        if not set(row) <= _ALLOWED_ROW_KEYS:
+            problems.append(f"{name} 행에 허용되지 않은 칸: {sorted(set(row) - _ALLOWED_ROW_KEYS)}")
+            break
+        if rows_from is not None and row["date"] < rows_from:
+            problems.append(f"{name} 행 날짜가 rows_from 보다 이전: {row['date']}")
+            break
+    for lot in doc.get("lots", []):
+        if set(lot) != _ALLOWED_LOT_KEYS:
+            problems.append(f"{name} 지번 칸이 허용 목록과 다름")
+            break
+    return problems
+
+
+def _check_fast(out_dir: Path) -> list[str]:
+    """이미 만들어진 출력 파일만 검사한다(캐시를 다시 읽지 않아 몇 초면 끝난다).
+
+    검사: 색인 · 구역 파일의 짝(id), zones.json 에 있는 id, 크기 한도, 칸 이름 목록,
+    행 날짜와 rows_from, 인증키 노출, 원본 칸 이름 BLDG_NM. 건물명 검사는 캐시를 읽어야 해서
+    여기서는 하지 않는다(--check-full 이 한다).
+
+    Args:
+        out_dir: data/ 폴더.
+
+    Returns:
+        실패 설명 목록(빈 목록이면 통과).
+    """
+    failures: list[str] = []
+    index_path = out_dir / INDEX_NAME
+    zones_path = out_dir / ZONES_NAME
+    if not index_path.is_file() or not zones_path.is_file():
+        return [f"{INDEX_NAME} 또는 {ZONES_NAME} 이 없다"]
+    index_text = index_path.read_text(encoding="utf-8")
+    index = json.loads(index_text)
+    if set(index) != _ALLOWED_INDEX_KEYS:
+        failures.append(f"색인 최상위 칸이 허용 목록과 다름: {sorted(set(index) ^ _ALLOWED_INDEX_KEYS)}")
+    zone_ids = {str(z["id"]) for z in json.loads(zones_path.read_text(encoding="utf-8"))["zones"]}
+    listed = set(index["zones"])
+    for zid in sorted(listed - zone_ids):
+        failures.append(f"구역 id 가 zones.json 에 없음: {zid}")
+    zone_dir = out_dir / ZONE_DIR_NAME
+    present = {p.stem for p in zone_dir.glob("*.json")} if zone_dir.is_dir() else set()
+    for zid in sorted(listed - present):
+        failures.append(f"구역 파일이 없음: {zid}")
+    for zid in sorted(present - listed):
+        failures.append(f"색인에 없는 구역 파일: {zid}")
+    if len(index_text.encode("utf-8")) > SIZE_LIMIT_BYTES:
+        failures.append(f"색인 크기 초과: {len(index_text.encode('utf-8'))} > {SIZE_LIMIT_BYTES}")
+
+    key = ""
+    try:
+        key = load_key()
+    except TradesError:
+        pass
+    for zid in sorted(listed & present):
+        path = zone_dir / f"{zid}.json"
+        raw = path.read_bytes()
+        name = f"{ZONE_DIR_NAME}/{zid}.json"
+        if len(raw) > ZONE_LIMIT_BYTES:
+            failures.append(f"구역 파일 크기 초과: {name} {len(raw)} > {ZONE_LIMIT_BYTES}")
+        text = raw.decode("utf-8")
+        if "BLDG_NM" in text:
+            failures.append(f"{name} 에 원본 칸 이름 BLDG_NM 이 있음")
+        if key and key in text:
+            failures.append(f"{name} 에 인증키가 있음")
+        failures.extend(_check_zone_doc(zid, name, json.loads(text)))
+    return failures
+
+
 def main(argv: Sequence[str] | None = None) -> int:
     """`python -m pipeline.trades` 진입점.
 
@@ -1096,10 +1200,23 @@ def main(argv: Sequence[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description="서울 실거래 구역별 요약")
     parser.add_argument("--years", default=default_years, help="연도 목록(쉼표)")
     parser.add_argument("--offline", action="store_true", help="받지 않고 캐시만 쓴다")
-    parser.add_argument("--check", action="store_true", help="캐시로 만든 결과와 data/ 출력 비교")
+    parser.add_argument("--check", action="store_true", help="data/ 출력 파일만 검사(몇 초)")
+    parser.add_argument(
+        "--check-full", action="store_true", help="캐시로 다시 만들어 data/ 와 비교 + 건물명 검사(10분 이상)"
+    )
     parser.add_argument("--cache", type=Path, default=CACHE_DIR, help="캐시 폴더")
     parser.add_argument("--out", type=Path, default=DEFAULT_OUT, help="출력 폴더")
     args = parser.parse_args(argv)
+
+    if args.check:
+        failures = _check_fast(args.out)
+        if failures:
+            print(f"[trades] 빠른 검사 실패 {len(failures)}건")
+            for line in failures[:20]:
+                print(f"  - {line}")
+            return 1
+        print("[trades] 빠른 검사 통과")
+        return 0
 
     geocode, month = make_lot_geocoder()
     if geocode is None:
@@ -1134,14 +1251,14 @@ def main(argv: Sequence[str] | None = None) -> int:
         molit=molit_input,
     )
 
-    if args.check:
+    if args.check_full:
         failures = _check(outputs, report, args.out, rows, extra_names=molit_input.names)
         if failures:
             print(f"[trades] 검사 실패 {len(failures)}건")
             for line in failures:
                 print(f"  - {line}")
             return 1
-        print(f"[trades] 검사 통과 · 구역 {report['zones']} · 기간 안 거래 {report['inside']}")
+        print(f"[trades] 전체 검사 통과 · 구역 {report['zones']} · 기간 안 거래 {report['inside']}")
         return 0
 
     zone_dir = args.out / ZONE_DIR_NAME

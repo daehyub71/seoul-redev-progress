@@ -13,3 +13,5 @@ data/raw/
 .vercel
 .wrangler/
 .daily.lock/
+data/trades/
+data/trades_index.json

@@ -701,3 +701,211 @@ def test_trades_check_flags_molit_building_name(tmp_path: Path) -> None:
     failures = _check({"trades_index.json": leaked}, {"zones": 0}, tmp_path, [], extra_names=["테스트아파트"])
 
     assert any("건물명" in line for line in failures)
+
+
+# ---------- 단독/다가구: 지번 없는 서울시 행 · 동 참고값 · 긴 구역 줄이기 ----------
+
+UNLOTTED_DETACHED = {**DETACHED, "MNO": "", "SNO": "", "LOTNO_SE": "", "LOTNO_SE_NM": ""}
+
+
+def test_trades_parse_row_keeps_unlotted_detached() -> None:
+    """서울시 단독/다가구 행은 지번이 비어 있어도 동 참고값용으로 읽는다(좌표는 없음)."""
+    trade = parse_row(_row(**UNLOTTED_DETACHED))
+
+    assert trade is not None
+    assert trade.use == "단독다가구"
+    assert trade.lot_kind == ""
+    assert trade.code == CODE
+    assert trade.land == 33.0
+
+
+def test_trades_parse_row_missing_lot_still_rejected_for_other_uses() -> None:
+    assert parse_row(_row(MNO="")) is None
+
+
+def test_trades_detached_pool_from_unlotted_seoul_rows() -> None:
+    """실제 자료 모양: 구역 안 연립 1건 + 같은 동의 지번 없는 서울시 단독 5건 → 동 참고값 n=5."""
+    geo = _geo_for(((1012, 22, False), INSIDE_A))
+    rows = [_row()] + [_row(**UNLOTTED_DETACHED, CTRT_DAY=f"2026{m:02d}15") for m in (5, 6, 7, 8, 9)]
+
+    outputs, report = build_document(rows, _zones_geojson(ZONE_A), geo, None)
+
+    assert report["parse_fail"] == {}
+    detached = _index(outputs)["zones"]["zA"]["land_ppp"]["detached"]
+    assert detached is not None
+    assert detached["n"] == 5
+    assert detached["dongs"] == ["신정동"]
+    assert detached["median"] == ppp(_trade(**UNLOTTED_DETACHED))
+
+
+def test_trades_detached_pool_includes_molit_before_2024_monthly() -> None:
+    """국토부 2006~2023 단독/다가구(지번 가림)도 동 참고값 · 월별 ppp_detached 에 들어간다."""
+    geo = _geo_for(((1012, 22, False), INSIDE_A))
+    molit_sh = [
+        _molit_trade(use="단독다가구", lot_kind="", bon=0, bu=0, land=33.0, amount=21500, date="2010-03-05")
+        for _ in range(5)
+    ]
+    molit = MolitInput(trades=molit_sh, failures={}, no_lot={}, fetched_through="2026-12-05")
+
+    outputs, _ = build_document([_row()], _zones_geojson(ZONE_A), geo, None, molit=molit)
+
+    zone = _zone(outputs, "zA")
+    march = [m for m in zone["monthly"] if m["ym"] == "2010-03"]
+    assert march and march[0]["ppp_detached"] == ppp(molit_sh[0])
+    assert march[0]["n"] == 0  # 구역 안 거래 수는 그대로 0
+
+
+def _zone_bytes(zone_trades: list[Trade], cutoff: str | None) -> int:
+    """구역 파일 한 개의 바이트 수(테스트에서 줄이기 기준을 정하려고 같은 함수로 만든다)."""
+    from pipeline.trades import _dump, _Placed, _zone_file
+
+    items = [_Placed(t, 127.002, 37.502) for t in zone_trades]
+    return len(_dump(_zone_file("zA", items, [], cutoff)).encode("utf-8"))
+
+
+def _yearly_trades() -> list[Trade]:
+    """2014~2026년 매달 한 건씩(같은 모양이라 행 수에 따라 크기가 자란다)."""
+    trades: list[Trade] = []
+    for year in range(2014, 2027):
+        for month in range(1, 13):
+            trades.append(_trade(CTRT_DAY=f"{year}{month:02d}15", MNO="1012", SNO=""))
+    return trades
+
+
+def _cutoff(end: str, months: int) -> str:
+    """끝 날짜 기준 months 달 전 달의 1일(구현과 같은 규칙)."""
+    from pipeline.trades import _shift_months
+
+    return _shift_months(datetime.date.fromisoformat(end), months - 1).isoformat()
+
+
+def test_trades_truncation_steps_down_to_seven_years(monkeypatch: pytest.MonkeyPatch) -> None:
+    import pipeline.trades as trades_mod
+
+    trades = _yearly_trades()
+    end = "2026-12-15"
+    seven = _zone_bytes(trades, _cutoff(end, 7 * 12))
+    ten = _zone_bytes(trades, _cutoff(end, 10 * 12))
+    assert seven < ten
+    monkeypatch.setattr(trades_mod, "ZONE_LIMIT_BYTES", seven)
+    geo = _geo_for(((1012, 0, False), INSIDE_A))
+
+    outputs, _ = summarize(trades, _zones_geojson(ZONE_A), geo, end=datetime.date(2026, 12, 15))
+
+    zone = _zone(outputs, "zA")
+    assert zone["rows_from"] == _cutoff(end, 7 * 12)
+    assert zone["rows_truncated"] is True
+    assert min(r["date"] for r in zone["rows"]) >= zone["rows_from"]
+    assert len(outputs["trades/zA.json"].encode("utf-8")) <= seven
+    assert zone["monthly"][0]["ym"] == "2014-01"
+
+
+def test_trades_truncation_keeps_ten_years_when_it_fits(monkeypatch: pytest.MonkeyPatch) -> None:
+    import pipeline.trades as trades_mod
+
+    trades = _yearly_trades()
+    end = "2026-12-15"
+    monkeypatch.setattr(trades_mod, "ZONE_LIMIT_BYTES", _zone_bytes(trades, _cutoff(end, 10 * 12)))
+    geo = _geo_for(((1012, 0, False), INSIDE_A))
+
+    outputs, _ = summarize(trades, _zones_geojson(ZONE_A), geo, end=datetime.date(2026, 12, 15))
+
+    assert _zone(outputs, "zA")["rows_from"] == _cutoff(end, 10 * 12)
+
+
+def test_trades_full_zone_file_has_no_rows_from() -> None:
+    geo = _geo_for(((1012, 22, False), INSIDE_A))
+
+    outputs, _ = _run([_trade()], geo)
+
+    zone = _zone(outputs, "zA")
+    assert zone["rows_from"] is None
+    assert zone["rows_truncated"] is False
+
+
+def test_trades_truncation_stops_at_three_years(monkeypatch: pytest.MonkeyPatch) -> None:
+    import pipeline.trades as trades_mod
+
+    trades = _yearly_trades()
+    end = "2026-12-15"
+    monkeypatch.setattr(trades_mod, "ZONE_LIMIT_BYTES", 1)
+    geo = _geo_for(((1012, 0, False), INSIDE_A))
+
+    outputs, _ = summarize(trades, _zones_geojson(ZONE_A), geo, end=datetime.date(2026, 12, 15))
+
+    assert _zone(outputs, "zA")["rows_from"] == _cutoff(end, 3 * 12)
+
+
+# ---------- 빠른 검사(출력 파일만 본다) ----------
+
+
+def _write_outputs(tmp_path: Path, outputs: dict[str, str], zone_ids: list[str]) -> None:
+    """출력 텍스트와 zones.json 을 임시 폴더에 쓴다(data/ 모양)."""
+    (tmp_path / "zones.json").write_text(
+        json.dumps({"zones": [{"id": z} for z in zone_ids]}), encoding="utf-8"
+    )
+    for name, text in outputs.items():
+        path = tmp_path / name
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_text(text, encoding="utf-8")
+
+
+def _valid_outputs() -> dict[str, str]:
+    geo = _geo_for(((1012, 22, False), INSIDE_A))
+    outputs, _ = _run([_trade()], geo)
+    return outputs
+
+
+def test_trades_fast_check_passes_valid_output(tmp_path: Path) -> None:
+    from pipeline.trades import _check_fast
+
+    _write_outputs(tmp_path, _valid_outputs(), ["zA"])
+
+    assert _check_fast(tmp_path) == []
+
+
+def test_trades_fast_check_flags_orphan_zone_file(tmp_path: Path) -> None:
+    from pipeline.trades import _check_fast
+
+    _write_outputs(tmp_path, _valid_outputs(), ["zA"])
+    (tmp_path / "trades" / "zZ.json").write_text("{}", encoding="utf-8")
+
+    failures = _check_fast(tmp_path)
+
+    assert any("zZ" in line for line in failures)
+
+
+def test_trades_fast_check_flags_building_name_key(tmp_path: Path) -> None:
+    from pipeline.trades import _check_fast
+
+    outputs = _valid_outputs()
+    zone = json.loads(outputs["trades/zA.json"])
+    zone["rows"][0]["BLDG_NM"] = "세광주택"
+    outputs["trades/zA.json"] = json.dumps(zone, ensure_ascii=False) + "\n"
+    _write_outputs(tmp_path, outputs, ["zA"])
+
+    failures = _check_fast(tmp_path)
+
+    assert any("BLDG_NM" in line or "허용되지" in line for line in failures)
+
+
+def test_trades_fast_check_flags_oversize_zone(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+    import pipeline.trades as trades_mod
+    from pipeline.trades import _check_fast
+
+    _write_outputs(tmp_path, _valid_outputs(), ["zA"])
+    monkeypatch.setattr(trades_mod, "ZONE_LIMIT_BYTES", 10)
+
+    assert any("크기 초과" in line for line in _check_fast(tmp_path))
+
+
+def test_trades_fast_check_flags_rows_from_mismatch(tmp_path: Path) -> None:
+    from pipeline.trades import _check_fast
+
+    outputs = _valid_outputs()
+    zone = json.loads(outputs["trades/zA.json"])
+    zone["rows_from"] = "2027-01-01"  # 행 날짜(2026-12-03)보다 뒤인데 줄이지 않았다고 표시
+    outputs["trades/zA.json"] = json.dumps(zone, ensure_ascii=False) + "\n"
+    _write_outputs(tmp_path, outputs, ["zA"])
+
+    assert any("rows_from" in line for line in _check_fast(tmp_path))
