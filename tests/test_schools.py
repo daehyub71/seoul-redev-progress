@@ -106,3 +106,20 @@ def test_check_output_reports_unsorted_and_bad_level(tmp_path: Path) -> None:
 
 def test_check_output_reports_missing_file(tmp_path: Path) -> None:
     assert schools.check_output(tmp_path / "none.json")
+
+
+def test_schools_fetch_items_to_csv_parses_back() -> None:
+    """API 항목을 CSV 로 바꾸면 파서가 서울 학교만 읽는다."""
+    from pipeline.schools import parse_schools
+    from pipeline.schools_fetch import items_to_csv
+
+    items = [
+        {"schoolId": "B2", "schoolNm": "가초등학교", "schoolSe": "초등학교", "operSttus": "운영",
+         "lnmadr": "서울특별시 동작구 사당동 1", "rdnmadr": "서울특별시 동작구 가로 1",
+         "latitude": "37.48", "longitude": "126.98", "changeDate": "2026-07-08"},
+        {"schoolId": "B1", "schoolNm": "나고등학교", "schoolSe": "고등학교", "operSttus": "운영",
+         "lnmadr": "인천광역시 부평구 부개동 1", "rdnmadr": "인천광역시 부평구 나로 1",
+         "latitude": "37.49", "longitude": "126.73", "changeDate": "2026-07-08"},
+    ]
+    schools, _ = parse_schools(items_to_csv(items).encode("utf-8"))
+    assert [s["id"] for s in schools] == ["B2"]
