@@ -4,6 +4,8 @@
 
 A map of every redevelopment, reconstruction, Speedy Integrated Planning (신속통합기획) and Moa Town zone in Seoul — what stage each one is at, what land in it has been trading for, and what is around it (subway, new rail lines, schools, public auction listings).
 
+**Live:** https://seoul-redev-progress.50vibelog.workers.dev
+
 ![Map view](docs/images/screen-map.png)
 
 ## Features
