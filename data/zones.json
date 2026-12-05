@@ -3763,8 +3763,16 @@
    "dates": {
     "selected": "2025-11-03"
    },
+   "drawn": {
+    "area_m2": 71572,
+    "area_official_m2": 76310.0,
+    "drawn_on": "2026-12-05",
+    "method": "위치도의 구역계 선을 OSM 기준점 7곳(무악어린이집 · 무악동 주민센터 · 잔잔스테이 · 대성집 · 평동교회 · 독립문모텔 · 사직커피)으로 맞춰 따라 그림 — 기준점 오차 최대 8.5m",
+    "source_note": "2025년 제5차 선정위원회 보도자료 첨부 PDF 위치도 page4.png쪽",
+    "source_url": "https://www.seoul.go.kr/news/news_report.do?nttNo=445987"
+   },
    "existing_households": null,
-   "geo": "building",
+   "geo": "drawn",
    "households": null,
    "households_rental": null,
    "households_sale": null,
@@ -3893,8 +3901,16 @@
    "dates": {
     "selected": "2025-11-03"
    },
+   "drawn": {
+    "area_m2": 56380,
+    "area_official_m2": 53734.6,
+    "drawn_on": "2026-12-05",
+    "method": "위치도의 구역계 선을 OSM 기준점 5곳(해방교회 · 신흥시장 · 용산2가동 주민센터 · 서울용암초등학교 · 용산중학교)으로 맞춰 따라 그림 — 기준점 오차 최대 8.5m",
+    "source_note": "2025년 제5차 선정위원회 보도자료 첨부 PDF 위치도 page6.png쪽",
+    "source_url": "https://www.seoul.go.kr/news/news_report.do?nttNo=445987"
+   },
    "existing_households": null,
-   "geo": "building",
+   "geo": "drawn",
    "households": null,
    "households_rental": null,
    "households_sale": null,
@@ -3931,8 +3947,16 @@
    "dates": {
     "selected": "2025-11-03"
    },
+   "drawn": {
+    "area_m2": 18485,
+    "area_official_m2": 20320.5,
+    "drawn_on": "2026-12-05",
+    "method": "위치도의 구역계 선을 OSM 기준점 6곳(은평구보건소 · 녹번동 주민센터 · 은평초등학교 · 양천리누리터 어린이공원 · 은형구의회 · 염광교회)으로 맞춰 따라 그림 — 기준점 오차 최대 12.5m",
+    "source_note": "2025년 제5차 선정위원회 보도자료 첨부 PDF 위치도 page6.png쪽",
+    "source_url": "https://www.seoul.go.kr/news/news_report.do?nttNo=445987"
+   },
    "existing_households": null,
-   "geo": "building",
+   "geo": "drawn",
    "households": null,
    "households_rental": null,
    "households_sale": null,
@@ -3969,8 +3993,16 @@
    "dates": {
     "selected": "2025-11-03"
    },
+   "drawn": {
+    "area_m2": 100276,
+    "area_official_m2": 92521.1,
+    "drawn_on": "2026-12-05",
+    "method": "위치도의 구역계 선을 OSM 기준점 5곳(서울삼성내과 · 구로3동성당 · 구로종합사회복지관 · 서울영일초등학교 · 구로3파출소)으로 맞춰 따라 그림 — 기준점 오차 최대 5.2m",
+    "source_note": "2025년 제5차 선정위원회 보도자료 첨부 PDF 위치도 page7.png쪽",
+    "source_url": "https://www.seoul.go.kr/news/news_report.do?nttNo=445987"
+   },
    "existing_households": null,
-   "geo": "building",
+   "geo": "drawn",
    "households": null,
    "households_rental": null,
    "households_sale": null,
@@ -5389,8 +5421,16 @@
    "dates": {
     "selected": "2026-02-23"
    },
+   "drawn": {
+    "area_m2": 106938,
+    "area_official_m2": 109371,
+    "drawn_on": "2026-12-05",
+    "method": "위치도의 구역계 선을 OSM 기준점 8곳(개봉1동주민센터 · 호텔베르누이서울 · 오류동역 · 연세중앙교회 · 경인중학교 · 오류동교회 · 서울매봉초등학교 · 가린열공원)으로 맞춰 따라 그림 — 기준점 오차 최대 12.3m",
+    "source_note": "2026년 제1차 선정위원회 보도자료 첨부 PDF 위치도 p.4쪽",
+    "source_url": "https://www.seoul.go.kr/news/news_report.do?nttNo=452868"
+   },
    "existing_households": null,
-   "geo": "building",
+   "geo": "drawn",
    "households": null,
    "households_rental": null,
    "households_sale": null,
@@ -5427,8 +5467,16 @@
    "dates": {
     "selected": "2026-02-23"
    },
+   "drawn": {
+    "area_m2": 63114,
+    "area_official_m2": 58472.7,
+    "drawn_on": "2026-12-05",
+    "method": "위치도의 구역계 선을 OSM 기준점 7곳(구로3동주민센터 · 구로3동성당 · 구로3파출소 · 구로4동주민센터 · 서울영서초등학교 · 환경어린이공원 · 골말어린이공원)으로 맞춰 따라 그림 — 기준점 오차 최대 4.9m",
+    "source_note": "2026년 제1차 선정위원회 보도자료 첨부 PDF 위치도 p.4쪽",
+    "source_url": "https://www.seoul.go.kr/news/news_report.do?nttNo=452868"
+   },
    "existing_households": null,
-   "geo": "building",
+   "geo": "drawn",
    "households": null,
    "households_rental": null,
    "households_sale": null,
@@ -5465,8 +5513,16 @@
    "dates": {
     "selected": "2026-02-23"
    },
+   "drawn": {
+    "area_m2": 10331,
+    "area_official_m2": 9863.5,
+    "drawn_on": "2026-12-05",
+    "method": "위치도의 구역계 선을 OSM 기준점 6곳(천연동주민센터 · 평동교회 · 교남동주민센터 · 동명여자중학교 · 서울금화초등학교 · 독립문삼호아파트)으로 맞춰 따라 그림 — 기준점 오차 최대 7.9m",
+    "source_note": "2026년 제1차 선정위원회 보도자료 첨부 PDF 위치도 p.6쪽",
+    "source_url": "https://www.seoul.go.kr/news/news_report.do?nttNo=452868"
+   },
    "existing_households": null,
-   "geo": "building",
+   "geo": "drawn",
    "households": null,
    "households_rental": null,
    "households_sale": null,
@@ -5671,8 +5727,16 @@
    "dates": {
     "selected": "2026-11-12"
    },
+   "drawn": {
+    "area_m2": 78871,
+    "area_official_m2": 76753,
+    "drawn_on": "2026-12-05",
+    "method": "위치도의 구역계 선을 OSM 기준점 8곳(대영중학교 · 대림3동성당 · 대림119안전센터 · 신길5동주민센터 · 신길6동주민센터 · 영신고등학교 · 우리은행 · 대림3동주민센터)으로 맞춰 따라 그림 — 기준점 오차 최대 8.7m",
+    "source_note": "2026년 제4차 선정위원회 보도자료 첨부 PDF 위치도 p4쪽",
+    "source_url": "https://www.seoul.go.kr/news/news_report.do?nttNo=470318"
+   },
    "existing_households": null,
-   "geo": "building",
+   "geo": "drawn",
    "households": null,
    "households_rental": null,
    "households_sale": null,
@@ -5709,8 +5773,16 @@
    "dates": {
     "selected": "2026-11-12"
    },
+   "drawn": {
+    "area_m2": 49601,
+    "area_official_m2": 45200,
+    "drawn_on": "2026-12-05",
+    "method": "위치도의 구역계 선을 OSM 기준점 5곳(강북성복교회 · 쌍문2동주민센터 · 서울가인초등학교 · 에덴아파트 · 금강아미움파크타운)으로 맞춰 따라 그림 — 기준점 오차 최대 4.7m",
+    "source_note": "2026년 제4차 선정위원회 보도자료 첨부 PDF 위치도 p5쪽",
+    "source_url": "https://www.seoul.go.kr/news/news_report.do?nttNo=470318"
+   },
    "existing_households": null,
-   "geo": "building",
+   "geo": "drawn",
    "households": null,
    "households_rental": null,
    "households_sale": null,
@@ -5747,8 +5819,16 @@
    "dates": {
     "selected": "2026-11-12"
    },
+   "drawn": {
+    "area_m2": 52966,
+    "area_official_m2": 52552,
+    "drawn_on": "2026-12-05",
+    "method": "위치도의 구역계 선을 OSM 기준점 5곳(천호3동주민센터 · 서울천일초등학교 · 서울천호3동우편취급국 · GS25천호은혜점 · CU천호제일점)으로 맞춰 따라 그림 — 기준점 오차 최대 11.8m",
+    "source_note": "2026년 제4차 선정위원회 보도자료 첨부 PDF 위치도 p5쪽",
+    "source_url": "https://www.seoul.go.kr/news/news_report.do?nttNo=470318"
+   },
    "existing_households": null,
-   "geo": "building",
+   "geo": "drawn",
    "households": null,
    "households_rental": null,
    "households_sale": null,
