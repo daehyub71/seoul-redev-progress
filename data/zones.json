@@ -3847,8 +3847,16 @@
    "dates": {
     "selected": "2025-11-03"
    },
+   "drawn": {
+    "area_m2": 63534,
+    "area_official_m2": 66986.2,
+    "drawn_on": "2026-12-05",
+    "method": "위치도의 구역계 선을 OSM 기준점 5곳(이태원어린이공원 · 이태원부군당역사공원 · 이태원동물병원 · 이태원우체국 · 인도대사관저)으로 맞춰 따라 그림 — 기준점 오차 최대 14.7m",
+    "source_note": "2025년 제5차 선정위원회 보도자료 첨부 PDF 위치도 5쪽",
+    "source_url": "https://www.seoul.go.kr/news/news_report.do?nttNo=445987"
+   },
    "existing_households": null,
-   "geo": "building",
+   "geo": "drawn",
    "households": null,
    "households_rental": null,
    "households_sale": null,
@@ -3999,8 +4007,16 @@
    "dates": {
     "selected": "2025-12-16"
    },
+   "drawn": {
+    "area_m2": 56798,
+    "area_official_m2": 58162.0,
+    "drawn_on": "2026-12-05",
+    "method": "위치도의 구역계 선을 OSM 기준점 5곳(신길1동 주민센터 · 성애병원 · 서울영신초등학교 · 대방경남아너스빌아파트 · 서울여성플라자)으로 맞춰 따라 그림 — 기준점 오차 최대 12.8m",
+    "source_note": "2025년 제6차 선정위원회 보도자료 첨부 PDF 위치도 5쪽",
+    "source_url": "https://www.seoul.go.kr/news/news_report.do?nttNo=448762"
+   },
    "existing_households": null,
-   "geo": "building",
+   "geo": "drawn",
    "households": null,
    "households_rental": null,
    "households_sale": null,
@@ -4037,8 +4053,16 @@
    "dates": {
     "selected": "2025-12-16"
    },
+   "drawn": {
+    "area_m2": 46536,
+    "area_official_m2": 42810.6,
+    "drawn_on": "2026-12-05",
+    "method": "위치도의 구역계 선을 OSM 기준점 6곳(정릉1동 주민센터 · 정릉우성아파트 · 정릉2차e편한세상아파트 · 성북성심의원 · 매원초등학교 · 고명중학교)으로 맞춰 따라 그림 — 기준점 오차 최대 6.1m",
+    "source_note": "2025년 제6차 선정위원회 보도자료 첨부 PDF 위치도 5쪽",
+    "source_url": "https://www.seoul.go.kr/news/news_report.do?nttNo=448762"
+   },
    "existing_households": null,
-   "geo": "building",
+   "geo": "drawn",
    "households": null,
    "households_rental": null,
    "households_sale": null,
@@ -4075,8 +4099,16 @@
    "dates": {
     "selected": "2025-12-16"
    },
+   "drawn": {
+    "area_m2": 65241,
+    "area_official_m2": 66276.1,
+    "drawn_on": "2026-12-05",
+    "method": "위치도의 구역계 선을 OSM 기준점 5곳(무학교회 · 청춘극장 · 행당2동 주민센터 · 행당1동 주민센터 · 서울행현초등학교)으로 맞춰 따라 그림 — 기준점 오차 최대 3.7m",
+    "source_note": "2025년 제6차 선정위원회 보도자료 첨부 PDF 위치도 6쪽",
+    "source_url": "https://www.seoul.go.kr/news/news_report.do?nttNo=448762"
+   },
    "existing_households": null,
-   "geo": "building",
+   "geo": "drawn",
    "households": null,
    "households_rental": null,
    "households_sale": null,
@@ -4113,8 +4145,16 @@
    "dates": {
     "selected": "2025-12-16"
    },
+   "drawn": {
+    "area_m2": 43835,
+    "area_official_m2": 44718.7,
+    "drawn_on": "2026-12-05",
+    "method": "위치도의 구역계 선을 OSM 기준점 5곳(영광굴비정식 · GS25마포대흥로점 · 마포닭곰탕본점 · 동양엔파트아파트 · 참소망교회)으로 맞춰 따라 그림 — 기준점 오차 최대 2.4m",
+    "source_note": "2025년 제6차 선정위원회 보도자료 첨부 PDF 위치도 6쪽",
+    "source_url": "https://www.seoul.go.kr/news/news_report.do?nttNo=448762"
+   },
    "existing_households": null,
-   "geo": "building",
+   "geo": "drawn",
    "households": null,
    "households_rental": null,
    "households_sale": null,
@@ -4189,8 +4229,16 @@
    "dates": {
     "selected": "2025-12-16"
    },
+   "drawn": {
+    "area_m2": 28678,
+    "area_official_m2": 30222.2,
+    "drawn_on": "2026-12-05",
+    "method": "위치도의 구역계 선을 OSM 기준점 5곳(신사2동주민센터 · 서울서신초등학교 · 숭실고등학교 · 숭실중학교 · 상신중학교)으로 맞춰 따라 그림 — 기준점 오차 최대 7.3m",
+    "source_note": "2025년 제6차 선정위원회 보도자료 첨부 PDF 위치도 7쪽",
+    "source_url": "https://www.seoul.go.kr/news/news_report.do?nttNo=448762"
+   },
    "existing_households": null,
-   "geo": "building",
+   "geo": "drawn",
    "households": null,
    "households_rental": null,
    "households_sale": null,
@@ -5493,8 +5541,16 @@
    "dates": {
     "selected": "2026-07-29"
    },
+   "drawn": {
+    "area_m2": 33427,
+    "area_official_m2": 31677,
+    "drawn_on": "2026-12-05",
+    "method": "위치도의 구역계 선을 OSM 기준점 5곳(장훈고등학교 · 서울신길초등학교 · 약산약국 · 대방역 · 신길1동 주민센터)으로 맞춰 따라 그림 — 기준점 오차 최대 11.6m",
+    "source_note": "2026년 제3차 선정위원회 보도자료 첨부 한글 파일 위치도",
+    "source_url": "https://www.seoul.go.kr/news/news_report.do?nttNo=462965"
+   },
    "existing_households": null,
-   "geo": "building",
+   "geo": "drawn",
    "households": null,
    "households_rental": null,
    "households_sale": null,
@@ -5531,8 +5587,16 @@
    "dates": {
     "selected": "2026-07-29"
    },
+   "drawn": {
+    "area_m2": 133826,
+    "area_official_m2": 129814.1,
+    "drawn_on": "2026-12-05",
+    "method": "위치도의 구역계 선을 OSM 기준점 5곳(선일초등학교 · 선일여자고등학교 · 선일중학교 · 연신내역(3호선) · 좌월공원)으로 맞춰 따라 그림 — 기준점 오차 최대 12.9m",
+    "source_note": "2026년 제3차 선정위원회 보도자료 첨부 한글 파일 위치도",
+    "source_url": "https://www.seoul.go.kr/news/news_report.do?nttNo=462965"
+   },
    "existing_households": null,
-   "geo": "building",
+   "geo": "drawn",
    "households": null,
    "households_rental": null,
    "households_sale": null,
