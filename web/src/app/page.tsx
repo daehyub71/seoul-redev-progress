@@ -10,7 +10,7 @@ import { DesktopChips, MobileChips } from "@/components/map/FilterBar";
 import MapOverlays from "@/components/map/MapOverlays";
 import MobileSheet, { type SheetLevel } from "@/components/map/MobileSheet";
 import ZoneList from "@/components/map/ZoneList";
-import type { BaseKey, MapView, PanTarget } from "@/components/map/constants";
+import type { BaseKey, MapView } from "@/components/map/constants";
 import { type MapFilter, applyMapFilter, parseMapQuery, sortZones, toMapQuery } from "@/lib/filter";
 import { useSite } from "@/lib/useSite";
 import type { Zone } from "@/lib/types";
@@ -61,8 +61,8 @@ export default function MapPage() {
   const [view, setView] = useState<MapView | null>(null);
   const [map, setMap] = useState<L.Map | null>(null);
   const [base, setBase] = useState<BaseKey>("gray");
-  const [pan, setPan] = useState<PanTarget | null>(null);
-  const [sheet, setSheet] = useState<SheetLevel>("min");
+  // 휴대폰 시트: 사용자가 누른 높이, 아직 안 눌렀으면 구역이 있을 때 중간 · 없으면 접힌 상태
+  const [sheetPick, setSheetPick] = useState<SheetLevel | null>(null);
 
   /** 바꿀 항목만 넘기면 나머지는 주소창의 현재 값을 따른다 */
   const update = useCallback((patch: Partial<MapFilter>) => {
@@ -84,15 +84,14 @@ export default function MapPage() {
   const selectZone = useCallback(
     (id: string) => {
       update({ zone: id });
-      setSheet("mid");
+      setSheetPick("mid");
     },
     [update],
   );
   const pickZone = useCallback(
     (z: Zone) => {
-      update({ zone: z.id });
-      setPan((p) => ({ lat: z.center.lat, lng: z.center.lng, seq: (p?.seq ?? 0) + 1 }));
-      setSheet("mid");
+      update({ zone: z.id }); // 지도는 주소창의 구역을 보고 그 구역에 맞춘다
+      setSheetPick("mid");
     },
     [update],
   );
@@ -162,7 +161,7 @@ export default function MapPage() {
 
       <div className="relative flex min-h-0 flex-1">
         {site ? (
-          <MobileSheet level={sheet} onLevel={setSheet}>
+          <MobileSheet level={sheetPick ?? (filter.zone !== null ? "mid" : "min")} onLevel={setSheetPick}>
             {panelBody}
           </MobileSheet>
         ) : null}
@@ -175,7 +174,6 @@ export default function MapPage() {
               selectedId={filter.zone}
               layers={filter.layers}
               base={base}
-              panTo={pan}
               onSelect={selectZone}
               onView={setView}
               onMapReady={onMapReady}

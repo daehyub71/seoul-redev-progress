@@ -11,10 +11,3 @@ export interface MapView {
   bounds: [number, number, number, number];
   zoom: number;
 }
-
-/** 목록에서 고른 구역으로 옮길 자리 (seq 가 바뀔 때마다 옮긴다) */
-export interface PanTarget {
-  lat: number;
-  lng: number;
-  seq: number;
-}

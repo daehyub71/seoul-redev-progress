@@ -11,7 +11,7 @@ import { effectiveStage } from "@/lib/timeline";
 import type { LayerKey } from "@/lib/filter";
 import type { School, SiteData, Zone } from "@/lib/types";
 
-import type { BaseKey, MapView, PanTarget } from "./constants";
+import type { BaseKey, MapView } from "./constants";
 import { VWORLD_KEY } from "./constants";
 import { Bounds, OnbidLayer, RailLayer, SchoolLayer, SubwayLayer, inBounds } from "./layers";
 
@@ -22,7 +22,6 @@ export interface MapCanvasProps {
   selectedId: string | null;
   layers: LayerKey[];
   base: BaseKey;
-  panTo: PanTarget | null;
   onSelect: (id: string) => void;
   onView: (v: MapView) => void;
   onMapReady: (map: L.Map) => void;
@@ -32,6 +31,8 @@ export interface MapCanvasProps {
 const LABEL_CAP = 80;
 /** 라벨이 나타나는 줌 */
 const LABEL_ZOOM = 15;
+/** 고른 구역에 맞출 때 최대 줌 */
+const FIT_MAX_ZOOM = 16;
 
 /** 구역 경계 파일 (zones.geojson) — properties.id 로 구역과 잇는다 */
 type ZoneShapes = FeatureCollection<Geometry, { id: string }>;
@@ -102,14 +103,13 @@ function ViewWatcher({ onChange }: { onChange: (v: MapView) => void }) {
   return null;
 }
 
-/** 고른 구역으로 옮긴다 (줌은 15 이상으로) */
-function PanTo({ target }: { target: PanTarget | null }) {
-  const map = useMap();
-  useEffect(() => {
-    if (!target) return;
-    map.flyTo([target.lat, target.lng], Math.max(map.getZoom(), LABEL_ZOOM));
-  }, [map, target]);
-  return null;
+/** 구역 한 개에 맞춘다 — 경계가 있으면 경계 전체, 없으면 중심 (최대 줌 16) */
+function fitTo(map: L.Map, item: { layer: L.FeatureGroup | L.CircleMarker; zone: Zone; circle: boolean }): void {
+  if (item.circle) {
+    map.setView([item.zone.center.lat, item.zone.center.lng], FIT_MAX_ZOOM);
+    return;
+  }
+  map.fitBounds((item.layer as L.FeatureGroup).getBounds(), { maxZoom: FIT_MAX_ZOOM, padding: [40, 40] });
 }
 
 /** 구역 면 · 점. 걸러진 구역만 그리고, 고른 구역만 진하게 한다. */
@@ -117,14 +117,18 @@ function ZoneShapesLayer({
   zones,
   selectedId,
   onSelect,
+  skipFitRef,
 }: {
   zones: Zone[];
   selectedId: string | null;
   onSelect: (id: string) => void;
+  /** 지도 안에서 고른 구역 id — 이 경우는 맞춤을 건너뛴다 */
+  skipFitRef: React.MutableRefObject<string | null>;
 }) {
   const map = useMap();
   const [shapes, setShapes] = useState<ZoneShapes | null>(null);
   const selectedRef = useRef<string | null>(selectedId);
+  const pendingFitRef = useRef<string | null>(null);
   const itemsRef = useRef(new Map<string, { layer: L.FeatureGroup | L.CircleMarker; zone: Zone; circle: boolean }>());
 
   useEffect(() => {
@@ -140,7 +144,7 @@ function ZoneShapesLayer({
     };
   }, []);
 
-  // 고른 구역이 바뀌면 두 개만 다시 칠한다 (전체를 다시 만들지 않는다)
+  // 고른 구역이 바뀌면 두 개만 다시 칠하고, 지도 밖에서 고른 것이면 그 구역에 맞춘다
   useEffect(() => {
     selectedRef.current = selectedId;
     for (const [id, item] of itemsRef.current) {
@@ -153,7 +157,22 @@ function ZoneShapesLayer({
         (item.layer as L.FeatureGroup).setStyle(zoneStyle(item.zone, sel));
       }
     }
-  }, [selectedId]);
+    if (selectedId === null) {
+      pendingFitRef.current = null;
+      return;
+    }
+    if (skipFitRef.current === selectedId) {
+      skipFitRef.current = null;
+      return;
+    }
+    const item = itemsRef.current.get(selectedId);
+    if (item) {
+      fitTo(map, item);
+      pendingFitRef.current = null;
+    } else {
+      pendingFitRef.current = selectedId; // 면을 아직 못 받았으면 받은 뒤에 맞춘다
+    }
+  }, [selectedId, map, skipFitRef]);
 
   // 걸러진 구역이 바뀌면 다시 그린다
   useEffect(() => {
@@ -183,6 +202,14 @@ function ZoneShapesLayer({
       items.set(zone.id, { layer: c, zone, circle: true });
     }
     itemsRef.current = items;
+    const pending = pendingFitRef.current;
+    if (pending !== null) {
+      const item = items.get(pending);
+      if (item) {
+        fitTo(map, item);
+        pendingFitRef.current = null;
+      }
+    }
 
     return () => {
       group.remove();
@@ -254,12 +281,20 @@ export default function MapCanvas({
   selectedId,
   layers,
   base,
-  panTo,
   onSelect,
   onView,
   onMapReady,
 }: MapCanvasProps) {
   const [view, setView] = useState<MapView | null>(null);
+  // 지도 안(면 · 라벨)에서 고른 것은 맞춤을 건너뛴다 — 목록 · 주소창에서 고른 것만 맞춘다
+  const skipFitRef = useRef<string | null>(null);
+  const handleMapSelect = useCallback(
+    (id: string) => {
+      skipFitRef.current = id;
+      onSelect(id);
+    },
+    [onSelect],
+  );
   // 범위 알림은 안정된 함수로 — 바뀔 때마다 지도가 다시 묻지 않게
   const handleView = useCallback(
     (v: MapView) => {
@@ -285,7 +320,7 @@ export default function MapCanvas({
       <MapHandle onReady={onMapReady} />
       <ViewWatcher onChange={handleView} />
       <BaseTiles base={base} />
-      <ZoneShapesLayer zones={zones} selectedId={selectedId} onSelect={onSelect} />
+      <ZoneShapesLayer zones={zones} selectedId={selectedId} onSelect={handleMapSelect} skipFitRef={skipFitRef} />
       {layers.includes("subway") ? <SubwayLayer zoom={zoom} bounds={bounds} /> : null}
       {railOn && site.railLines ? (
         <RailLayer lines={site.railLines} stations={site.railStations ?? []} />
@@ -294,8 +329,7 @@ export default function MapCanvas({
         <SchoolLayerLoader zoom={zoom} bounds={bounds} />
       ) : null}
       {onbidOn && site.onbid ? <OnbidLayer units={site.onbid} /> : null}
-      <ZoneLabels zones={zones} view={view} onSelect={onSelect} />
-      <PanTo target={panTo} />
+      <ZoneLabels zones={zones} view={view} onSelect={handleMapSelect} />
     </MapContainer>
   );
 }
