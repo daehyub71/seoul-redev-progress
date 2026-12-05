@@ -4987,8 +4987,16 @@
     "lng": 127.039639
    },
    "dates": {},
+   "drawn": {
+    "area_m2": 70138,
+    "area_official_m2": 66395.8,
+    "drawn_on": "2026-12-05",
+    "method": "위치도의 대상지 윤곽을 OSM 기준점 4곳(창림초 · 신도봉중 · 창1동주민센터 · 창북중)으로 회전 · 축척 · 이동만 맞춰 따라 그림 — 기준점 오차 최대 15.8m, 그림의 500m 원으로 축척 확인",
+    "source_note": "정비사업 정보몽땅 신속통합기획 후보지 위치도(항공사진)",
+    "source_url": "https://cleanup.seoul.go.kr/cleanup/view/publicIntgrPlanArea.do"
+   },
    "existing_households": null,
-   "geo": "building",
+   "geo": "drawn",
    "households": null,
    "households_rental": null,
    "households_sale": null,
@@ -5131,8 +5139,16 @@
     "lng": 127.13097
    },
    "dates": {},
+   "drawn": {
+    "area_m2": 42865,
+    "area_official_m2": 40592.7,
+    "drawn_on": "2026-12-05",
+    "method": "위치도의 대상지 윤곽을 OSM 기준점 5곳(천호초 · 강동초 · 천일중 · 천일초 · 천동초)으로 회전 · 축척 · 이동만 맞춰 따라 그림 — 기준점 오차 최대 9.1m, 그림의 500m 원으로 축척 확인",
+    "source_note": "정비사업 정보몽땅 신속통합기획 후보지 위치도(항공사진)",
+    "source_url": "https://cleanup.seoul.go.kr/cleanup/view/publicIntgrPlanArea.do"
+   },
    "existing_households": null,
-   "geo": "building",
+   "geo": "drawn",
    "households": null,
    "households_rental": null,
    "households_sale": null,
@@ -5167,8 +5183,16 @@
     "lng": 126.980465
    },
    "dates": {},
+   "drawn": {
+    "area_m2": 22906,
+    "area_official_m2": 25194.8,
+    "drawn_on": "2026-12-05",
+    "method": "위치도의 대상지 윤곽을 OSM 기준점 4곳(정보산업고 · 삼일초 · 서문여중고 · 방배초)으로 회전 · 축척 · 이동만 맞춰 따라 그림 — 기준점 오차 최대 16.1m, 그림의 500m 원으로 축척 확인",
+    "source_note": "정비사업 정보몽땅 신속통합기획 후보지 위치도(항공사진)",
+    "source_url": "https://cleanup.seoul.go.kr/cleanup/view/publicIntgrPlanArea.do"
+   },
    "existing_households": null,
-   "geo": "building",
+   "geo": "drawn",
    "households": null,
    "households_rental": null,
    "households_sale": null,
@@ -5203,8 +5227,16 @@
     "lng": 126.947789
    },
    "dates": {},
+   "drawn": {
+    "area_m2": 60492,
+    "area_official_m2": 59308.3,
+    "drawn_on": "2026-12-05",
+    "method": "위치도의 대상지 윤곽을 OSM 기준점 4곳(노량진역(지하철) · 송학대공원 · 영본초 · 본동초)으로 회전 · 축척 · 이동만 맞춰 따라 그림 — 기준점 오차 최대 11.4m, 그림의 500m 원으로 축척 확인",
+    "source_note": "정비사업 정보몽땅 신속통합기획 후보지 위치도(항공사진)",
+    "source_url": "https://cleanup.seoul.go.kr/cleanup/view/publicIntgrPlanArea.do"
+   },
    "existing_households": null,
-   "geo": "building",
+   "geo": "drawn",
    "households": null,
    "households_rental": null,
    "households_sale": null,
@@ -5239,8 +5271,16 @@
     "lng": 126.880399
    },
    "dates": {},
+   "drawn": {
+    "area_m2": 29740,
+    "area_official_m2": 27306.8,
+    "drawn_on": "2026-12-05",
+    "method": "위치도의 대상지 윤곽을 OSM 기준점 4곳(구로2동주민센터 · 고려대구로병원 · 구일중학교 · 구일고등학교)으로 회전 · 축척 · 이동만 맞춰 따라 그림 — 기준점 오차 최대 16.4m, 그림의 500m 원으로 축척 확인",
+    "source_note": "정비사업 정보몽땅 신속통합기획 후보지 위치도(항공사진)",
+    "source_url": "https://cleanup.seoul.go.kr/cleanup/view/publicIntgrPlanArea.do"
+   },
    "existing_households": null,
-   "geo": "building",
+   "geo": "drawn",
    "households": null,
    "households_rental": null,
    "households_sale": null,
@@ -5347,8 +5387,16 @@
     "lng": 126.917172
    },
    "dates": {},
+   "drawn": {
+    "area_m2": 79437,
+    "area_official_m2": 77001.2,
+    "drawn_on": "2026-12-05",
+    "method": "위치도의 대상지 윤곽을 OSM 기준점 4곳(충암고등학교 · 응암우성아파트 · 명지대학교인문캠퍼스 · 북가좌2동주민센터)으로 회전 · 축척 · 이동만 맞춰 따라 그림 — 기준점 오차 최대 15.3m, 그림의 500m 원으로 축척 확인",
+    "source_note": "정비사업 정보몽땅 신속통합기획 후보지 위치도(항공사진)",
+    "source_url": "https://cleanup.seoul.go.kr/cleanup/view/publicIntgrPlanArea.do"
+   },
    "existing_households": null,
-   "geo": "building",
+   "geo": "drawn",
    "households": null,
    "households_rental": null,
    "households_sale": null,
