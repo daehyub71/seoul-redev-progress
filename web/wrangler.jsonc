@@ -1,0 +1,12 @@
+// Cloudflare Workers 정적 자산 배포 — 서버 코드 없이 `out/`(next build 정적 export)만 올린다.
+// 이 파일이 없으면 wrangler 가 Next.js 를 서버 앱으로 보고 OpenNext 변환을 시도해 실패한다.
+{
+  "name": "seoul-redev-progress",
+  "compatibility_date": "2026-12-05",
+  "workers_dev": true,
+  "preview_urls": false,
+  "assets": {
+    "directory": "./out",
+    "not_found_handling": "404-page"
+  }
+}

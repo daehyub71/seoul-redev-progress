@@ -11,6 +11,9 @@ import type { SiteData, SourceState } from "../src/lib/types";
 const RAIL_BASE = "https://seoul-rail-progress.vercel.app/data/";
 const ONBID_ITEMS_URL = "https://raw.githubusercontent.com/daehyub71/sudogwon-onbid/data/items.json";
 const TIMEOUT_MS = 60_000;
+// 실거래 파일은 main 에 없고 data 브랜치에만 있다 (D27) — 깃허브 연동 빌드(Cloudflare)에서는 여기서 받는다
+const DATA_BRANCH_BASE = process.env.DATA_BRANCH_BASE ?? "https://raw.githubusercontent.com/daehyub71/seoul-redev-progress/data/";
+const FETCH_CONCURRENCY = 16;
 
 const WEB_ROOT = process.cwd();
 const DATA_DIR = path.resolve(WEB_ROOT, "../data");
@@ -84,9 +87,41 @@ async function copyTrades(): Promise<number> {
   return files.length;
 }
 
+/**
+ * 로컬 ../data 에 실거래 요약이 없으면(main 만 받은 빌드) data 브랜치에서 요약과 구역별 파일을 받아 채운다.
+ * 받지 못하면 경고만 남긴다 — 실거래 화면만 비고 빌드는 계속한다.
+ */
+async function ensureTradesFromDataBranch(): Promise<void> {
+  if (existsSync(path.join(DATA_DIR, "trades_index.json"))) return;
+  try {
+    const index = (await fetchJson(DATA_BRANCH_BASE + "trades_index.json")) as RawTradesIndex;
+    await writeFile(path.join(DATA_DIR, "trades_index.json"), JSON.stringify(index), "utf8");
+    const dir = path.join(DATA_DIR, "trades");
+    await mkdir(dir, { recursive: true });
+    const ids = Object.keys(index.zones);
+    let got = 0;
+    for (let i = 0; i < ids.length; i += FETCH_CONCURRENCY) {
+      const batch = ids.slice(i, i + FETCH_CONCURRENCY);
+      const results = await Promise.all(
+        batch.map(async (id) => {
+          const res = await fetch(`${DATA_BRANCH_BASE}trades/${encodeURIComponent(id)}.json`, { signal: AbortSignal.timeout(TIMEOUT_MS) });
+          if (res.status !== 200) return 0; // 구역 파일이 없는 구역(거래는 요약만)도 있다
+          await writeFile(path.join(dir, `${id}.json`), await res.text(), "utf8");
+          return 1;
+        }),
+      );
+      got += results.reduce<number>((a, b) => a + b, 0);
+    }
+    console.log(`data 브랜치에서 실거래 요약 1 · 구역 파일 ${got}개를 받음`);
+  } catch (e) {
+    console.warn(`경고: data 브랜치 실거래를 받지 못함 — ${String(e)}`);
+  }
+}
+
 async function main(): Promise<void> {
   const sourceDir = process.env.PREPARE_SOURCE_DIR || undefined;
   await mkdir(OUT_DIR, { recursive: true });
+  await ensureTradesFromDataBranch();
 
   const zones = await readDataJson<{ official_as_of: string; zones: RawZone[] }>("zones.json");
   const geojson = await readDataJson<{ features: { properties: { id: string } | null; geometry: { type: string; coordinates: unknown } | null }[] }>("zones.geojson");
