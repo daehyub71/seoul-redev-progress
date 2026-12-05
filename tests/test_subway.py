@@ -32,8 +32,8 @@ def _feature(collection: dict[str, Any], name: str) -> dict[str, Any]:
 def test_build_query_contains_bbox_and_route_filters() -> None:
     query = subway.build_query((37.40, 126.75, 37.72, 127.20))
     assert "(37.4,126.75,37.72,127.2)" in query
-    assert '["route"~"^(subway|light_rail)$"]' in query
-    assert 'node["station"="subway"]' in query
+    assert '["route"~"^(subway|light_rail|train)$"]' in query
+    assert 'node["station"~"^(subway|train)$"]' in query
     assert "out geom;" in query
 
 
@@ -224,3 +224,58 @@ def test_parse_lines_groups_direction_variants_by_ref() -> None:
     assert features[0]["properties"] == {"name": "서울 지하철 7호선", "ref": "7", "colour": "#7D4E24"}
     assert features[0]["geometry"]["type"] == "MultiLineString"
     assert len(features[0]["geometry"]["coordinates"]) == 2
+
+
+def test_build_query_includes_train_relations_for_filtering() -> None:
+    # 수도권 전철(신분당선 · 수인분당선 · 경의중앙선 등)은 route=train 으로 태그된다 — 질의에 넣고 거른다
+    query = subway.build_query((37.40, 126.75, 37.72, 127.20))
+    assert '["route"~"^(subway|light_rail|train)$"]' in query
+
+
+def _train_relation(rid: int, tags: dict[str, str], way: int) -> dict[str, Any]:
+    return {
+        "type": "relation",
+        "id": rid,
+        "tags": {"route": "train", **tags},
+        "members": [
+            {
+                "type": "way",
+                "ref": way,
+                "role": "",
+                "geometry": [{"lat": 37.5, "lon": 127.0}, {"lat": 37.5, "lon": 127.01}],
+            }
+        ],
+    }
+
+
+def test_parse_lines_includes_seoul_metro_train_relations() -> None:
+    # 수도권 전철 network 의 route=train 은 신분당선 · AREX 처럼 노선으로 낸다
+    elements = [
+        _train_relation(1, {"network": "수도권 전철", "ref": "신분당", "name": "신분당선: 광교 → 신사"}, 10),
+        _train_relation(
+            2, {"ref": "AREX", "name": "인천국제공항철도 직통열차: 서울역 → 인천공항2터미널"}, 11
+        ),
+    ]
+    names = {f["properties"]["name"] for f in subway.parse_lines(elements)}
+    assert names == {"신분당선", "인천국제공항철도 직통열차"}
+
+
+def test_parse_lines_excludes_intercity_and_other_train_relations() -> None:
+    # KTX · ITX · 무궁화 · 코레일 network 는 수도권 노선이 아니다
+    elements = [
+        _train_relation(1, {"network": "KTX", "name": "경부선 KTX: 서울 → 부산"}, 10),
+        _train_relation(2, {"network": "코레일", "name": "호남선 무궁화호: 용산 → 목포"}, 11),
+        _train_relation(3, {"network": "코레일", "ref": "201", "name": "경부선 (서울역 행)"}, 12),
+    ]
+    assert subway.parse_lines(elements) == []
+
+
+def test_parse_stations_keeps_train_station_only_near_included_line() -> None:
+    # station=train 역은 포함된 노선 150 m 안에 있을 때만 남긴다 (KTX 전용 역 제외)
+    line_elements = [_train_relation(1, {"network": "수도권 전철", "ref": "경강", "name": "경강선"}, 10)]
+    lines = subway.parse_lines(line_elements)
+    tags = {"station": "train", "railway": "station"}
+    near = {"type": "node", "lat": 37.5001, "lon": 127.005, "tags": {**tags, "name": "근처"}}
+    far = {"type": "node", "lat": 37.9, "lon": 127.5, "tags": {**tags, "name": "먼곳"}}
+    names = [f["properties"]["name"] for f in subway.parse_stations([near, far], lines)]
+    assert names == ["근처"]

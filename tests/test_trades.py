@@ -909,3 +909,87 @@ def test_trades_fast_check_flags_rows_from_mismatch(tmp_path: Path) -> None:
     _write_outputs(tmp_path, outputs, ["zA"])
 
     assert any("rows_from" in line for line in _check_fast(tmp_path))
+
+
+def _run_meta(
+    trades: list[Trade], geo: FakeGeo, zones_meta: list[dict[str, Any]], end: datetime.date | None = None
+) -> tuple[dict[str, str], dict[str, Any]]:
+    """구역 A 하나와 구역 메타(대표 지번 · 구 이름)로 요약을 만든다."""
+    return summarize(
+        trades,
+        _zones_geojson(ZONE_A),
+        geo,
+        end=end,
+        fetched_through="2026-12-04",
+        zones_meta=zones_meta,
+    )
+
+
+def test_trades_detached_pool_includes_zone_lot_dong_without_trades() -> None:
+    """구역 안 거래는 없고 대표 지번(신정동)의 법정동에 단독 거래 5건 → 색인 항목만 생기고 파일은 없다."""
+    geo = _geo_for()  # 좌표가 없어 구역 안 거래는 하나도 없다
+    others = [_trade(**DETACHED, MNO=str(20 + i)) for i in range(5)]
+    meta = [{"id": "zA", "sgg": "양천구", "lot_text": "신정동 1012-22"}]
+
+    outputs, report = _run_meta(others, geo, meta)
+
+    entry = _index(outputs)["zones"]["zA"]
+    assert entry["count_24m"] == 0
+    assert entry["latest"] is None
+    assert entry["land_ppp"]["detached"] == {
+        "median": ppp(others[0]),
+        "n": 5,
+        "scope": "dong",
+        "dongs": ["신정동"],
+    }
+    assert "trades/zA.json" not in outputs
+    assert report["zones"] == 1
+
+
+def test_trades_zone_lot_dong_matches_administrative_dong_number() -> None:
+    """지번의 행정동 표기(신정2동)는 법정동(신정동) 코드로 찾는다."""
+    geo = _geo_for()
+    others = [_trade(**DETACHED, MNO=str(20 + i)) for i in range(5)]
+    meta = [{"id": "zA", "sgg": "양천구", "lot_text": "신정2동 1012-22"}]
+
+    outputs, _ = _run_meta(others, geo, meta)
+
+    assert _index(outputs)["zones"]["zA"]["land_ppp"]["detached"]["n"] == 5
+
+
+def test_trades_zone_without_known_dong_gets_no_index_entry() -> None:
+    """대표 지번이 없고 구역 안 거래도 없으면 색인 항목을 만들지 않는다(예전 동작 유지)."""
+    outputs, _ = _run_meta([_trade(**DETACHED)], _geo_for(), [{"id": "zA", "sgg": "양천구", "lot_text": ""}])
+
+    assert _index(outputs)["zones"] == {}
+
+
+def test_trades_report_counts_in_period_inside_trades() -> None:
+    """보고서에 최근 24개월 구역 안 거래 수(inside_24m)를 따로 남긴다. inside 는 전 기간이다."""
+    geo = _geo_for(((1012, 22, False), INSIDE_A))
+    _, report = _run([_trade(), _trade(CTRT_DAY="20200115")], geo)
+
+    assert report["inside"] == 2
+    assert report["inside_24m"] == 1
+
+
+def test_trades_fast_check_accepts_index_entry_without_file(tmp_path: Path) -> None:
+    from pipeline.trades import _check_fast
+
+    outputs, _ = _run_meta(
+        [_trade(**DETACHED, MNO=str(20 + i)) for i in range(5)],
+        _geo_for(),
+        [{"id": "zA", "sgg": "양천구", "lot_text": "신정동 1012-22"}],
+    )
+    _write_outputs(tmp_path, outputs, ["zA"])
+
+    assert _check_fast(tmp_path) == []
+
+
+def test_trades_fast_check_flags_missing_file_when_trades_in_period(tmp_path: Path) -> None:
+    from pipeline.trades import _check_fast
+
+    _write_outputs(tmp_path, _valid_outputs(), ["zA"])
+    (tmp_path / "trades" / "zA.json").unlink()
+
+    assert any("zA" in line for line in _check_fast(tmp_path))

@@ -47,6 +47,12 @@ _RUNTIME_ERROR: Final[str] = "runtime error"
 _NOT_OPERATING_KEYS: Final[tuple[str, ...]] = ("construction", "proposed", "disused", "abandoned")
 # 승강장·정류 구간은 노선 선형이 아니다
 _STOP_ROLE_PREFIXES: Final[tuple[str, ...]] = ("platform", "stop")
+# route=train 중 수도권 전철만 받는다 (KTX · ITX · 무궁화 · 새마을 · 코레일 일반선 제외)
+_SEOUL_METRO_NETWORKS: Final[frozenset[str]] = frozenset({"수도권 전철", "Seoul Metropolitan Subway"})
+# 공항철도 직통열차는 network 태그가 없고 ref 로 구별한다
+_SEOUL_METRO_REFS: Final[frozenset[str]] = frozenset({"AREX"})
+# station=train 역은 포함된 노선이 이 거리 안에 있을 때만 남긴다
+STATION_LINE_M: Final[float] = 150.0
 _LAT_M: Final[float] = 110540.0
 _LNG_M_AT_EQUATOR: Final[float] = 111320.0
 _EARTH_R_M: Final[float] = 6371000.0
@@ -79,10 +85,10 @@ def build_query(bbox: tuple[float, float, float, float] = BBOX) -> str:
     return (
         f"[out:json][timeout:{QUERY_TIMEOUT_S}];\n"
         "(\n"
-        f'  relation["type"="route"]["route"~"^(subway|light_rail)$"]'
+        f'  relation["type"="route"]["route"~"^(subway|light_rail|train)$"]'
         '[!"construction"][!"proposed"][!"disused"][!"abandoned"]'
         f"{box};\n"
-        f'  node["station"="subway"]["railway"="station"]{box};\n'
+        f'  node["station"~"^(subway|train)$"]["railway"="station"]{box};\n'
         f'  node["station"="subway"]["public_transport"="station"]{box};\n'
         ");\n"
         "out geom;\n"
@@ -283,6 +289,17 @@ def _is_operating(tags: dict[str, str]) -> bool:
     return not any(key in tags for key in _NOT_OPERATING_KEYS)
 
 
+def _is_included_route(tags: dict[str, str]) -> bool:
+    # 지하철·경전철은 모두, route=train 은 수도권 전철 network 또는 공항철도 직통만
+    route = tags.get("route", "")
+    if route in ("subway", "light_rail"):
+        return True
+    if route == "train":
+        network = tags.get("network", "")
+        return network in _SEOUL_METRO_NETWORKS or tags.get("ref", "").strip() in _SEOUL_METRO_REFS
+    return False
+
+
 def _line_name(name: str) -> str:
     # "서울 지하철 7호선: 도봉산 → 석남" 처럼 방향·구간이 붙은 이름에서 노선 이름만 남긴다
     return name.split(":", 1)[0].strip()
@@ -307,7 +324,7 @@ def parse_lines(elements: Sequence[Element]) -> list[dict[str, Any]]:
     relations = sorted((e for e in elements if e.get("type") == "relation"), key=lambda e: int(e["id"]))
     for relation in relations:
         tags: dict[str, str] = relation.get("tags", {})
-        if not _is_operating(tags):
+        if not _is_operating(tags) or not _is_included_route(tags):
             continue
         name = _line_name(tags.get("name", ""))
         ref = tags.get("ref", "").strip()
@@ -357,11 +374,31 @@ def parse_lines(elements: Sequence[Element]) -> list[dict[str, Any]]:
     return features
 
 
-def parse_stations(elements: Sequence[Element]) -> list[dict[str, Any]]:
-    """운영 역(station=subway)을 뽑아 같은 이름 150 m 안은 하나로 합친다.
+def _near_line(lat: float, lng: float, line_features: Sequence[dict[str, Any]]) -> bool:
+    # 포함된 노선 선분 가운데 STATION_LINE_M 안에 드는 것이 있는지
+    for feature in line_features:
+        geometry = feature["geometry"]
+        coords = geometry["coordinates"]
+        parts = coords if geometry["type"] == "MultiLineString" else [coords]
+        for part in parts:
+            for a, b in zip(part, part[1:], strict=False):
+                # 좌표는 [경도, 위도]
+                if _perp_distance_m((lat, lng), (a[1], a[0]), (b[1], b[0]), lat) <= STATION_LINE_M:
+                    return True
+    return False
+
+
+def parse_stations(
+    elements: Sequence[Element], line_features: Sequence[dict[str, Any]] = ()
+) -> list[dict[str, Any]]:
+    """운영 역을 뽑아 같은 이름 150 m 안은 하나로 합친다.
+
+    station=subway 역은 그대로 받는다. station=train 역(수도권 전철 등)은
+    포함된 노선 150 m 안에 있을 때만 받는다 — KTX 전용 역을 빼기 위해서다.
 
     Args:
         elements: Overpass 응답 elements.
+        line_features: parse_lines 가 낸 노선 Feature 목록.
 
     Returns:
         Point Feature 목록. 이름·위도·경도 순으로 정렬.
@@ -371,9 +408,11 @@ def parse_stations(elements: Sequence[Element]) -> list[dict[str, Any]]:
         if e.get("type") != "node" or "lat" not in e or "lon" not in e:
             continue
         tags: dict[str, str] = e.get("tags", {})
-        if tags.get("station") != "subway":
+        if tags.get("station") not in ("subway", "train"):
             continue
         if tags.get("railway") != "station" and tags.get("public_transport") != "station":
+            continue
+        if tags["station"] == "train" and not _near_line(float(e["lat"]), float(e["lon"]), line_features):
             continue
         name = tags.get("name", "").strip()
         if not name:
@@ -415,7 +454,7 @@ def build_collection(elements: Sequence[Element]) -> dict[str, Any]:
     return {
         "type": "FeatureCollection",
         "attribution": ATTRIBUTION,
-        "features": parse_lines(elements) + parse_stations(elements),
+        "features": (lines := parse_lines(elements)) + parse_stations(elements, lines),
     }
 
 
