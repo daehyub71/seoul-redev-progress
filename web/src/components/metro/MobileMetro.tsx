@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useMemo, useState } from "react";
 
 import { GROUP_COLOR, stageGroup } from "@/lib/format";
+import { effectiveStage } from "@/lib/timeline";
 import { lineRefs, stationsOfLine, type MetroData, type ZoneNear } from "@/lib/metro";
 
 import { ZoneLink } from "./parts";
@@ -89,7 +90,7 @@ export default function MobileMetro({ metro, near, radius, line, onLine }: Mobil
                       <div
                         key={zone.id}
                         className="rounded-lg border border-[#E1E4E9] bg-white px-3"
-                        style={{ borderLeft: `4px solid ${GROUP_COLOR[stageGroup(zone.stage)]}` }}
+                        style={{ borderLeft: `4px solid ${GROUP_COLOR[stageGroup(effectiveStage(zone))]}` }}
                       >
                         <ZoneLink zone={zone} distM={distM} />
                       </div>

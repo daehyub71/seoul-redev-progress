@@ -1,5 +1,6 @@
 // 노선도판 순수 함수 — 도식 경로 · 반경 안 구역 · 노선 역 순서 · 확대 · 축척.
 import { stageGroup } from "./format";
+import { effectiveStage } from "./timeline";
 import type { LatLng, Zone } from "./types";
 
 /** data/metro.json 의 역 (x · y 는 격자 px) */
@@ -149,7 +150,7 @@ export function zonesNearStation(station: MetroStation, zones: Zone[], radiusM: 
     if (distM <= radiusM) out.push({ zone, distM });
   }
   return out.sort(
-    (p, q) => stageGroup(q.zone.stage) - stageGroup(p.zone.stage) || p.distM - q.distM,
+    (p, q) => stageGroup(effectiveStage(q.zone)) - stageGroup(effectiveStage(p.zone)) || p.distM - q.distM,
   );
 }
 

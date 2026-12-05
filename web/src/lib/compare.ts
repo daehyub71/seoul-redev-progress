@@ -1,6 +1,6 @@
 // 구역 비교 (F30) — 고른 구역 목록(주소창 ids · localStorage), 표의 행 값.
 import { formatAmount, KIND_LABEL, STAGE_LABEL, stageGroup } from "./format";
-import { effectiveStage } from "./timeline";
+import { designationDate, effectiveStage } from "./timeline";
 import type { StageGroup, Zone } from "./types";
 
 /** 저장소 키 (구역 상세의 「비교에 담기」와 같다) */
@@ -13,8 +13,23 @@ export const MAX_COMPARE = 4;
  * @param search location.search (예: ?ids=a,b)
  */
 export function parseIds(search: string): string[] {
-  const raw = new URLSearchParams(search).get("ids") ?? "";
-  return normalizeIds(raw.split(","));
+  // URLSearchParams 는 쓰지 않는다: 값을 먼저 풀면 id 안의 , 가 구분자로 바뀐다
+  const part = search.replace(/^\?/, "").split("&").find((p) => p.startsWith("ids="));
+  if (!part) return [];
+  const ids = part.slice("ids=".length).split(",").map(safeDecode);
+  return normalizeIds(ids);
+}
+
+/**
+ * 퍼센트 인코딩을 푼다. 잘못된 인코딩이면 원문을 그대로 쓴다.
+ * @param s 인코딩된 문자열
+ */
+function safeDecode(s: string): string {
+  try {
+    return decodeURIComponent(s);
+  } catch {
+    return s;
+  }
 }
 
 /**
@@ -55,7 +70,7 @@ export function removeId(ids: string[], id: string): string[] {
  * @param ids 구역 id 목록
  */
 export function compareHref(ids: string[]): string {
-  return ids.length > 0 ? `/compare/?ids=${ids.join(",")}` : "/compare/";
+  return ids.length > 0 ? `/compare/?ids=${ids.map(encodeURIComponent).join(",")}` : "/compare/";
 }
 
 /**
@@ -155,7 +170,7 @@ export function compareRows(zones: Zone[]): CompareRow[] {
     },
     perZone("계획 세대수", "planned", (z) => households(z.households), true),
     perZone("기존 세대수", "existing", (z) => households(z.existingHouseholds)),
-    perZone("구역 지정", "designated", (z) => dateOf(z, ["designated", "zone_first"])),
+    perZone("구역 지정", "designated", (z) => designationDate(z) ?? "—"),
     perZone("조합 설립", "association", (z) => dateOf(z, ["association"])),
     perZone("사업시행인가", "project", (z) => dateOf(z, ["project_first"])),
     perZone("관리처분인가", "disposal", (z) => dateOf(z, ["disposal_first"])),

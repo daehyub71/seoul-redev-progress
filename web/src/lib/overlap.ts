@@ -7,7 +7,18 @@ export type Polygon = [number, number][][];
 export type Shape = Polygon[];
 
 const EARTH_RADIUS_M = 6371000;
-const METERS_PER_DEG_LAT = 111320;
+/**
+ * 위도 lat 에서 1도당 미터 (남북 · 동서). 타원체 근사식, 점의 위도에서 잰다.
+ * @param lat 위도(도)
+ * @returns 남북 1도 · 동서 1도의 길이(m)
+ */
+function metersPerDeg(lat: number): { lat: number; lng: number } {
+  const p = (lat * Math.PI) / 180;
+  return {
+    lat: 111132.92 - 559.82 * Math.cos(2 * p) + 1.175 * Math.cos(4 * p),
+    lng: 111412.84 * Math.cos(p) - 93.5 * Math.cos(3 * p),
+  };
+}
 /** 500m 판정을 위한 bbox 여유(도). 위도 0.005° ≈ 556m, 경도는 cos(위도)로 나눠 쓴다. */
 const BOX_MARGIN_LAT = 0.005;
 const NEAR_M = 500;
@@ -63,9 +74,10 @@ export function nearRail(center: LatLng, stations: RailStation[] | null): NearRa
  */
 export function nearRailLine(center: LatLng, lines: RailLine[] | null): NearRail | null {
   if (!lines || lines.length === 0) return null;
-  // 중심 주변 평면 근사 (m)
-  const kx = METERS_PER_DEG_LAT * Math.cos((center.lat * Math.PI) / 180);
-  const ky = METERS_PER_DEG_LAT;
+  // 중심 주변 평면 근사 (m), 중심 위도 기준
+  const m = metersPerDeg(center.lat);
+  const kx = m.lng;
+  const ky = m.lat;
   let best: RailLine | null = null;
   let bestD = Infinity;
   for (const line of lines) {
@@ -118,8 +130,9 @@ export function pointInShape(lng: number, lat: number, shape: Shape): boolean {
  * @param shape 구역 도형
  */
 export function distToBoundaryM(lng: number, lat: number, shape: Shape): number {
-  const kx = METERS_PER_DEG_LAT * Math.cos((lat * Math.PI) / 180);
-  const ky = METERS_PER_DEG_LAT;
+  const m = metersPerDeg(lat);
+  const kx = m.lng;
+  const ky = m.lat;
   let best = Infinity;
   for (const polygon of shape) {
     for (const ring of polygon) {

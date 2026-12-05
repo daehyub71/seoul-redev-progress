@@ -70,6 +70,17 @@ describe("zonesNearStation", () => {
     expect(result[1].distM).toBeLessThan(100);
   });
 
+  it("정렬 단계 묶음은 확인된 변경(effectiveStage)을 따른다", () => {
+    // 확인된 변경으로 designated(묶음 1)가 된 selected(묶음 0) 구역은 같은 거리의 planned 보다 앞에 온다
+    const planned = zone("planned", 37.5, 126.94, "planned"); // 0m, 묶음 0
+    const updated = {
+      ...zone("updated", 37.5005, 126.94, "selected"), // ~55m
+      update: { stage: "designated", date: "2026-11-19", sourceUrl: "https://example.test/a", checkedOn: "2026-12-04" },
+    } as unknown as Zone;
+    const result = zonesNearStation(station, [planned, updated], 900);
+    expect(result.map((r) => r.zone.id)).toEqual(["updated", "planned"]);
+  });
+
   it("returns nothing when no zone is in the radius", () => {
     const outside = zone("x", 37.6, 126.94, "planned");
     expect(zonesNearStation(station, [outside], 500)).toEqual([]);

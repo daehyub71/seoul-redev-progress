@@ -14,7 +14,7 @@ interface PathItem {
 }
 
 const REDEV_PATH: PathItem[] = [
-  { stage: "designated", label: "구역 지정", dateKeys: ["zone_first", "designated"] },
+  { stage: "designated", label: "구역 지정", dateKeys: [] }, // 날짜는 designationDate 로 찾는다
   { stage: "committee", label: "추진위 승인", dateKeys: ["committee"] },
   { stage: "association", label: "조합 설립", dateKeys: ["association"] },
   { stage: "design_review", label: "건축 심의", dateKeys: ["design_review"] },
@@ -54,6 +54,15 @@ export interface TimelineStep {
 }
 
 /**
+ * 구역 지정 날짜. zone_first 를 먼저 보고 없으면 designated 를 쓴다 (타임라인 · 비교 표 공용).
+ * @param zone 구역
+ * @returns 날짜 문자열 · 없으면 null
+ */
+export function designationDate(zone: Zone): string | null {
+  return zone.dates.zone_first || zone.dates.designated || null;
+}
+
+/**
  * 확인된 변경을 반영한 현재 단계. update 가 zone.stage 보다 뒤 단계일 때만 쓴다.
  * @param zone 구역
  */
@@ -82,7 +91,10 @@ export function timelineSteps(zone: Zone): TimelineStep[] {
   }
 
   return path.map((item, i) => {
-    const date = item.dateKeys.map((k) => zone.dates[k]).find((d): d is string => Boolean(d)) ?? null;
+    const date =
+      item.stage === "designated"
+        ? designationDate(zone)
+        : item.dateKeys.map((k) => zone.dates[k]).find((d): d is string => Boolean(d)) ?? null;
     const reached = item.stage !== null && currentIndex >= 0 && i <= currentIndex;
     const isUpdate = zone.update !== null && item.stage === zone.update.stage;
     return {

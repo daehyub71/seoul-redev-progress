@@ -64,6 +64,11 @@ describe("compareHref — 주소창에 남기기", () => {
     expect(compareHref([])).toBe("/compare/");
     expect(compareHref(["a", "b"])).toBe("/compare/?ids=a,b");
   });
+  it("id 의 & 와 , 는 인코딩하고, 읽을 때 되돌린다", () => {
+    const href = compareHref(["a&b", "c,d"]);
+    expect(href).toBe("/compare/?ids=a%26b,c%2Cd");
+    expect(parseIds(href.slice(href.indexOf("?")))).toEqual(["a&b", "c,d"]);
+  });
 });
 
 describe("저장소 (localStorage)", () => {
@@ -111,8 +116,8 @@ describe("compareRows — 비교 표", () => {
     expect(get("subway").cells[0].text).toBe("신대방삼거리 770m");
     expect(get("rail").cells[0].text).toBe("GTX-E 690m");
   });
-  it("designated 날짜가 없으면 zone_first 를 쓴다", () => {
+  it("구역 지정 날짜는 zone_first 를 designated 보다 먼저 쓴다 (타임라인과 같다)", () => {
     const rows = compareRows([zone("1", "상도15", { dates: { designated: "2026-01-01", zone_first: "2025-04-03" } })]);
-    expect(rows.find((r) => r.key === "designated")?.cells[0].text).toBe("2026-01-01");
+    expect(rows.find((r) => r.key === "designated")?.cells[0].text).toBe("2025-04-03");
   });
 });

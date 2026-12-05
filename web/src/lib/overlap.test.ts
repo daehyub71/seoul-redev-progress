@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 
-import { haversine, nearRail, onbid500m, onbidInside, shapeOf, type Shape } from "./overlap";
+import { distToBoundaryM, haversine, nearRail, onbid500m, onbidInside, shapeOf, type Shape } from "./overlap";
 import type { LatLng, OnbidUnit, RailStation } from "./types";
 
 // 손으로 만든 입력 — 실데이터가 아니다.
@@ -26,6 +26,15 @@ function unit(uid: string, p: LatLng): OnbidUnit {
 
 /** 한 변 200m 정사각형 (반지름 100m). */
 const square: Shape = shapeOf({ type: "Polygon", coordinates: [squareRing(CENTER, 100)] }) as Shape;
+
+describe("distToBoundaryM — 위도 보정 거리", () => {
+  it("위도 37.5° 에서 0.0045° 북쪽 점은 경계까지 약 499.5m (±1m)", () => {
+    // 가로로 긴 사각형의 아랫변(위도 37.5)에서 0.0045° 위의 점
+    const rect: Shape = [[[[126.9, 37.5], [127.1, 37.5], [127.1, 37.6], [126.9, 37.6], [126.9, 37.5]]]];
+    const d = distToBoundaryM(127.0, 37.5045, rect);
+    expect(Math.abs(d - 499.5)).toBeLessThanOrEqual(1);
+  });
+});
 
 describe("haversine", () => {
   it("위도 0.01도 ≈ 1,112m", () => expect(Math.round(haversine(37.6, 127.0, 37.61, 127.0))).toBeCloseTo(1112, -1));

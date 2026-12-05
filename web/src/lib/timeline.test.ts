@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 
-import { effectiveStage, timelineSteps } from "./timeline";
+import { designationDate, effectiveStage, timelineSteps } from "./timeline";
 import type { Kind, Stage, Zone } from "./types";
 
 function zone(kind: Kind, stage: Stage, over: Partial<Zone> = {}): Zone {
@@ -79,5 +79,20 @@ describe("effectiveStage · 확인된 변경", () => {
       update: { stage: "notified", date: "2026-11-19", sourceUrl: "https://example.test/a", checkedOn: "2026-12-04" },
     });
     expect(timelineSteps(z).some((s) => s.confirmed)).toBe(false);
+  });
+});
+
+describe("designationDate — 구역 지정 날짜 (zone_first 우선)", () => {
+  it("zone_first 가 있으면 designated 보다 먼저 쓴다", () => {
+    const z = zone("redev", "designated", { dates: { designated: "2026-01-02", zone_first: "2025-04-03" } });
+    expect(designationDate(z)).toBe("2025-04-03");
+  });
+  it("zone_first 가 없으면 designated, 둘 다 없으면 null", () => {
+    expect(designationDate(zone("redev", "designated", { dates: { designated: "2026-01-02" } }))).toBe("2026-01-02");
+    expect(designationDate(zone("redev", "designated", { dates: {} }))).toBeNull();
+  });
+  it("타임라인의 구역 지정 칸도 같은 날짜를 쓴다", () => {
+    const z = zone("redev", "designated", { dates: { designated: "2026-01-02", zone_first: "2025-04-03" } });
+    expect(timelineSteps(z).find((s) => s.stage === "designated")?.date).toBe("2025-04-03");
   });
 });

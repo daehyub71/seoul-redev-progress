@@ -3,6 +3,7 @@
 import Link from "next/link";
 
 import { formatMan, KIND_LABEL, zonePpp } from "@/lib/format";
+import { effectiveStage } from "@/lib/timeline";
 import type { MetroStation, ZoneNear } from "@/lib/metro";
 
 import { StageBadge } from "./parts";
@@ -60,7 +61,7 @@ export default function StationPanel({ station, badges, zones, radius }: Station
               >
                 <span className="flex min-w-0 flex-col gap-1.5">
                   <span className="flex items-center gap-2 text-[12px] text-[#5A6170]">
-                    <StageBadge stage={zone.stage} />
+                    <StageBadge stage={effectiveStage(zone)} />
                     {KIND_LABEL[zone.kind]} · {Math.round(distM)}m
                   </span>
                   <span className="truncate text-[15px] font-bold">{zone.name}</span>

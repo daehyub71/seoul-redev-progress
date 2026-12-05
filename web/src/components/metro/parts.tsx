@@ -2,6 +2,7 @@
 import Link from "next/link";
 
 import { formatMan, GROUP_COLOR, STAGE_LABEL, stageGroup, zonePpp } from "@/lib/format";
+import { effectiveStage } from "@/lib/timeline";
 import type { Stage, Zone } from "@/lib/types";
 
 /** 단계 배지: 색은 단계 묶음(DESIGN §3), 글자는 단계 이름 */
@@ -19,7 +20,8 @@ export function StageBadge({ stage }: { stage: Stage }) {
 /** 구역 한 줄: 이름 · 단계 · 거리 · 대지 평당가. 누르면 구역 상세(/?zone=)로 간다. */
 export function ZoneLink({ zone, distM }: { zone: Zone; distM?: number }) {
   const ppp = zonePpp(zone);
-  const sub = distM === undefined ? STAGE_LABEL[zone.stage] : `${STAGE_LABEL[zone.stage]} · ${Math.round(distM)}m`;
+  const stage = effectiveStage(zone);
+  const sub = distM === undefined ? STAGE_LABEL[stage] : `${STAGE_LABEL[stage]} · ${Math.round(distM)}m`;
   return (
     <Link
       href={`/?zone=${encodeURIComponent(zone.id)}`}

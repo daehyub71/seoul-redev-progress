@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useEffect, useMemo, useRef, useState, type PointerEvent, type WheelEvent } from "react";
 
 import { formatMan, GROUP_COLOR, stageGroup, zonePpp } from "@/lib/format";
+import { effectiveStage } from "@/lib/timeline";
 import {
   edgePlacements,
   MIN_SCALE,
@@ -234,7 +235,7 @@ function StationNode({ station, zones, above, dim, selected, scale, onSelect }: 
                   href={`/?zone=${encodeURIComponent(zone.id)}`}
                   className="flex h-[22px] items-center gap-[5px] whitespace-nowrap rounded border border-[#D5D8DE] bg-white pr-[7px] text-[11px] text-[#1B1F27] no-underline shadow-[0_1px_3px_rgba(0,0,0,.18)]"
                 >
-                  <span className="w-[6px] self-stretch rounded-l-[3px]" style={{ background: GROUP_COLOR[stageGroup(zone.stage)] }} />
+                  <span className="w-[6px] self-stretch rounded-l-[3px]" style={{ background: GROUP_COLOR[stageGroup(effectiveStage(zone))] }} />
                   <b className="font-bold">{truncateName(zone.name, 8)}</b>
                   {ppp === null ? null : <span>{formatMan(ppp)}</span>}
                 </Link>
