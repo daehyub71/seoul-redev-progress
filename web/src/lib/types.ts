@@ -16,14 +16,19 @@ export type Verdict = "confirmed" | "pending" | "conflict";
 
 export interface LatLng { lat: number; lng: number }
 
-/** 연식 구간 요약 — 최근 24개월 대지 평당가 중앙값(만원/3.3㎡). 5건 미만이면 null. */
+/** 연식 구간 요약 — 기간(기본 최근 24개월) 대지 평당가 중앙값(만원/3.3㎡). 5건 미만이면 null. */
 export interface Band { median: number; n: number }
 export interface DetachedBand extends Band { dongs: string[] } // 같은 동 참고값(D26)
+
+/** 기간 키(개월 수 문자열). 24 는 count24m · landPpp 에서 온다. */
+export type PeriodKey = "24" | "36" | "60" | "120";
 
 export interface TradeSummary {
   count24m: number;
   landPpp: { new10: Band | null; mid11_30: Band | null; old31: Band | null; detached: DetachedBand | null };
   latest: { amount: number; date: string } | null; // amount 만원
+  /** 장기 기간 요약(36 · 60 · 120개월). 없으면 빈 객체. */
+  periods: Partial<Record<PeriodKey, { count: number; landPpp: TradeSummary["landPpp"] }>>;
 }
 
 /** 공식 자료 뒤 1차 출처로 확인된 단계 변경 (zones.json update) */

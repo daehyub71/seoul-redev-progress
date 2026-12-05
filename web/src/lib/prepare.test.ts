@@ -95,11 +95,31 @@ describe("toTradeSummary — trades_index 한 구역", () => {
         detached: { median: 2347, n: 183, dongs: ["미아동"] },
       },
       latest: { amount: 35500, date: "2026-11-13" },
+      periods: {},
     });
   });
   it("land_ppp 가 null 이면 밴드는 모두 null", () => {
     const s = toTradeSummary({ count_24m: 0, land_ppp: null, latest: null });
     expect(s.landPpp).toEqual({ new10: null, mid11_30: null, old31: null, detached: null });
+  });
+  it("periods(36 · 60 · 120) 는 count · landPpp 로 옮긴다", () => {
+    const s = toTradeSummary({
+      count_24m: 2,
+      land_ppp: null,
+      latest: null,
+      periods: {
+        "36": {
+          count: 30,
+          land_ppp: { new10: { median: 3000, n: 6 }, mid11_30: null, old31: null, detached: null },
+        },
+      },
+    });
+    expect(s.periods).toEqual({
+      "36": {
+        count: 30,
+        landPpp: { new10: { median: 3000, n: 6 }, mid11_30: null, old31: null, detached: null },
+      },
+    });
   });
 });
 

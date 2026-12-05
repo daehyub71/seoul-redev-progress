@@ -4,7 +4,9 @@ import {
   bandCards,
   fromLabel,
   filterRows,
+  PERIODS,
   pageRows,
+  periodSummary,
   pppText,
   shortDate,
   sortRowsDesc,
@@ -83,8 +85,29 @@ describe("표시 문구", () => {
       zone_id: "z", monthly: [], lots: [], rows_truncated: false,
       rows: [row({ date: "2017-05-02" }), row({ date: "2019-01-01" })],
     };
-    expect(tradeTitle(file, 295)).toBe("구역 안 2건(2017~) · 24개월 295건");
-    expect(tradeTitle(file, null)).toBe("구역 안 2건(2017~) · 24개월 —");
+    expect(tradeTitle(file, 295, "24개월")).toBe("구역 안 2건(2017~) · 24개월 295건");
+    expect(tradeTitle(file, null, "24개월")).toBe("구역 안 2건(2017~) · 24개월 —");
+    expect(tradeTitle(file, 295, "3년")).toBe("구역 안 2건(2017~) · 3년 295건");
+  });
+
+  it("PERIODS: 24개월 · 3년 · 5년 · 10년 순서", () => {
+    expect(PERIODS.map((p) => [p.key, p.label])).toEqual([
+      ["24", "24개월"], ["36", "3년"], ["60", "5년"], ["120", "10년"],
+    ]);
+  });
+
+  it("periodSummary: 24는 기본 필드, 장기는 periods, 없으면 null", () => {
+    const band = { new10: { median: 6000, n: 9 }, mid11_30: null, old31: null, detached: null };
+    const s: TradeSummary = {
+      count24m: 10,
+      landPpp: band,
+      latest: null,
+      periods: { "36": { count: 30, landPpp: band } },
+    };
+    expect(periodSummary(s, "24")).toEqual({ count: 10, landPpp: band });
+    expect(periodSummary(s, "36")).toEqual({ count: 30, landPpp: band });
+    expect(periodSummary(s, "120")).toEqual({ count: null, landPpp: null });
+    expect(periodSummary(null, "24")).toEqual({ count: null, landPpp: null });
   });
 });
 

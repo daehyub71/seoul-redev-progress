@@ -1,6 +1,6 @@
 // 실거래 탭의 계산 · 표시 문구 (F25 · F26). 화면 안에서만 계산하고 원본 파일은 바꾸지 않는다.
 import { formatAmount } from "./format";
-import type { TradeFile, TradeRow, TradeSummary } from "./types";
+import type { PeriodKey, TradeFile, TradeRow, TradeSummary } from "./types";
 
 /** 한 번에 보이는 거래 수 (더보기 누르면 +30) */
 export const PAGE_SIZE = 30;
@@ -13,6 +13,29 @@ export const USE_FILTERS: { key: UseFilter; label: string }[] = [
   { key: "apt", label: "아파트" },
   { key: "detached", label: "단독·다가구" },
 ];
+
+/** 기간 고르기 칩 (기본 24개월). 24 는 요약의 count24m · landPpp, 나머지는 periods. */
+export const PERIODS: { key: PeriodKey; label: string }[] = [
+  { key: "24", label: "24개월" },
+  { key: "36", label: "3년" },
+  { key: "60", label: "5년" },
+  { key: "120", label: "10년" },
+];
+
+/**
+ * 고른 기간의 건수 · 연식 밴드. 요약이 없거나 그 기간이 없으면 null.
+ * @param summary 구역의 실거래 요약
+ * @param key 기간 키
+ */
+export function periodSummary(
+  summary: TradeSummary | null,
+  key: PeriodKey,
+): { count: number | null; landPpp: TradeSummary["landPpp"] | null } {
+  if (!summary) return { count: null, landPpp: null };
+  if (key === "24") return { count: summary.count24m, landPpp: summary.landPpp };
+  const p = summary.periods?.[key];
+  return p ? { count: p.count, landPpp: p.landPpp } : { count: null, landPpp: null };
+}
 
 /** 연도별 평당가 한 점 */
 export interface YearPoint {
@@ -106,12 +129,13 @@ export function fromLabel(file: TradeFile): string {
 /**
  * 실거래 탭 제목 줄. 「구역 안 1,198건(2017~) · 24개월 295건」.
  * @param file 구역별 실거래 파일
- * @param count24m 최근 24개월 거래 수 (없으면 null)
+ * @param count 고른 기간의 거래 수 (없으면 null)
+ * @param periodLabel 기간 이름(「24개월」 · 「3년」 …)
  */
-export function tradeTitle(file: TradeFile, count24m: number | null): string {
-  const count = file.rows.length.toLocaleString("en-US");
-  const months = count24m === null ? "—" : `${count24m.toLocaleString("en-US")}건`;
-  return `구역 안 ${count}건(${fromLabel(file)}) · 24개월 ${months}`;
+export function tradeTitle(file: TradeFile, count: number | null, periodLabel: string): string {
+  const total = file.rows.length.toLocaleString("en-US");
+  const months = count === null ? "—" : `${count.toLocaleString("en-US")}건`;
+  return `구역 안 ${total}건(${fromLabel(file)}) · ${periodLabel} ${months}`;
 }
 
 /** 연식별 평당가 칸 한 개 */

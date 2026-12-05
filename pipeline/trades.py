@@ -34,6 +34,8 @@ ROOT: Final[Path] = Path(__file__).resolve().parent.parent
 SERVICE: Final[str] = "tbLnOpendataRtmsV"
 PAGE: Final[int] = 1000
 PERIOD_MONTHS: Final[int] = 24
+# 장기 기간(개월): 24개월 밖에 추가로 색인에 싣는다(36 · 60 · 120 = 3년 · 5년 · 10년).
+LONGER_PERIODS: Final[tuple[int, ...]] = (36, 60, 120)
 # 구역 파일이 기준(ZONE_LIMIT_BYTES)을 넘으면 최근 이만큼의 연 단위로 행을 줄여 본다(10 → 7 → 5 → 3년).
 TRUNCATE_YEARS: Final[tuple[int, ...]] = (10, 7, 5, 3)
 PYEONG_M2: Final[float] = 3.3058
@@ -726,18 +728,25 @@ def _median_or_none(values: Sequence[float]) -> int | None:
     return int(round(statistics.median(values))) if values else None
 
 
-def _index_entry(
-    items: Sequence[_Placed],
+def _period_summary(
+    live: Sequence[Trade],
     pool: Sequence[Trade],
     dongs: Sequence[str],
     start: datetime.date | None,
     end: datetime.date | None,
 ) -> dict[str, Any]:
-    """구역 하나의 요약(trades_index.json 항목).
+    """기간 하나의 건수와 대지지분 평당가 밴드(단독/다가구 칸은 법정동 pool 로 본다).
 
-    단독/다가구 칸은 구역이 걸친 법정동 전체의 거래(pool)로 본다(D26, 동 참고값).
+    Args:
+        live: 해제 아닌 구역 안 거래.
+        pool: 구역이 걸친 법정동의 단독/다가구 거래(해제 제외 · 평당가 있는 것).
+        dongs: 단독/다가구 칸에 적을 법정동 이름 목록.
+        start: 기간 시작일(포함). None 이면 기간 없음.
+        end: 기간 끝일(포함). None 이면 기간 없음.
+
+    Returns:
+        {"count": 기간 안 거래 수, "land_ppp": 밴드별 {median, n} 또는 None}.
     """
-    live = [p.trade for p in items if not p.trade.cancelled]
     in_period = [t for t in live if start is not None and end is not None and start <= _day(t) <= end]
     land_ppp: dict[str, Any] = {}
     for band in BANDS:
@@ -754,10 +763,32 @@ def _index_entry(
         if len(values) >= MIN_BAND_N
         else None
     )
+    return {"count": len(in_period), "land_ppp": land_ppp}
+
+
+def _index_entry(
+    items: Sequence[_Placed],
+    pool: Sequence[Trade],
+    dongs: Sequence[str],
+    start: datetime.date | None,
+    end: datetime.date | None,
+) -> dict[str, Any]:
+    """구역 하나의 요약(trades_index.json 항목).
+
+    단독/다가구 칸은 구역이 걸친 법정동 전체의 거래(pool)로 본다(D26, 동 참고값).
+    count_24m · land_ppp 는 24개월, periods 는 LONGER_PERIODS 개월(끝 달 기준 같은 달력 규칙).
+    """
+    live = [p.trade for p in items if not p.trade.cancelled]
+    main = _period_summary(live, pool, dongs, start, end)
+    periods: dict[str, Any] = {}
+    for months in LONGER_PERIODS:
+        long_start = None if end is None else _shift_months(end, months - 1)
+        periods[str(months)] = _period_summary(live, pool, dongs, long_start, end)
     newest = max(live, key=lambda t: (t.date, t.amount), default=None)
     return {
-        "count_24m": len(in_period),
-        "land_ppp": land_ppp,
+        "count_24m": main["count"],
+        "land_ppp": main["land_ppp"],
+        "periods": periods,
         "latest": None if newest is None else {"date": newest.date, "amount": newest.amount},
     }
 

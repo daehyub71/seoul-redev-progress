@@ -23,6 +23,7 @@ function zone(id: string, name: string, over: Partial<Zone> = {}): Zone {
     dates: { zone_first: "2025-04-03", association: "2025-06-05" }, update: null, newZone: null,
     trades: {
       count24m: 295,
+      periods: {},
       landPpp: {
         new10: { median: 6466, n: 88 }, mid11_30: null, old31: null,
         detached: { median: 2838, n: 83, dongs: ["상도동"] },

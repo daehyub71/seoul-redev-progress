@@ -52,6 +52,14 @@ interface RawBand {
   n: number;
 }
 
+/** 연식 밴드 원본 칸 묶음 (trades_index 의 land_ppp 모양) */
+interface RawLandPpp {
+  new10: RawBand | null;
+  mid11_30: RawBand | null;
+  old31: RawBand | null;
+  detached: (RawBand & { dongs?: string[] }) | null;
+}
+
 /** data/trades_index.json */
 export interface RawTradesIndex {
   as_of: string;
@@ -59,13 +67,10 @@ export interface RawTradesIndex {
     string,
     {
       count_24m: number;
-      land_ppp: {
-        new10: RawBand | null;
-        mid11_30: RawBand | null;
-        old31: RawBand | null;
-        detached: (RawBand & { dongs?: string[] }) | null;
-      } | null;
+      land_ppp: RawLandPpp | null;
       latest: { amount: number; date: string } | null;
+      /** 장기 기간(키 "36" · "60" · "120"). 파일이 없으면 빈 객체로 본다. */
+      periods?: Record<string, { count: number; land_ppp: RawLandPpp | null }>;
     }
   >;
 }
@@ -403,18 +408,29 @@ export function toOnbidUnits(feed: FeedItem[]): OnbidUnit[] {
 
 /** 실거래 요약 맞추기 (trades_index → TradeSummary). */
 export function toTradeSummary(raw: RawTradesIndex["zones"][string]): TradeSummary {
-  const band = (b: RawBand | null | undefined): Band | null => (b ? { median: b.median, n: b.n } : null);
-  const det = raw.land_ppp?.detached;
-  const detached: DetachedBand | null = det ? { median: det.median, n: det.n, dongs: det.dongs ?? [] } : null;
+  const periods: TradeSummary["periods"] = {};
+  for (const key of ["36", "60", "120"] as const) {
+    const p = raw.periods?.[key];
+    if (p) periods[key] = { count: p.count, landPpp: toLandPpp(p.land_ppp) };
+  }
   return {
     count24m: raw.count_24m,
-    landPpp: {
-      new10: band(raw.land_ppp?.new10),
-      mid11_30: band(raw.land_ppp?.mid11_30),
-      old31: band(raw.land_ppp?.old31),
-      detached,
-    },
+    landPpp: toLandPpp(raw.land_ppp),
     latest: raw.latest ? { amount: raw.latest.amount, date: raw.latest.date } : null,
+    periods,
+  };
+}
+
+/** 연식 밴드 칸 묶음 맞추기(snake_case 칸 → camelCase, 없으면 null). */
+function toLandPpp(raw: RawLandPpp | null | undefined): TradeSummary["landPpp"] {
+  const band = (b: RawBand | null | undefined): Band | null => (b ? { median: b.median, n: b.n } : null);
+  const det = raw?.detached;
+  const detached: DetachedBand | null = det ? { median: det.median, n: det.n, dongs: det.dongs ?? [] } : null;
+  return {
+    new10: band(raw?.new10),
+    mid11_30: band(raw?.mid11_30),
+    old31: band(raw?.old31),
+    detached,
   };
 }
 

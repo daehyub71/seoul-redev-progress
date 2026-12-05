@@ -49,6 +49,7 @@ function ppp(median: number): NonNullable<Zone["trades"]> {
     count24m: 10,
     landPpp: { new10: null, mid11_30: null, old31: { median, n: 5 }, detached: null },
     latest: null,
+    periods: {},
   };
 }
 

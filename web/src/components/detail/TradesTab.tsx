@@ -8,7 +8,9 @@ import {
   bandCards,
   filterRows,
   PAGE_SIZE,
+  PERIODS,
   pageRows,
+  periodSummary,
   rowCells,
   sortRowsDesc,
   trendBars,
@@ -17,7 +19,7 @@ import {
   type UseFilter,
   yearlyMeans,
 } from "@/lib/trades";
-import type { TradeFile, Zone } from "@/lib/types";
+import type { PeriodKey, TradeFile, Zone } from "@/lib/types";
 
 const CHART_HEIGHT_PX = 120;
 
@@ -34,6 +36,7 @@ export default function TradesTab({ zone, tradesAsOf }: TradesTabProps) {
   // 받은 결과는 구역 id 와 함께 둔다 — 구역이 바뀌면 이전 결과는 무시한다.
   const [loaded, setLoaded] = useState<{ zoneId: string; file: TradeFile | null } | null>(null);
   const [filter, setFilter] = useState<UseFilter>("all");
+  const [period, setPeriod] = useState<PeriodKey>("24");
   const [shown, setShown] = useState(PAGE_SIZE);
 
   useEffect(() => {
@@ -51,7 +54,9 @@ export default function TradesTab({ zone, tradesAsOf }: TradesTabProps) {
   // undefined = 받는 중, null = 자료 없음, 있으면 파일
   const file: TradeFile | null | undefined = loaded?.zoneId === zone.id ? loaded.file : undefined;
 
-  const cards = bandCards(zone.trades?.landPpp ?? null);
+  const picked = periodSummary(zone.trades ?? null, period);
+  const periodLabel = PERIODS.find((p) => p.key === period)?.label ?? "24개월";
+  const cards = bandCards(picked.landPpp);
   const yearly = useMemo(() => (file ? yearlyMeans(file.monthly) : []), [file]);
   const bars = useMemo(() => trendBars(yearly, CHART_HEIGHT_PX), [yearly]);
   const listRows = useMemo(() => (file ? sortRowsDesc(filterRows(file.rows, filter)) : []), [file, filter]);
@@ -70,10 +75,27 @@ export default function TradesTab({ zone, tradesAsOf }: TradesTabProps) {
     <div className="flex flex-col gap-[18px]">
       <div>
         <div className="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1">
-          <h2 className="m-0 text-base font-bold text-[#1B1F27]">대지 평당가 · 최근 24개월 중앙값</h2>
+          <h2 className="m-0 text-base font-bold text-[#1B1F27]">대지 평당가 · 최근 {periodLabel} 중앙값</h2>
           {file ? (
-            <span className="text-xs text-[#5A6170]">{tradeTitle(file, zone.trades?.count24m ?? null)}</span>
+            <span className="text-xs text-[#5A6170]">{tradeTitle(file, picked.count, periodLabel)}</span>
           ) : null}
+        </div>
+        <div className="mt-2 flex flex-wrap gap-1.5" role="group" aria-label="기간">
+          {PERIODS.map((p) => (
+            <button
+              key={p.key}
+              type="button"
+              aria-pressed={period === p.key}
+              onClick={() => setPeriod(p.key)}
+              className={
+                period === p.key
+                  ? "h-[30px] rounded-full border border-[#1F5BD6] bg-[#EAF1FF] px-2.5 text-xs font-bold text-[#1F5BD6]"
+                  : "h-[30px] rounded-full border border-[#D5D8DE] bg-white px-2.5 text-xs text-[#3A3F4A]"
+              }
+            >
+              {p.label}
+            </button>
+          ))}
         </div>
         <div className="mt-2.5 grid grid-cols-2 gap-2">
           {cards.map((c) => (

@@ -424,6 +424,42 @@ def test_trades_count_24m_excludes_older_rows_but_keeps_them_listed() -> None:
     assert len(_zone(outputs, "zA")["rows"]) == 2
 
 
+def test_trades_periods_36_counts_trade_30_months_back_but_24m_does_not() -> None:
+    """30개월 전 거래는 24개월 건수에서 빠지고 36개월 건수에는 들어간다(장기 기간 색인)."""
+    geo = _geo_for(((1012, 22, False), INSIDE_A))
+
+    outputs, _ = _run([_trade(), _trade(CTRT_DAY="20240615")], geo)
+
+    zone = _index(outputs)["zones"]["zA"]
+    assert zone["count_24m"] == 1
+    assert zone["periods"]["36"]["count"] == 2
+    assert zone["periods"]["60"]["count"] == 2
+    assert zone["periods"]["120"]["count"] == 2
+
+
+def test_trades_periods_band_needs_min_band_n_in_that_period() -> None:
+    """36개월 구간 밴드는 그 기간 안 거래가 MIN_BAND_N(5)건 이상일 때만 생긴다."""
+    geo = _geo_for(((1012, 22, False), INSIDE_A))
+    recent = _trade()
+
+    # 36개월 안 4건(최근 1 + 옛 3)은 밴드 기준(5건) 미만 → 밴드 없음
+    three_old = [_trade(CTRT_DAY=f"2024061{i}") for i in range(3)]
+    outputs, _ = _run([recent, *three_old], geo)
+    zone = _index(outputs)["zones"]["zA"]
+    assert zone["periods"]["36"]["count"] == 4
+    assert all(band is None for band in zone["periods"]["36"]["land_ppp"].values())
+
+    # 36개월 안 5건(최근 1 + 옛 4) → 밴드 생김, 24개월 밴드는 여전히 없음(1건)
+    four_old = [_trade(CTRT_DAY=f"2024061{i}") for i in range(4)]
+    outputs, _ = _run([recent, *four_old], geo)
+    zone = _index(outputs)["zones"]["zA"]
+    bands = {k: v for k, v in zone["periods"]["36"]["land_ppp"].items() if v is not None}
+    assert len(bands) == 1
+    assert list(bands.values())[0]["n"] == 5
+    assert zone["count_24m"] == 1
+    assert all(band is None for band in zone["land_ppp"].values())
+
+
 def test_trades_zone_file_lists_cancelled_rows_newest_first() -> None:
     geo = _geo_for(((1012, 22, False), INSIDE_A))
     trades = [_trade(CTRT_DAY="20261001"), _trade(CTRT_DAY="20261203", RTRCN_DAY="20261210")]
