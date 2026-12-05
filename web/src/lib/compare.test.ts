@@ -33,7 +33,7 @@ function zone(id: string, name: string, over: Partial<Zone> = {}): Zone {
     nearSubway: { name: "신대방삼거리", line: "7", distM: 770 },
     nearRail: null,
     nearRailLine: { name: "GTX-E", line: "GTX-E", tier: 3, distM: 690 },
-    onbidInside: 0, onbid500m: 0, ...over,
+    stationsNear: [], onbidInside: 0, onbid500m: 0, ...over,
   };
 }
 

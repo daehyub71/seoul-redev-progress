@@ -9,7 +9,7 @@ function zone(kind: Kind, stage: Stage, over: Partial<Zone> = {}): Zone {
     geo: "boundary", hasBoundary: true, bizType: null, lot: null, road: null,
     households: null, householdsSale: null, householdsRental: null, existingHouseholds: null,
     dates: {}, update: null, newZone: null, trades: null, nearSubway: null, nearRail: null,
-    nearRailLine: null, onbidInside: 0, onbid500m: 0, smallType: null, ...over,
+    nearRailLine: null, onbidInside: 0, onbid500m: 0, smallType: null, stationsNear: [], ...over,
   };
 }
 

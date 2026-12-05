@@ -6,6 +6,7 @@ import {
   applyMapFilter,
   applySmallFilter,
   matchesPpp,
+  searchText,
   parseMapQuery,
   sortZones,
   toMapQuery,
@@ -35,6 +36,7 @@ function zone(over: Partial<Zone> & { id: string }): Zone {
     newZone: null,
     trades: null,
     nearSubway: null,
+    stationsNear: [],
     nearRail: null,
     nearRailLine: null,
     onbidInside: 0,
@@ -125,6 +127,42 @@ describe("applyMapFilter — 유형 · 단계 · 평당가 · 글자", () => {
   });
 });
 
+describe("searchText — 역 이름은 「역」 없이도 · 있어도 찾는다", () => {
+  const z = zone({
+    id: "st",
+    name: "망원구역",
+    nearSubway: { name: "망원", line: "6호선", distM: 120 },
+    stationsNear: ["망원", "홍대입구"],
+  });
+
+  it("가까운 역 이름은 「역」 없이와 있을 때 둘 다 들어간다", () => {
+    const hay = searchText(z);
+    expect(hay).toContain("망원");
+    expect(hay).toContain("망원역");
+    expect(hay).toContain("홍대입구역");
+  });
+});
+
+describe("applyMapFilter — 지하철역 검색 (F33)", () => {
+  const zones = [
+    zone({ id: "w", name: "망원A", nearSubway: { name: "망원", line: "6호선", distM: 120 }, stationsNear: ["망원"] }),
+    zone({ id: "h", name: "연남B", nearSubway: { name: "홍대입구", line: "2호선", distM: 80 }, stationsNear: ["망원", "홍대입구"] }),
+    zone({ id: "x", name: "상도C", nearSubway: { name: "상도", line: "7호선", distM: 300 }, stationsNear: ["상도"] }),
+  ];
+  const q = (s: string) => applyMapFilter(zones, { ...DEFAULT_MAP_FILTER, q: s }).map((z) => z.id);
+
+  it("「망원역」 은 nearSubway 가 망원인 구역을 찾는다", () => {
+    expect(q("망원역")).toEqual(["w", "h"]);
+  });
+  it("「홍대입구」 와 「홍대입구역」 은 stationsNear 에 든 구역을 찾는다", () => {
+    expect(q("홍대입구")).toEqual(["h"]);
+    expect(q("홍대입구역")).toEqual(["h"]);
+  });
+  it("stationsNear 에 없는 역 이름은 안 찾는다", () => {
+    expect(q("합정역")).toEqual([]);
+  });
+});
+
 describe("sortZones — 정렬", () => {
   const a = zone({ id: "a", stage: "construction", trades: { ...ppp(9000), count24m: 5 } });
   const b = zone({ id: "b", stage: "planned", trades: { ...ppp(4000), count24m: 50 } });
@@ -166,5 +204,17 @@ describe("소규모 정비 레이어 (F32)", () => {
   it("쿼리 layers=small 을 읽고 쓴다", () => {
     expect(parseMapQuery("layers=subway,small").layers).toEqual(["subway", "small"]);
     expect(toMapQuery({ ...DEFAULT_MAP_FILTER, layers: ["subway", "small"] })).toBe("layers=subway%2Csmall");
+  });
+});
+
+describe("centersBounds — 검색 결과에 지도 맞추기", () => {
+  it("구역 중심들을 감싸는 범위, 없으면 null", async () => {
+    const { centersBounds } = await import("./filter");
+    const zs = [
+      { center: { lat: 37.55, lng: 126.9 } },
+      { center: { lat: 37.56, lng: 126.92 } },
+    ] as unknown as Parameters<typeof centersBounds>[0];
+    expect(centersBounds(zs)).toEqual([[37.55, 126.9], [37.56, 126.92]]);
+    expect(centersBounds([])).toBeNull();
   });
 });

@@ -109,7 +109,18 @@ export function matchesPpp(zone: Zone, band: number): boolean {
 }
 
 /**
- * 유형 · 단계 묶음 · 평당가 구간 · 글자 검색으로 거른다. 글자는 이름 · 구 · 지번 · 가까운 지하철역 이름에서 찾는다.
+ * 글자 검색 대상 문자열. 이름 · 구 · 지번 · 가까운 역 · 1,000m 안 역을 넣고, 역은 「역」 없는 이름과 「역」 붙은 이름을 둘 다 넣는다.
+ * @param z 구역
+ * @returns 줄바꿈으로 이은 소문자 문자열
+ */
+export function searchText(z: Zone): string {
+  const stations = [z.nearSubway?.name ?? "", ...z.stationsNear].filter((n) => n !== "");
+  const stationNames = stations.flatMap((n) => [n, `${n}역`]);
+  return [z.name, z.sgg, z.lot ?? "", ...stationNames].join("\n").toLowerCase();
+}
+
+/**
+ * 유형 · 단계 묶음 · 평당가 구간 · 글자 검색으로 거른다. 글자는 searchText 안에서 찾는다.
  * @param zones 구역 목록
  * @param f 걸러 보기 상태
  */
@@ -120,8 +131,7 @@ export function applyMapFilter(zones: Zone[], f: MapFilter): Zone[] {
     if (!f.groups.includes(stageGroup(effectiveStage(z)))) return false;
     if (!matchesPpp(z, f.pppBand)) return false;
     if (needle === "") return true;
-    const hay = [z.name, z.sgg, z.lot ?? "", z.nearSubway?.name ?? ""].join("\n").toLowerCase();
-    return hay.includes(needle);
+    return searchText(z).includes(needle);
   });
 }
 
@@ -138,7 +148,7 @@ export function applySmallFilter(small: Zone[], f: MapFilter): Zone[] {
     if (!f.groups.includes(stageGroup(effectiveStage(z)))) return false;
     if (!matchesPpp(z, f.pppBand)) return false;
     if (needle === "") return true;
-    return [z.name, z.sgg, z.lot ?? ""].join("\n").toLowerCase().includes(needle);
+    return searchText(z).includes(needle);
   });
 }
 
@@ -153,4 +163,21 @@ export function sortZones(zones: Zone[], sort: SortKey): Zone[] {
   if (sort === "trades") return copy.sort((a, b) => trades(b) - trades(a));
   if (sort === "stage") return copy.sort((a, b) => stageGroup(effectiveStage(b)) - stageGroup(effectiveStage(a)) || trades(b) - trades(a));
   return copy.sort((a, b) => (zonePpp(b) ?? -1) - (zonePpp(a) ?? -1));
+}
+
+/**
+ * 구역 중심들을 감싸는 범위 [[남, 서], [북, 동]]. 구역이 없으면 null.
+ * 검색하면 지도를 결과에 맞추는 데 쓴다 — 목록은 화면 안 구역만 보이기 때문이다.
+ * @param zones 구역 목록
+ */
+export function centersBounds(zones: Zone[]): [[number, number], [number, number]] | null {
+  if (zones.length === 0) return null;
+  let s = Infinity, w = Infinity, n = -Infinity, e = -Infinity;
+  for (const z of zones) {
+    s = Math.min(s, z.center.lat);
+    n = Math.max(n, z.center.lat);
+    w = Math.min(w, z.center.lng);
+    e = Math.max(e, z.center.lng);
+  }
+  return [[s, w], [n, e]];
 }

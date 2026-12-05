@@ -241,6 +241,24 @@ export function nearestSubway(center: LatLng, data: SubwayData): Near | null {
   return { name: best.name, line, distM: Math.round(best.d) };
 }
 
+/** 지하철역 글자 검색에 쓰는 반경 (m) — 구역 중심에서 이 거리 안의 역 이름을 모두 싣는다 (F33) */
+export const STATION_SEARCH_RADIUS_M = 1000;
+
+/**
+ * 구역 중심에서 반경 안의 지하철역 이름. 가까운 순, 같은 이름은 가장 가까운 한 번만 넣는다.
+ * @param center 구역 중심
+ * @param data 지하철 역 · 노선
+ * @param radiusM 반경 (m, 이하 포함)
+ * @returns 역 이름 목록 (없으면 빈 목록)
+ */
+export function stationsWithin(center: LatLng, data: SubwayData, radiusM: number): string[] {
+  const found = data.stations
+    .map((st) => ({ name: st.name, d: haversine(center.lat, center.lng, st.lat, st.lng) }))
+    .filter((s) => s.d <= radiusM)
+    .sort((a, b) => a.d - b.d);
+  return [...new Set(found.map((s) => s.name))];
+}
+
 /* ───────────── 철도 (sudogwon-onbid-web 의 buildLines · buildStations 를 옮김) ───────────── */
 
 const tierOfStage = (stage: number): Tier | null => {
@@ -504,6 +522,7 @@ export function toZone(raw: RawZone & { center: LatLng }, src: ZoneSources): Zon
       : null,
     trades: tradeRaw ? toTradeSummary(tradeRaw) : null,
     nearSubway: nearestSubway(raw.center, src.subway),
+    stationsNear: stationsWithin(raw.center, src.subway, STATION_SEARCH_RADIUS_M),
     nearRail: nearRail(raw.center, src.rail),
     nearRailLine: nearRailLine(raw.center, src.railLines),
     onbidInside: src.onbid ? onbidInside(shape, onbidUnits) : 0,

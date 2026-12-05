@@ -7,6 +7,7 @@ import {
   buildSubwayData,
   buildUnits,
   nearestSubway,
+  stationsWithin,
   toItem,
   toOnbidUnits,
   toTradeSummary,
@@ -161,6 +162,32 @@ describe("buildUnits — 물건 묶기 (역 없음)", () => {
   it("회차를 물건관리번호로 묶는다", () => {
     const out = buildUnits([feedRow({ id: "5:1" }), feedRow({ id: "5:2" }), feedRow({ id: "6:1" })]);
     expect(out.map((u) => [u.uid, u.rounds.length])).toEqual([["5", 2], ["6", 1]]);
+  });
+});
+
+describe("stationsWithin — 반경 안 역 이름 · 가까운 순 · 중복 제거", () => {
+  // 중심(37.5, 127.0) 기준 대략 0m · 약 111m · 약 333m · 약 2.2km 거리의 역들
+  const geo = {
+    features: [
+      { type: "Feature" as const, properties: { kind: "station", name: "가역" }, geometry: { type: "Point", coordinates: [127.0, 37.5] } },
+      { type: "Feature" as const, properties: { kind: "station", name: "나역" }, geometry: { type: "Point", coordinates: [127.0012, 37.5] } },
+      { type: "Feature" as const, properties: { kind: "station", name: "다역" }, geometry: { type: "Point", coordinates: [127.003, 37.5] } },
+      { type: "Feature" as const, properties: { kind: "station", name: "먼역" }, geometry: { type: "Point", coordinates: [127.02, 37.5] } },
+      // 같은 이름의 다른 승강장(환승역 등) — 한 번만 나와야 한다
+      { type: "Feature" as const, properties: { kind: "station", name: "가역" }, geometry: { type: "Point", coordinates: [127.0005, 37.5] } },
+    ],
+  };
+  const data = buildSubwayData(geo);
+  const center = { lat: 37.5, lng: 127.0 };
+
+  it("반경 안 역만 가까운 순으로 돌려준다 (반경 밖 제외)", () => {
+    expect(stationsWithin(center, data, 500)).toEqual(["가역", "나역", "다역"]);
+  });
+  it("같은 이름은 가장 가까운 한 번만 넣는다", () => {
+    expect(stationsWithin(center, data, 500).filter((n) => n === "가역")).toHaveLength(1);
+  });
+  it("반경 안 역이 없으면 빈 목록", () => {
+    expect(stationsWithin({ lat: 36.0, lng: 120.0 }, data, 1000)).toEqual([]);
   });
 });
 

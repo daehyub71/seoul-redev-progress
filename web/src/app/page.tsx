@@ -11,7 +11,15 @@ import MapOverlays from "@/components/map/MapOverlays";
 import MobileSheet, { type SheetLevel } from "@/components/map/MobileSheet";
 import ZoneList from "@/components/map/ZoneList";
 import type { BaseKey, MapView } from "@/components/map/constants";
-import { type MapFilter, applyMapFilter, applySmallFilter, parseMapQuery, sortZones, toMapQuery } from "@/lib/filter";
+import {
+  type MapFilter,
+  applyMapFilter,
+  applySmallFilter,
+  centersBounds,
+  parseMapQuery,
+  sortZones,
+  toMapQuery,
+} from "@/lib/filter";
 import { useSite } from "@/lib/useSite";
 import type { Zone } from "@/lib/types";
 
@@ -21,6 +29,8 @@ const MapCanvas = dynamic(() => import("@/components/map/MapCanvas"), { ssr: fal
 /** 주소창 쿼리가 바뀌었다고 알리는 자체 이벤트 (replaceState 는 이벤트를 내지 않는다) */
 const QUERY_EVENT = "seoul-redev-query";
 const NO_ZONES: Zone[] = [];
+const SEARCH_FIT_MAX_ZOOM = 15;
+const SEARCH_FIT_DELAY_MS = 500;
 
 /** 주소창 쿼리 구독 */
 function subscribeQuery(onChange: () => void): () => void {
@@ -97,6 +107,19 @@ export default function MapPage() {
   useEffect(() => {
     if (selectedIsSmall && !filter.layers.includes("small")) update({ layers: [...filter.layers, "small"] });
   }, [selectedIsSmall, filter.layers, update]);
+
+  // 검색어가 바뀌면 (입력이 멈춘 뒤) 지도를 결과 구역에 맞춘다 — 목록은 화면 안 구역만 보인다
+  const searchFit = filter.q.trim() !== "" && filter.zone === null ? centersBounds(passing) : null;
+  const searchFitKey = searchFit === null ? "" : searchFit.flat().join(",");
+  useEffect(() => {
+    if (map === null || searchFit === null) return;
+    const t = window.setTimeout(() => {
+      map.fitBounds(searchFit, { maxZoom: SEARCH_FIT_MAX_ZOOM, padding: [48, 48] });
+    }, SEARCH_FIT_DELAY_MS);
+    return () => window.clearTimeout(t);
+    // searchFitKey 가 같으면 다시 맞추지 않는다 (지도를 옮겨도 되돌리지 않게)
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [map, searchFitKey]);
 
   const selectZone = useCallback(
     (id: string) => {

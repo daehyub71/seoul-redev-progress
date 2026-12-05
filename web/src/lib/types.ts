@@ -62,6 +62,7 @@ export interface Zone {
   newZone: NewZone | null;
   trades: TradeSummary | null;
   nearSubway: Near | null; // 가장 가까운 운영 중 지하철역 (구역 중심 기준)
+  stationsNear: string[]; // 중심 1,000m 안 운영 중 지하철역 이름 (가까운 순 · 중복 없음) — 글자 검색용 (F33)
   nearRail: NearRail | null; // 가장 가까운 새 철도 역 (F12 ①), 철도 자료가 없으면 null
   nearRailLine: NearRail | null; // 가장 가까운 새 노선 선형까지 거리 — 역 좌표가 없는 계획 노선 보완 (name = 노선 이름)
   onbidInside: number; // 구역 경계 안 공매 물건 수 (F12 ②, 경계가 없으면 0)
