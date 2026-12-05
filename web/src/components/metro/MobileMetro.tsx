@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useMemo, useState } from "react";
 
+import { GROUP_COLOR, stageGroup } from "@/lib/format";
 import { lineRefs, stationsOfLine, type MetroData, type ZoneNear } from "@/lib/metro";
 
 import { ZoneLink } from "./parts";
@@ -85,7 +86,11 @@ export default function MobileMetro({ metro, near, radius, line, onLine }: Mobil
                 ) : (
                   <div className="mt-1.5 flex flex-col gap-1.5">
                     {shown.map(({ zone, distM }) => (
-                      <div key={zone.id} className="rounded-lg border border-[#E1E4E9] bg-white px-3">
+                      <div
+                        key={zone.id}
+                        className="rounded-lg border border-[#E1E4E9] bg-white px-3"
+                        style={{ borderLeft: `4px solid ${GROUP_COLOR[stageGroup(zone.stage)]}` }}
+                      >
                         <ZoneLink zone={zone} distM={distM} />
                       </div>
                     ))}

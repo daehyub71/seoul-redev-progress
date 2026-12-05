@@ -48,6 +48,36 @@ export interface View {
   y: number;
 }
 
+/** 다른 역의 구역 꼬리표가 보이는 최소 배율 */
+export const TAG_SCALE = 2;
+/** 일반 역 이름이 보이는 최소 배율 (갈아타는 역은 항상 보인다) */
+export const NAME_SCALE = 1;
+/** 역 하나에 붙이는 꼬리표 최대 수 */
+export const TAGS_PER_STATION = 3;
+
+/** 역 라벨 규칙 결과 */
+export interface StationLabelRule {
+  showName: boolean;
+  tagCount: number;
+  showCount: boolean;
+}
+
+/**
+ * 배율에 따라 역 이름 · 꼬리표 · 구역 수를 어떻게 그릴지 정한다.
+ * 선택한 역은 항상 꼬리표 최대 3개. 다른 역은 TAG_SCALE 이상에서만 꼬리표, 일반 역 이름은 NAME_SCALE 미만에서 숨긴다.
+ * @param p 선택 여부 · 갈아타는 역 여부 · 배율 · 반경 안 구역 수
+ */
+export function stationLabelRule(p: {
+  isSelected: boolean;
+  isInterchange: boolean;
+  scale: number;
+  zoneCount: number;
+}): StationLabelRule {
+  const showName = p.isSelected || p.isInterchange || p.scale >= NAME_SCALE;
+  const tagCount = p.isSelected || p.scale >= TAG_SCALE ? Math.min(p.zoneCount, TAGS_PER_STATION) : 0;
+  return { showName, tagCount, showCount: showName && p.zoneCount > 0 };
+}
+
 /** 평행 노선 사이 간격(px) */
 export const PARALLEL_GAP = 6;
 export const MIN_SCALE = 0.3;

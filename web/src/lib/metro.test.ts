@@ -7,6 +7,7 @@ import {
   lineRefs,
   octilinearPath,
   parallelOffset,
+  stationLabelRule,
   stationsOfLine,
   truncateName,
   zonesNearStation,
@@ -147,5 +148,30 @@ describe("zoomAt", () => {
   it("clamps the scale", () => {
     expect(zoomAt({ scale: 2.5, x: 0, y: 0 }, 2, 0, 0).scale).toBe(2.5);
     expect(zoomAt({ scale: 0.3, x: 0, y: 0 }, 0.5, 0, 0).scale).toBe(0.3);
+  });
+});
+
+describe("stationLabelRule", () => {
+  it("always shows the selected station with up to 3 tags", () => {
+    expect(stationLabelRule({ isSelected: true, isInterchange: false, scale: 0.5, zoneCount: 5 })).toEqual({
+      showName: true,
+      tagCount: 3,
+      showCount: true,
+    });
+  });
+
+  it("shows other stations' tags only from scale 2", () => {
+    expect(stationLabelRule({ isSelected: false, isInterchange: false, scale: 1.9, zoneCount: 5 }).tagCount).toBe(0);
+    expect(stationLabelRule({ isSelected: false, isInterchange: false, scale: 2, zoneCount: 2 }).tagCount).toBe(2);
+  });
+
+  it("hides plain station names below scale 1 but keeps interchanges", () => {
+    expect(stationLabelRule({ isSelected: false, isInterchange: false, scale: 0.8, zoneCount: 1 }).showName).toBe(false);
+    expect(stationLabelRule({ isSelected: false, isInterchange: true, scale: 0.8, zoneCount: 1 }).showName).toBe(true);
+  });
+
+  it("shows the zone count next to the name when there are zones", () => {
+    expect(stationLabelRule({ isSelected: false, isInterchange: false, scale: 1.2, zoneCount: 0 }).showCount).toBe(false);
+    expect(stationLabelRule({ isSelected: false, isInterchange: false, scale: 1.2, zoneCount: 4 }).showCount).toBe(true);
   });
 });

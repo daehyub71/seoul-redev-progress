@@ -106,6 +106,7 @@ export default function MetroScreen() {
               near={near}
               line={line}
               selected={selected?.name ?? null}
+              focus={stationName}
               onSelect={(name) => update({ station: name })}
             />
           </main>

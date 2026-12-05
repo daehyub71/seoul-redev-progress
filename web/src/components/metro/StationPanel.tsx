@@ -1,9 +1,11 @@
 "use client";
 // 오른쪽 역 패널 (360px): 노선 표식 · 역 이름 · 반경 안 구역 목록(단계 늦은 순)
-import { KIND_LABEL } from "@/lib/format";
+import Link from "next/link";
+
+import { formatMan, KIND_LABEL, zonePpp } from "@/lib/format";
 import type { MetroStation, ZoneNear } from "@/lib/metro";
 
-import { StageBadge, ZoneLink } from "./parts";
+import { StageBadge } from "./parts";
 
 interface StationPanelProps {
   station: MetroStation | null;
@@ -48,15 +50,25 @@ export default function StationPanel({ station, badges, zones, radius }: Station
         {zones.length === 0 ? (
           <p className="py-6 text-[14px] text-[#5A6170]">반경 안에 정비구역이 없다.</p>
         ) : (
-          zones.map(({ zone, distM }) => (
-            <div key={zone.id} className="flex flex-col">
-              <div className="flex items-center gap-2 pt-2 text-[12px] text-[#5A6170]">
-                <StageBadge stage={zone.stage} />
-                {KIND_LABEL[zone.kind]} · {Math.round(distM)}m
-              </div>
-              <ZoneLink zone={zone} distM={distM} />
-            </div>
-          ))
+          zones.map(({ zone, distM }) => {
+            const ppp = zonePpp(zone);
+            return (
+              <Link
+                key={zone.id}
+                href={`/?zone=${encodeURIComponent(zone.id)}`}
+                className="flex items-center justify-between gap-2 border-b border-[#EEF0F3] py-3 text-[#1B1F27] no-underline"
+              >
+                <span className="flex min-w-0 flex-col gap-1.5">
+                  <span className="flex items-center gap-2 text-[12px] text-[#5A6170]">
+                    <StageBadge stage={zone.stage} />
+                    {KIND_LABEL[zone.kind]} · {Math.round(distM)}m
+                  </span>
+                  <span className="truncate text-[15px] font-bold">{zone.name}</span>
+                </span>
+                <span className="whitespace-nowrap text-[14px] font-bold">{ppp === null ? "–" : formatMan(ppp)}</span>
+              </Link>
+            );
+          })
         )}
       </div>
     </>
