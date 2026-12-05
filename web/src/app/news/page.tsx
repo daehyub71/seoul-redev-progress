@@ -1,13 +1,6 @@
-import TopBar from "@/components/TopBar";
+import NewsScreen from "@/components/news/NewsScreen";
 
-/** 소식 화면 (자리표시 — 내용은 이후 작업에서 채운다). */
+/** 소식 화면 (F17): 첫 화면 목록 — 고시 소식 · 최근 진행 · 평당가 구간 · 새 구역 */
 export default function Page() {
-  return (
-    <>
-      <TopBar active="news"/>
-      <main className="p-6">
-        <h1 className="text-2xl font-bold">소식</h1>
-      </main>
-    </>
-  );
+  return <NewsScreen />;
 }

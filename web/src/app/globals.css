@@ -10,3 +10,8 @@ body {
   color: #1b1f27;
   font-family: var(--font-noto-sans-kr), system-ui, sans-serif;
 }
+
+/* 일반 바탕 지도 — OSM 타일을 회색조로 (지도판 시안) */
+.tiles-gray {
+  filter: grayscale(1) brightness(1.06) contrast(0.9);
+}

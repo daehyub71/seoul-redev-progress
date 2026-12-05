@@ -115,7 +115,7 @@ async function main(): Promise<void> {
     sources: { rail: rail.state, onbid: onbid.state },
   });
 
-  await copyAsIs(["zones.geojson", "subway.geojson", "schools.json"]);
+  await copyAsIs(["zones.geojson", "subway.geojson", "schools.json", "metro.json"]);
   const tradeFiles = await copyTrades();
 
   const json = JSON.stringify(site);
