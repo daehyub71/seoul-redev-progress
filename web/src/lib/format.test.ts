@@ -110,4 +110,8 @@ describe("drawnNote — 그린 근사 경계 안내", () => {
   it("그린 경계가 없으면 null", () => {
     expect(drawnNote({ drawn: null } as unknown as Zone)).toBeNull();
   });
+  it("OSM 단지 윤곽이면 그렇게 적는다", () => {
+    const zone = { drawn: { sourceUrl: "https://www.openstreetmap.org/way/1", sourceNote: "OSM", method: "m", drawnOn: "2026-12-05", areaM2: 13250, areaOfficialM2: null } } as unknown as Zone;
+    expect(drawnNote(zone)).toBe("경계: OpenStreetMap 단지 윤곽을 쓴 근사 경계 (그린 면적 13,250㎡)");
+  });
 });

@@ -136,7 +136,7 @@ export default function ZoneDetail({ zone, items, officialAsOf, tradesAsOf, onCl
           <p className="m-0 mt-2 text-xs leading-relaxed text-[#5A6170]">
             {drawnNote(zone)}{" "}
             <a href={zone.drawn.sourceUrl} target="_blank" rel="noopener noreferrer" className="font-bold underline">
-              위치도 출처
+              경계 출처
             </a>
           </p>
         ) : null}

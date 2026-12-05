@@ -137,5 +137,9 @@ export function drawnNote(zone: Zone): string | null {
   if (!zone.drawn) return null;
   const grouped = (n: number): string => String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g, ",");
   const official = zone.drawn.areaOfficialM2 === null ? "" : ` · 공식 ${grouped(zone.drawn.areaOfficialM2)}㎡`;
-  return `경계: 서울시 위치도를 보고 그린 근사 경계 (그린 면적 ${grouped(zone.drawn.areaM2)}㎡${official})`;
+  // 출처가 OSM 단지 윤곽이면 그렇게 적는다 (아파트 재건축, D32)
+  const how = zone.drawn.sourceUrl.includes("openstreetmap.org")
+    ? "OpenStreetMap 단지 윤곽을 쓴 근사 경계"
+    : "서울시 위치도를 보고 그린 근사 경계";
+  return `경계: ${how} (그린 면적 ${grouped(zone.drawn.areaM2)}㎡${official})`;
 }
