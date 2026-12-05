@@ -151,6 +151,20 @@ export default function NewsScreen() {
             ))}
           </ul>
         </section>
+        {/* 함께 보는 지도 (F18) · 출처 표기 (F19) */}
+        <footer className="flex flex-wrap items-center gap-x-4 gap-y-1 border-t border-[#E1E4E9] pt-4 text-[13px] text-[#5A6170]">
+          <span>함께 보는 지도</span>
+          <a href="https://seoul-rail-progress.vercel.app" target="_blank" rel="noopener noreferrer">
+            수도권 철도 공사 현황 지도
+          </a>
+          <a href="https://sudogwon-onbid-web.50vibelog.workers.dev" target="_blank" rel="noopener noreferrer">
+            수도권 공매 물건 지도
+          </a>
+          <span className="basis-full">
+            자료: 서울 열린데이터광장(정비사업 추진현황 · 서울플랜+ 경계 · 실거래) · 국토교통부 실거래가 · 공공데이터포털 학교 위치 ·
+            지하철 © OpenStreetMap 기여자(ODbL) · 서울시 시보
+          </span>
+        </footer>
       </div>
     </div>
   );
