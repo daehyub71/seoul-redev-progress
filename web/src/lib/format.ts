@@ -128,3 +128,14 @@ export function newZoneBasisTag(zone: Zone): { short: string; long: string; caut
   }
   return { short: "보도자료", long: "서울시 보도자료 기준 — 경계 자료 반영 전", caution: false };
 }
+
+/**
+ * 그린 근사 경계의 안내 문장 (drawn). 그린 경계가 없는 구역은 null.
+ * @param zone 구역
+ */
+export function drawnNote(zone: Zone): string | null {
+  if (!zone.drawn) return null;
+  const grouped = (n: number): string => String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g, ",");
+  const official = zone.drawn.areaOfficialM2 === null ? "" : ` · 공식 ${grouped(zone.drawn.areaOfficialM2)}㎡`;
+  return `경계: 서울시 위치도를 보고 그린 근사 경계 (그린 면적 ${grouped(zone.drawn.areaM2)}㎡${official})`;
+}

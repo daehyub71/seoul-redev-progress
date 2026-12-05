@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 
-import { formatAmount, formatMan, newZoneBasisTag, GROUP_COLOR, GROUP_LABEL, KIND_LABEL, SMALL_TYPE_LABEL, shortSmallName, STAGE_LABEL, stageGroup, VERDICT_STYLE, zonePpp } from "./format";
+import { drawnNote, formatAmount, formatMan, newZoneBasisTag, GROUP_COLOR, GROUP_LABEL, KIND_LABEL, SMALL_TYPE_LABEL, shortSmallName, STAGE_LABEL, stageGroup, VERDICT_STYLE, zonePpp } from "./format";
 import type { Stage, Zone } from "./types";
 
 describe("stageGroup — 단계 5묶음 (DESIGN §3)", () => {
@@ -95,5 +95,19 @@ describe("newZoneBasisTag", () => {
     expect(newZoneBasisTag({ kind: "sintong", newZone: nz("release") } as unknown as Zone)?.short).toBe("보도자료");
     expect(newZoneBasisTag({ kind: "redev", newZone: nz("release") } as unknown as Zone)).toBeNull();
     expect(newZoneBasisTag({ kind: "sintong", newZone: null } as unknown as Zone)).toBeNull();
+  });
+});
+
+describe("drawnNote — 그린 근사 경계 안내", () => {
+  it("그린 면적과 공식 면적을 천 단위 쉼표로 적는다", () => {
+    const zone = { drawn: { sourceUrl: "https://x.go.kr", sourceNote: "위치도", method: "m", drawnOn: "2026-12-05", areaM2: 41455, areaOfficialM2: 40735.5 } } as unknown as Zone;
+    expect(drawnNote(zone)).toBe("경계: 서울시 위치도를 보고 그린 근사 경계 (그린 면적 41,455㎡ · 공식 40,736㎡)");
+  });
+  it("공식 면적이 없으면 그린 면적만", () => {
+    const zone = { drawn: { sourceUrl: "https://x.go.kr", sourceNote: "위치도", method: "m", drawnOn: "2026-12-05", areaM2: 1234567, areaOfficialM2: null } } as unknown as Zone;
+    expect(drawnNote(zone)).toBe("경계: 서울시 위치도를 보고 그린 근사 경계 (그린 면적 1,234,567㎡)");
+  });
+  it("그린 경계가 없으면 null", () => {
+    expect(drawnNote({ drawn: null } as unknown as Zone)).toBeNull();
   });
 });

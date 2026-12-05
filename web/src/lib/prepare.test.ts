@@ -268,3 +268,41 @@ describe("buildSite — 소규모 정비 (F32)", () => {
     expect(site.small[0]).toMatchObject({ hasBoundary: false, smallType: "garo" });
   });
 });
+
+describe("buildSite — 그린 근사 경계 (drawn)", () => {
+  const drawnZone: RawZone = {
+    id: "n2025-s5-03", name: "합정동 444-12 일대", sgg: "마포구", kind: "sintong", stage: "selected",
+    center: { lat: 37.550713, lng: 126.906435 }, geo: "drawn", update: null,
+    new_zone: { notice: "신속통합기획 후보지", source_url: "https://www.seoul.go.kr/news/news_report.do?nttNo=445987", checked_on: "2026-12-05" },
+    drawn: {
+      source_url: "https://www.seoul.go.kr/news/news_report.do?nttNo=445987", source_note: "위치도", method: "손으로 따라 그림",
+      drawn_on: "2026-12-05", area_m2: 41455, area_official_m2: 40735.5,
+    },
+  };
+  const plainZone: RawZone = {
+    id: "z2", name: "보통구역", sgg: "마포구", kind: "redev", stage: "designated", center: { lat: 37.55, lng: 126.9 }, geo: "boundary", update: null,
+  };
+  const input: SiteInputs = {
+    builtAt: "2026-12-05T00:00:00Z",
+    zones: { official_as_of: "2026-06-30", zones: [drawnZone, plainZone] },
+    geojson: { features: [{ properties: { id: "n2025-s5-03" }, geometry: { type: "Polygon", coordinates: [[[126.9, 37.55], [126.91, 37.55], [126.91, 37.56], [126.9, 37.55]]] } }] },
+    tradesIndex: { as_of: "2026-12-03", zones: {} },
+    items: { items: [] },
+    subway: { features: [] },
+    rail: null,
+    onbidFeed: null,
+    sources: { rail: { ok: false }, onbid: { ok: false } },
+  };
+
+  it("drawn 메타를 camelCase 로 옮기고, 없는 구역은 null", () => {
+    const site = buildSite(input);
+    const drawn = site.zones.find((z) => z.id === "n2025-s5-03");
+    expect(drawn?.drawn).toEqual({
+      sourceUrl: "https://www.seoul.go.kr/news/news_report.do?nttNo=445987", sourceNote: "위치도", method: "손으로 따라 그림",
+      drawnOn: "2026-12-05", areaM2: 41455, areaOfficialM2: 40735.5,
+    });
+    expect(drawn?.geo).toBe("drawn");
+    expect(drawn?.hasBoundary).toBe(true);
+    expect(site.zones.find((z) => z.id === "z2")?.drawn).toBeNull();
+  });
+});

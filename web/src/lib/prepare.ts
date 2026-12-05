@@ -45,6 +45,14 @@ export interface RawZone {
   dates?: Record<string, string>;
   update: { stage: Stage; date: string; source_url: string; checked_on: string } | null;
   new_zone?: { notice: string; source_url: string; checked_on: string; basis?: "release" | "list" } | null;
+  drawn?: {
+    source_url: string;
+    source_note: string;
+    method: string;
+    drawn_on: string;
+    area_m2: number;
+    area_official_m2: number | null;
+  } | null;
 }
 
 interface RawBand {
@@ -518,6 +526,16 @@ export function toZone(raw: RawZone & { center: LatLng }, src: ZoneSources): Zon
           sourceUrl: raw.new_zone.source_url,
           checkedOn: raw.new_zone.checked_on,
           basis: raw.new_zone.basis ?? "release",
+        }
+      : null,
+    drawn: raw.drawn
+      ? {
+          sourceUrl: raw.drawn.source_url,
+          sourceNote: raw.drawn.source_note,
+          method: raw.drawn.method,
+          drawnOn: raw.drawn.drawn_on,
+          areaM2: raw.drawn.area_m2,
+          areaOfficialM2: raw.drawn.area_official_m2 ?? null,
         }
       : null,
     trades: tradeRaw ? toTradeSummary(tradeRaw) : null,

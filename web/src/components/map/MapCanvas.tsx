@@ -44,9 +44,11 @@ type ZoneShapes = FeatureCollection<Geometry, { id: string }>;
 /** 구역 면 · 점 스타일 — 고르면 진해진다 (DESIGN §3) */
 function zoneStyle(zone: Zone, selected: boolean): L.PathOptions {
   const color = GROUP_COLOR[stageGroup(effectiveStage(zone))];
+  // 그린 근사 경계는 윤곽을 점선으로 그려 실측 경계와 구별한다
+  const dashArray = zone.geo === "drawn" ? "6 4" : undefined;
   return selected
-    ? { color, weight: 3, fillColor: color, fillOpacity: 0.45 }
-    : { color, weight: 1.6, fillColor: color, fillOpacity: 0.22 };
+    ? { color, weight: 3, fillColor: color, fillOpacity: 0.45, dashArray }
+    : { color, weight: 1.6, fillColor: color, fillOpacity: 0.22, dashArray };
 }
 
 /** 라벨 상자 HTML — 머리띠(유형 · 단계) + 이름 + 대지 평당가 */

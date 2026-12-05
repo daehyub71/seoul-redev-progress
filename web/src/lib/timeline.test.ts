@@ -8,7 +8,7 @@ function zone(kind: Kind, stage: Stage, over: Partial<Zone> = {}): Zone {
     id: "z1", name: "테스트", sgg: "동작구", kind, stage, center: { lat: 37.5, lng: 126.9 },
     geo: "boundary", hasBoundary: true, bizType: null, lot: null, road: null,
     households: null, householdsSale: null, householdsRental: null, existingHouseholds: null,
-    dates: {}, update: null, newZone: null, trades: null, nearSubway: null, nearRail: null,
+    dates: {}, update: null, newZone: null, drawn: null, trades: null, nearSubway: null, nearRail: null,
     nearRailLine: null, onbidInside: 0, onbid500m: 0, smallType: null, stationsNear: [], ...over,
   };
 }

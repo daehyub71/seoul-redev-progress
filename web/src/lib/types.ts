@@ -37,6 +37,9 @@ export interface StageUpdate { stage: Stage; date: string; sourceUrl: string; ch
 /** basis: release = 고시 · 서울시 보도자료(날짜 있음), list = 정비사업 정보몽땅 목록에만 있음(선정일 미확인 · 확인 필요) — SPEC v0.6 D30 */
 export interface NewZone { notice: string; sourceUrl: string; checkedOn: string; basis: "release" | "list" }
 
+/** 점 구역에 위치도를 보고 손으로 그린 근사 경계 (data/drawn_boundaries.json → zones.json drawn) */
+export interface Drawn { sourceUrl: string; sourceNote: string; method: string; drawnOn: string; areaM2: number; areaOfficialM2: number | null }
+
 export interface Near { name: string; line: string; distM: number }
 export interface NearRail extends Near { tier: Tier }
 
@@ -60,6 +63,7 @@ export interface Zone {
   dates: Record<string, string>; // zones.json dates 그대로 (zone_first · association · project_first · disposal_first …)
   update: StageUpdate | null;
   newZone: NewZone | null;
+  drawn: Drawn | null; // 그린 근사 경계 (geo === "drawn" 일 때만)
   trades: TradeSummary | null;
   nearSubway: Near | null; // 가장 가까운 운영 중 지하철역 (구역 중심 기준)
   stationsNear: string[]; // 중심 1,000m 안 운영 중 지하철역 이름 (가까운 순 · 중복 없음) — 글자 검색용 (F33)

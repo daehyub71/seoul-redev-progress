@@ -3801,8 +3801,16 @@
    "dates": {
     "selected": "2025-11-03"
    },
+   "drawn": {
+    "area_m2": 41455,
+    "area_official_m2": 40735.5,
+    "drawn_on": "2026-12-05",
+    "method": "위치도의 구역계 선을 OSM 기준점 6곳(반석교회 · 북한개발연구소 · 두영이지안아파트 · 우리마포시니어클럽 · 세븐일레븐 마포합정동점 · 망원정 터)으로 맞춰 손으로 따라 그림 — 기준점 오차 1.5~8.5m",
+    "source_note": "첨부 PDF 5쪽 위치도(2025년 제5차 선정위원회)",
+    "source_url": "https://www.seoul.go.kr/news/news_report.do?nttNo=445987"
+   },
    "existing_households": null,
-   "geo": "building",
+   "geo": "drawn",
    "households": null,
    "households_rental": null,
    "households_sale": null,

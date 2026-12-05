@@ -19,10 +19,12 @@ from collections.abc import Mapping, Sequence
 from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Any, Final
+from urllib.parse import urlparse
 
 from pipeline.boundary import (
     PROPEL_STAGE,
     Polygon,
+    _area_wgs,
     centroid,
     contains,
     select_scope,
@@ -60,6 +62,11 @@ SMALL_ZONES_NAME: Final = "small_zones.json"
 SMALL_GEOJSON_NAME: Final = "small_zones.geojson"
 SMALL_ID_PREFIX: Final = "s"
 NEW_ZONES_PATH: Final = ROOT / "data" / "new_zones.json"
+# 점 구역에 손으로 그린 근사 경계(위치도 기준). 경계가 없는 새 구역만 그릴 수 있다.
+DRAWN_PATH: Final = ROOT / "data" / "drawn_boundaries.json"
+DRAWN_LNG_RANGE: Final = (126.7, 127.3)
+DRAWN_LAT_RANGE: Final = (37.4, 37.75)
+DRAWN_AREA_TOL: Final = 0.10
 RESEARCH_DIR: Final = ROOT / "research"
 # F24 새 구역: 종류별로 허용하는 단계(D17). 재개발 · 재건축은 구역 지정, 모아타운은 관리계획 고시 단계.
 NEW_ZONE_STAGES: Final[dict[str, frozenset[str]]] = {
@@ -312,6 +319,114 @@ def load_new_zones(path: Path, existing_ids: set[str]) -> list[dict[str, Any]]:
     return entries
 
 
+def _is_number(value: object) -> bool:
+    """정수 또는 실수인지(bool 은 뺀다)."""
+    return isinstance(value, (int, float)) and not isinstance(value, bool)
+
+
+def load_drawn(path: Path, point_ids: set[str]) -> list[dict[str, Any]]:
+    """data/drawn_boundaries.json 을 읽고 검사한다(위치도를 보고 그린 근사 경계). 파일이 없으면 빈 목록.
+
+    Args:
+        path: 그린 경계 파일.
+        point_ids: 경계가 없는 점 구역 id. 여기에 없는 id 는 그릴 수 없다.
+
+    Returns:
+        검사를 통과한 항목 목록(파일 순서). 각 항목에 그린 넓이 area_m2(정수 m²)가 붙는다.
+
+    Raises:
+        NewZoneError: 형식 · 범위 · 면적 규칙을 어겼을 때.
+    """
+    if not path.is_file():
+        return []
+    doc = _load_json(path)
+    raw = doc.get("boundaries")
+    if not isinstance(raw, list):
+        raise NewZoneError(f"{path.name}: boundaries 목록이 없다")
+    seen: set[str] = set()
+    entries: list[dict[str, Any]] = []
+    for entry in raw:
+        if not isinstance(entry, dict):
+            raise NewZoneError(f"{path.name}: 항목이 객체가 아니다")
+        zid = entry.get("id")
+        where = f"{path.name} · {zid}"
+        if not isinstance(zid, str) or zid not in point_ids:
+            raise NewZoneError(f"{where}: 경계가 없는 점 구역이 아니다(없는 id 이거나 경계가 이미 있다)")
+        if zid in seen:
+            raise NewZoneError(f"{where}: id 가 중복이다")
+        seen.add(zid)
+        for key in ("source_note", "method"):
+            if not isinstance(entry.get(key), str) or not entry[key].strip():
+                raise NewZoneError(f"{where}: {key} 이 비어 있다")
+        if not _iso_ok(entry.get("drawn_on")):
+            raise NewZoneError(f"{where}: drawn_on 이 ISO 날짜가 아니다")
+        source_url = entry.get("source_url")
+        parsed = urlparse(source_url) if isinstance(source_url, str) else None
+        if parsed is None or parsed.scheme != "https" or not parsed.netloc:
+            raise NewZoneError(f"{where}: source_url 이 https 주소가 아니다")
+        ring = entry.get("ring")
+        if not isinstance(ring, list) or len(ring) < 4:
+            raise NewZoneError(f"{where}: ring 은 점 4개 이상이어야 한다")
+        for pt in ring:
+            if not (isinstance(pt, list) and len(pt) == 2 and all(_is_number(v) for v in pt)):
+                raise NewZoneError(f"{where}: ring 의 점이 [lng, lat] 형식이 아니다: {pt}")
+            lng, lat = float(pt[0]), float(pt[1])
+            if not (DRAWN_LNG_RANGE[0] <= lng <= DRAWN_LNG_RANGE[1]) or not (
+                DRAWN_LAT_RANGE[0] <= lat <= DRAWN_LAT_RANGE[1]
+            ):
+                raise NewZoneError(f"{where}: ring 의 점이 서울 범위 밖이다: {pt}")
+        if ring[0] != ring[-1]:
+            raise NewZoneError(f"{where}: ring 이 닫혀 있지 않다(첫 점과 끝 점이 같아야 한다)")
+        area = _area_wgs([[(float(x), float(y)) for x, y in ring]])
+        if area <= 0.0:
+            raise NewZoneError(f"{where}: ring 넓이가 0 이다")
+        official = entry.get("area_official_m2")
+        if official is not None:
+            if not _is_number(official) or official <= 0:
+                raise NewZoneError(f"{where}: area_official_m2 가 양수가 아니다: {official}")
+            if abs(area - official) / official > DRAWN_AREA_TOL:
+                raise NewZoneError(
+                    f"{where}: 그린 넓이 {area:.0f}㎡ 가 공식 넓이 {official:.0f}㎡ 와 10% 넘게 다르다"
+                )
+        entries.append({**entry, "area_m2": round(area)})
+    return entries
+
+
+def apply_drawn(docs: Sequence[dict[str, Any]], entries: Sequence[dict[str, Any]]) -> list[dict[str, Any]]:
+    """그린 경계를 구역 문서에 붙이고 geojson 도형 목록을 만든다.
+
+    구역 문서는 geo 를 "drawn" 으로 바꾸고 drawn 메타를 단다. 중심(center)은 그대로 둔다.
+
+    Args:
+        docs: 구역 문서 목록(제자리에서 고친다).
+        entries: load_drawn 이 준 항목.
+
+    Returns:
+        그린 구역의 geojson Feature 목록.
+    """
+    doc_by_id = {str(d["id"]): d for d in docs}
+    features: list[dict[str, Any]] = []
+    for de in entries:
+        zdoc = doc_by_id[de["id"]]
+        zdoc["geo"] = "drawn"
+        zdoc["drawn"] = {
+            "source_url": de["source_url"],
+            "source_note": de["source_note"],
+            "method": de["method"],
+            "drawn_on": de["drawn_on"],
+            "area_m2": de["area_m2"],
+            "area_official_m2": de.get("area_official_m2"),
+        }
+        features.append(
+            {
+                "type": "Feature",
+                "geometry": {"type": "Polygon", "coordinates": [_close(de["ring"])]},
+                "properties": {"id": de["id"]},
+            }
+        )
+    return features
+
+
 def new_zone_doc(entry: Mapping[str, Any], checked_on: str, geocoder: Geocoder | None) -> dict[str, Any]:
     """새 구역 한 개를 zones.json 항목으로 바꾼다(지번 좌표, 경계 없음).
 
@@ -466,6 +581,7 @@ def build_outputs(
     aliases_path: Path = ALIASES_PATH,
     research_dir: Path = RESEARCH_DIR,
     new_zones_path: Path = NEW_ZONES_PATH,
+    drawn_path: Path = DRAWN_PATH,
 ) -> Outputs:
     """캐시 원본으로 세 파일의 내용을 만든다(쓰지 않는다).
 
@@ -475,6 +591,7 @@ def build_outputs(
         aliases_path: 수동 맞춤 파일.
         research_dir: 연구 폴더(verify-*.json · news-*.md · youtube-*.json).
         new_zones_path: 새 구역 파일(F24).
+        drawn_path: 점 구역에 그린 근사 경계 파일(없으면 그린 경계 없음).
 
     Returns:
         Outputs.
@@ -589,6 +706,10 @@ def build_outputs(
             new_overlaps.append({"new_id": nd["id"], "name": nd["name"], "zone_id": hit})
     docs.extend(new_docs)
 
+    # 그린 경계: 경계 없는 새 구역에 손으로 그린 근사 도형을 붙인다. 중심(대표 지번 점)은 그대로 둔다.
+    drawn_entries = load_drawn(drawn_path, {str(d["id"]) for d in new_docs})
+    drawn_features = apply_drawn(docs, drawn_entries)
+
     for doc in docs:
         doc["linked"] = sorted(links.get(doc["id"], set()))
         doc["sintong"] = sorted(sintong_of.get(doc["id"], []), key=lambda e: e["pid"])
@@ -618,6 +739,8 @@ def build_outputs(
     for zid, poly in sorted(geo_sources.values(), key=lambda t: t[0]):
         geometry = polygon_geometry(simplify_rings(poly.rings, tolerance_m=SIMPLIFY_M))
         features.append({"type": "Feature", "geometry": geometry, "properties": {"id": zid}})
+    features.extend(drawn_features)
+    features.sort(key=lambda f: str(f["properties"]["id"]))
     geojson_doc: dict[str, Any] = {"type": "FeatureCollection", "features": features}
     geojson_text = json.dumps(geojson_doc, ensure_ascii=False, separators=(",", ":"), sort_keys=True) + "\n"
 
@@ -642,6 +765,7 @@ def build_outputs(
     report["items"] = items_report
     report["counts"]["new_zones"] = len(new_docs)
     report["counts"]["new_zone_geo"] = dict(Counter(d["geo"] for d in new_docs))
+    report["counts"]["drawn"] = len(drawn_entries)
     report["new_zone_overlaps"] = new_overlaps
     report["counts"]["small"] = {
         "kept": len(small_kept),
@@ -825,6 +949,11 @@ def check_outputs(outputs: Outputs, out_dir: Path) -> list[str]:
         meta = d.get("new_zone") or {}
         if not is_primary_url(meta.get("source_url")) or not meta.get("checked_on"):
             failures.append(f"⑬ 새 구역 {d['id']} 의 출처 또는 확인 날짜가 없다")
+    # ⑰ 그린 경계(geo=drawn)인 구역마다 geojson 에 도형이 있다
+    geo_ids = {feat["properties"]["id"] for feat in outputs.geojson_doc["features"]}
+    for d in docs:
+        if d.get("geo") == "drawn" and d["id"] not in geo_ids:
+            failures.append(f"⑰ 그린 경계 구역 {d['id']} 의 도형이 zones.geojson 에 없다")
     # ⑫ 실거래 색인(trades_index.json)의 구역 id 가 모두 zones.json 에 있고, 구역 파일마다 색인에 있다
     index_path = out_dir / "trades_index.json"
     if index_path.is_file():

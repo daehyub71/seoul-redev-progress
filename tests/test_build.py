@@ -16,9 +16,11 @@ from pipeline.boundary import Polygon
 from pipeline.build import (
     NewZoneError,
     Outputs,
+    apply_drawn,
     build_small_files,
     check_outputs,
     find_zone_overlaps,
+    load_drawn,
     load_new_zones,
     new_zone_doc,
     polygon_geometry,
@@ -445,3 +447,105 @@ def test_build_small_files_sorted_and_geojson_ids_match() -> None:
     assert zones_doc["boundary_version"] == "v1"
     assert [f["properties"]["id"] for f in geo_doc["features"]] == ["s10", "s9"]
     assert zones_text.endswith("\n") and geo_text.endswith("\n")
+
+
+# ---------------------------------------------------------------- 그린 경계(drawn_boundaries.json)
+
+DRAWN_SQUARE = [[126.90, 37.55], [126.91, 37.55], [126.91, 37.56], [126.90, 37.56], [126.90, 37.55]]
+
+
+def _drawn_file(folder: Path, entries: list[dict[str, Any]]) -> Path:
+    """drawn_boundaries.json 을 쓴다(검사 테스트용)."""
+    path = folder / "drawn_boundaries.json"
+    path.write_text(json.dumps({"boundaries": entries}, ensure_ascii=False), encoding="utf-8")
+    return path
+
+
+def _drawn(**patch: Any) -> dict[str, Any]:
+    base: dict[str, Any] = {
+        "id": "n2026-447",
+        "ring": DRAWN_SQUARE,
+        "area_official_m2": None,
+        "source_url": "https://news.seoul.go.kr/citybuild/archives/541619",
+        "source_note": "위치도",
+        "method": "손으로 따라 그림",
+        "drawn_on": "2026-12-05",
+    }
+    base.update(patch)
+    return base
+
+
+def test_build_drawn_missing_file_gives_empty(tmp_path: Path) -> None:
+    assert load_drawn(tmp_path / "none.json", {"n2026-447"}) == []
+
+
+def test_build_drawn_valid_entry_gets_area(tmp_path: Path) -> None:
+    # 0.01° × 0.01° 는 서울 위도에서 약 0.88km × 1.11km
+    entries = load_drawn(_drawn_file(tmp_path, [_drawn()]), {"n2026-447"})
+    assert len(entries) == 1
+    assert 900_000 < entries[0]["area_m2"] < 1_050_000
+
+
+def test_build_drawn_apply_adds_feature_geo_and_meta(tmp_path: Path) -> None:
+    path = _drawn_file(tmp_path, [_drawn()])
+    entries = load_drawn(path, {"n2026-447"})
+    docs: list[dict[str, Any]] = [
+        {"id": "n2026-447", "source": "new", "geo": "approx", "center": {"lng": 126.95, "lat": 37.55}}
+    ]
+    features = apply_drawn(docs, entries)
+    assert docs[0]["geo"] == "drawn"
+    assert docs[0]["center"] == {"lng": 126.95, "lat": 37.55}
+    assert docs[0]["drawn"]["method"] == "손으로 따라 그림"
+    assert docs[0]["drawn"]["drawn_on"] == "2026-12-05"
+    assert docs[0]["drawn"]["area_official_m2"] is None
+    assert docs[0]["drawn"]["area_m2"] == entries[0]["area_m2"]
+    assert features == [
+        {
+            "type": "Feature",
+            "geometry": {"type": "Polygon", "coordinates": [DRAWN_SQUARE]},
+            "properties": {"id": "n2026-447"},
+        }
+    ]
+
+
+def test_build_drawn_zone_without_entry_has_no_drawn_key() -> None:
+    docs: list[dict[str, Any]] = [{"id": "n2026-447", "geo": "approx"}]
+    assert apply_drawn(docs, []) == []
+    assert "drawn" not in docs[0]
+    assert docs[0]["geo"] == "approx"
+
+
+def test_build_drawn_rejects_unknown_id(tmp_path: Path) -> None:
+    path = _drawn_file(tmp_path, [_drawn(id="n2099-001")])
+    with pytest.raises(NewZoneError):
+        load_drawn(path, {"n2026-447"})
+
+
+def test_build_drawn_rejects_zone_that_already_has_boundary(tmp_path: Path) -> None:
+    # 경계가 있는 구역(x1)은 점 구역 목록에 들어 있지 않으므로 거부된다
+    path = _drawn_file(tmp_path, [_drawn(id="x1")])
+    with pytest.raises(NewZoneError):
+        load_drawn(path, {"n2026-447"})
+
+
+def test_build_drawn_rejects_area_off_by_more_than_10_percent(tmp_path: Path) -> None:
+    area = load_drawn(_drawn_file(tmp_path, [_drawn()]), {"n2026-447"})[0]["area_m2"]
+    loose = _drawn_file(tmp_path, [_drawn(area_official_m2=area * 1.05)])
+    assert load_drawn(loose, {"n2026-447"})[0]["area_m2"] == area
+    tight = _drawn_file(tmp_path, [_drawn(area_official_m2=area * 1.2)])
+    with pytest.raises(NewZoneError):
+        load_drawn(tight, {"n2026-447"})
+
+
+def test_build_drawn_rejects_unclosed_ring(tmp_path: Path) -> None:
+    open_ring = DRAWN_SQUARE[:-1]
+    path = _drawn_file(tmp_path, [_drawn(ring=open_ring)])
+    with pytest.raises(NewZoneError):
+        load_drawn(path, {"n2026-447"})
+
+
+def test_build_drawn_rejects_point_outside_seoul(tmp_path: Path) -> None:
+    far = [[128.0, 37.55], [128.01, 37.55], [128.01, 37.56], [128.0, 37.55]]
+    path = _drawn_file(tmp_path, [_drawn(ring=far)])
+    with pytest.raises(NewZoneError):
+        load_drawn(path, {"n2026-447"})

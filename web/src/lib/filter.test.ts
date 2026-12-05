@@ -33,7 +33,7 @@ function zone(over: Partial<Zone> & { id: string }): Zone {
     existingHouseholds: null,
     dates: {},
     update: null,
-    newZone: null,
+    newZone: null, drawn: null,
     trades: null,
     nearSubway: null,
     stationsNear: [],
