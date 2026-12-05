@@ -100,7 +100,9 @@ def _is_http_url(value: object) -> bool:
     return urlsplit(value).scheme in ("http", "https") and bool(urlsplit(value).netloc)
 
 
-def _check_record(raw: object, path_name: str, zone_ids: set[str], known_stages: set[str]) -> Record:
+def _check_record(
+    raw: object, path_name: str, zone_ids: set[str], known_stages: set[str], removed_ids: frozenset[str]
+) -> Record:
     """기록 한 건을 검사하고 Record 로 바꾼다.
 
     Raises:
@@ -115,8 +117,8 @@ def _check_record(raw: object, path_name: str, zone_ids: set[str], known_stages:
     zone_id = raw.get("zone_id")
     verdict = raw.get("verdict")
     stage = raw.get("stage")
-    # 준공으로 구역 목록에서 뺀 구역(D13)의 completed 기록은 허용한다. 그 밖의 없는 id 는 거부한다.
-    if zone_id not in zone_ids and stage != COMPLETED:
+    # 준공으로 목록에서 뺀 구역(D13)의 completed 기록만 removed_ids 로 허용한다. 그 밖의 없는 id 는 거부한다.
+    if zone_id not in zone_ids and not (stage == COMPLETED and zone_id in removed_ids):
         raise VerifyError(f"{where}: zone_id 가 구역 목록에 없다: {zone_id}")
     if verdict not in VERDICTS:
         raise VerifyError(f"{where}: verdict 값이 틀렸다: {verdict}")
@@ -165,13 +167,19 @@ def _check_record(raw: object, path_name: str, zone_ids: set[str], known_stages:
     )
 
 
-def load_records(research_dir: Path, zone_ids: set[str], known_stages: set[str]) -> list[Record]:
+def load_records(
+    research_dir: Path,
+    zone_ids: set[str],
+    known_stages: set[str],
+    removed_ids: frozenset[str] = frozenset(),
+) -> list[Record]:
     """research_dir 의 verify-*.json 을 이름순으로 모두 읽고 검사한다.
 
     Args:
         research_dir: 연구 폴더.
-        zone_ids: 구역 id 집합(zone_id 검사).
+        zone_ids: 구역 id 집합(zone_id 검사). 빌드는 준공 제외 전 목록을 넘긴다.
         known_stages: 알려진 단계 값(null · "completed" 는 따로 허용).
+        removed_ids: 이미 준공으로 목록에서 뺀 구역 id(D13). 여기 든 구역의 completed 기록만 허용한다.
 
     Returns:
         검사를 통과한 기록 목록(파일 이름순, 파일 안 순서 유지).
@@ -189,7 +197,7 @@ def load_records(research_dir: Path, zone_ids: set[str], known_stages: set[str])
         if not isinstance(doc, dict) or not isinstance(doc.get("records"), list):
             raise VerifyError(f"{path.name}: records 목록이 없다")
         for raw in doc["records"]:
-            record = _check_record(raw, path.name, zone_ids, known_stages)
+            record = _check_record(raw, path.name, zone_ids, known_stages, removed_ids)
             if record.id in seen:
                 raise VerifyError(f"{path.name}: 기록 id 중복: {record.id}")
             seen.add(record.id)

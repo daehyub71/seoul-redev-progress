@@ -583,3 +583,157 @@ def test_items_build_samples_capped_at_30(tmp_path: Path) -> None:
     _, report = build_items(tmp_path, [], [])
     assert report["news"]["rejected"]["zone"] == 40
     assert len(report["rejected_zone_samples"]) == 30
+
+
+HONGJE4_URL = "https://biz.heraldcorp.com/article/10958813"
+HONGJE4_PRIMARY = "https://www.sdm.go.kr/news/notice/notice.do?mode=view"
+
+
+def test_items_build_hongje4_same_url_takes_claim_with_confirmed_record(tmp_path: Path) -> None:
+    """홍제4 회귀: 같은 기사 주소의 여러 주장 중 확인된 기록과 맞는 주장(조합설립인가)을 고른다."""
+    _write_news(
+        tmp_path,
+        [
+            _row(
+                "홍제4구역",
+                "서대문구",
+                "재개발",
+                "조합설립추진위원회 구성 승인·고시",
+                "",
+                "",
+                "헤럴드경제",
+                "2026-12-04",
+                f"[기사]({HONGJE4_URL})",
+                "못 찾음",
+            ),
+            _row(
+                "홍제4구역",
+                "서대문구",
+                "재개발",
+                "조합설립인가 보도 불일치",
+                "",
+                "",
+                "헤럴드경제",
+                "2026-12-04",
+                f"[기사]({HONGJE4_URL})",
+                "못 찾음",
+            ),
+            _row(
+                "홍제4구역",
+                "서대문구",
+                "재개발",
+                "조합설립인가",
+                "2026-12-04",
+                "877세대",
+                "헤럴드경제",
+                "2026-12-04",
+                f"[기사]({HONGJE4_URL})",
+                "못 찾음",
+            ),
+        ],
+    )
+    zones = [_zone("x2439", "홍제4", "서대문구")]
+    doc, _ = build_items(tmp_path, zones, [_record(primary_url=HONGJE4_PRIMARY)])
+    assert doc["count"] == 1
+    item = doc["items"][0]
+    assert item["claim"] == "조합설립인가"
+    assert item["verdict"] == "confirmed"
+    assert item["primary_url"] == HONGJE4_PRIMARY
+    assert item["checked_on"] == "2026-12-04"
+
+
+def test_items_build_mismatch_line_is_not_confirmed_by_other_claim_record(tmp_path: Path) -> None:
+    """「조합설립인가 보도 불일치」 줄은 확인된 「조합설립인가」 기록으로 확인되지 않는다."""
+    _write_news(
+        tmp_path,
+        [
+            _row(
+                "홍제4구역",
+                "서대문구",
+                "재개발",
+                "조합설립인가 보도 불일치",
+                "",
+                "",
+                "헤럴드경제",
+                "2026-12-04",
+                f"[기사]({HONGJE4_URL})",
+                "못 찾음",
+            )
+        ],
+    )
+    zones = [_zone("x2439", "홍제4", "서대문구")]
+    doc, _ = build_items(tmp_path, zones, [_record()])
+    item = doc["items"][0]
+    assert item["claim"] == "조합설립인가 보도 불일치"
+    assert item["verdict"] == "pending"
+    assert item["primary_url"] is None
+    assert item["checked_on"] is None
+
+
+def test_items_build_confirmed_never_attached_to_unsupported_claim(tmp_path: Path) -> None:
+    """확인 기록의 단계와 다른 주장(추진위 구성)에는 확인 판정을 붙이지 않는다."""
+    _write_news(
+        tmp_path,
+        [
+            _row(
+                "홍제4구역",
+                "서대문구",
+                "재개발",
+                "조합설립추진위원회 구성 승인·고시",
+                "",
+                "",
+                "헤럴드경제",
+                "2026-12-04",
+                f"[기사]({HONGJE4_URL})",
+                "못 찾음",
+            )
+        ],
+    )
+    zones = [_zone("x2439", "홍제4", "서대문구")]
+    doc, _ = build_items(tmp_path, zones, [_record()])
+    item = doc["items"][0]
+    assert item["claim"] == "조합설립추진위원회 구성 승인·고시"
+    assert item["verdict"] == "pending"
+    assert item["primary_url"] is None
+
+
+def test_items_claim_stage_reads_committee_before_association() -> None:
+    """추진위 구성 문구는 조합설립 단계가 아니다(「조합설립추진위원회」 안의 「조합설립」 무시)."""
+    from pipeline.items import _claim_stage
+
+    assert _claim_stage("조합설립추진위원회 구성 승인·고시") == "committee"
+    assert _claim_stage("조합설립인가") == "association"
+    assert _claim_stage("관리처분계획 인가") == "disposal"
+    assert _claim_stage("사업 이야기") is None
+
+
+def test_items_build_committee_wording_variant_keeps_confirmed_record(tmp_path: Path) -> None:
+    """같은 단계 · 같은 기사 주소면 문구가 조금 달라도(「·고시」) 확인 기록을 뒷받침으로 쓴다."""
+    _write_news(
+        tmp_path,
+        [
+            _row(
+                "홍제4구역",
+                "서대문구",
+                "재개발",
+                "조합설립추진위원회 구성 승인·고시",
+                "",
+                "",
+                "헤럴드경제",
+                "2026-12-04",
+                f"[기사]({HONGJE4_URL})",
+                "못 찾음",
+            )
+        ],
+    )
+    zones = [_zone("x2439", "홍제4", "서대문구")]
+    committee = _record(
+        id="cm",
+        claim="조합설립 추진위원회 구성 승인",
+        stage="committee",
+        primary_url="https://www.sdm.go.kr/news/notice/notice.do?mode=view",
+    )
+    doc, _ = build_items(tmp_path, zones, [committee])
+    item = doc["items"][0]
+    assert item["verdict"] == "confirmed"
+    assert item["primary_url"] == "https://www.sdm.go.kr/news/notice/notice.do?mode=view"

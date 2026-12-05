@@ -18,6 +18,7 @@ from typing import Any, Final
 
 from pipeline.match import norm_name
 from pipeline.verify import Record
+from pipeline.zones import STAGES
 
 ALLOWED_HOST_SUFFIXES: Final[tuple[str, ...]] = (
     "go.kr",
@@ -107,6 +108,18 @@ KIND_ALIAS: Final[dict[str, str]] = {
     "moatown": "모아타운",
 }
 _VERDICT_RANK: Final[dict[str, int]] = {"confirmed": 2, "conflict": 1, "pending": 0}
+# 주장 문구 → 단계. 「조합설립추진위원회」 안의 「조합설립」은 조합설립 단계가 아니다.
+_CLAIM_STAGE_PATTERNS: Final[dict[str, re.Pattern[str]]] = {
+    "designated": re.compile(r"구역\s*지정"),
+    "committee": re.compile(r"추진위원회"),
+    "association": re.compile(r"조합설립(?!추진)"),
+    "design_review": re.compile(r"건축심의"),
+    "project": re.compile(r"사업시행(계획)?인가"),
+    "disposal": re.compile(r"관리처분"),
+    "construction": re.compile(r"착공"),
+    "completed": re.compile(r"준공"),
+}
+_CLAIM_ORDER: Final[tuple[str, ...]] = (*STAGES, "completed")
 
 
 @dataclass(frozen=True)
@@ -359,11 +372,42 @@ def video_zone(title: str, description: str, zones: Sequence[Mapping[str, Any]])
     return None
 
 
+def _claim_stage(text: str) -> str | None:
+    """주장 문구가 가리키는 단계. 여러 단계가 보이면 가장 뒤의 것, 없으면 None."""
+    found = [s for s in _CLAIM_ORDER if _CLAIM_STAGE_PATTERNS[s].search(text)]
+    return max(found, key=_CLAIM_ORDER.index) if found else None
+
+
+def _record_supports_claim(record: Record, claim: str) -> bool:
+    """기록이 이 주장 문구를 뒷받침하는지 본다(구역 · 주소는 호출하는 쪽이 맞춘다).
+
+    주장 문구의 단계가 기록의 단계와 같아야 한다. 「불일치」 줄은 보도와 공식 자료가 다르다는 주장이라
+    확인 기록이 아니라 불일치 기록(conflict)으로만 뒷받침된다 — 「조합설립인가」 확인 기록이
+    「조합설립인가 보도 불일치」 줄을 확인해 주지 않는다.
+    """
+    stage = _claim_stage(claim)
+    if stage is None or record.stage != stage:
+        return False
+    if "불일치" in claim:
+        return record.verdict == "conflict"
+    return True
+
+
 def _verdict_for(
-    zone_id: str | None, url: str, records: Sequence[Record]
+    zone_id: str | None, url: str, records: Sequence[Record], claim: str | None = None
 ) -> tuple[str, str | None, str | None]:
-    """같은 구역이고 주소를 가진 기록 중 가장 나은 판정 · 1차 출처 · 확인일."""
-    related = [r for r in records if zone_id is not None and r.zone_id == zone_id and url in r.lead_urls]
+    """같은 구역이고 주소를 가진 기록 중 가장 나은 판정 · 1차 출처 · 확인일.
+
+    claim 을 주면 그 주장을 뒷받침하는 기록만 본다. 없으면 구역 · 주소만 본다(영상).
+    """
+    related = [
+        r
+        for r in records
+        if zone_id is not None
+        and r.zone_id == zone_id
+        and url in r.lead_urls
+        and (claim is None or _record_supports_claim(r, claim))
+    ]
     if not related:
         return ("pending", None, None)
     best = max(related, key=lambda r: (_VERDICT_RANK.get(r.verdict, -1), r.checked_on))
@@ -381,6 +425,13 @@ def _short_day(value: str | None) -> str | None:
 def _item_id(zone_id: str, url: str) -> str:
     """항목 id: 구역 id 와 주소의 SHA-1 앞 12자."""
     return hashlib.sha1(f"{zone_id} {url}".encode()).hexdigest()[:12]
+
+
+def _offer(
+    offers: dict[str, list[tuple[int, dict[str, Any]]]], iid: str, rank: int, row: dict[str, Any]
+) -> None:
+    """같은 항목 id 의 후보(판정 순위, 항목)를 추가한다."""
+    offers.setdefault(iid, []).append((rank, row))
 
 
 def _sample(bucket: list[dict[str, Any]], row: dict[str, Any]) -> None:
@@ -420,7 +471,7 @@ def build_items(
         (items 문서 {"count", "items"}, 보고서).
     """
     zone_ids = {str(z["id"]) for z in zones}
-    items: dict[str, dict[str, Any]] = {}
+    offers: dict[str, list[tuple[int, dict[str, Any]]]] = {}
     samples: list[dict[str, Any]] = []
     news_leads = 0
     domain_rejected = 0
@@ -445,10 +496,12 @@ def build_items(
                     news_zone_rejected += 1
                     _sample(samples, {"type": "news", "name": lead.zone_name, "sgg": lead.sgg})
                     continue
-                verdict, primary, checked = _verdict_for(zone_id, url, records)
+                verdict, primary, checked = _verdict_for(zone_id, url, records, lead.claim_text)
                 iid = _item_id(zone_id, url)
-                items.setdefault(
+                _offer(
+                    offers,
                     iid,
+                    _VERDICT_RANK.get(verdict, -1),
                     {
                         "id": iid,
                         "zone_id": zone_id,
@@ -477,8 +530,10 @@ def build_items(
         url = f"https://www.youtube.com/watch?v={video['id']}"
         verdict, primary, checked = _verdict_for(zone_id, url, records)
         iid = _item_id(zone_id, url)
-        items.setdefault(
+        _offer(
+            offers,
             iid,
+            _VERDICT_RANK.get(verdict, -1),
             {
                 "id": iid,
                 "zone_id": zone_id,
@@ -494,6 +549,8 @@ def build_items(
             },
         )
 
+    # 같은 (구역, 주소)에 여러 주장이 붙으면 확인 판정이 가장 높은 것을 고른다(같으면 먼저 적힌 것).
+    items = {iid: max(options, key=lambda o: o[0])[1] for iid, options in offers.items()}
     rows = sorted(items.values(), key=lambda i: i["id"])
     rows.sort(key=lambda i: i["published"] or "", reverse=True)
     rows.sort(key=lambda i: (i["zone_id"], i["type"]))

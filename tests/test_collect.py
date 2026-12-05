@@ -390,3 +390,14 @@ def test_collect_main_skip_gosi_does_not_fetch(tmp_path: Path) -> None:
     )
     assert code == 0
     assert not (tmp_path / "research" / "gosi-2026-12-04.json").exists()
+
+
+def test_collect_completed_zone_ids_reads_report(tmp_path: Path) -> None:
+    from pipeline.collect import completed_zone_ids
+
+    report = tmp_path / "build_report.json"
+    report.write_text(
+        '{"verify": {"completed_confirmed": [{"zone_id": "x1016", "record_id": "r1"}]}}', encoding="utf-8"
+    )
+    assert completed_zone_ids(report) == frozenset({"x1016"})
+    assert completed_zone_ids(tmp_path / "none.json") == frozenset()

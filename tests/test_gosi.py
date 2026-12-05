@@ -539,3 +539,72 @@ def test_gosi_api_classify_uses_title_only() -> None:
     )
     category, _stage, _change = gosi._api_classify("신림동 재개발사업 정비구역 지정 고시", "고시")
     assert category == "decision"
+
+
+def test_gosi_load_keeps_same_number_different_titles(tmp_path: Path) -> None:
+    """서울시가 제2026-653호를 두 고시에 쓴 경우: 제목이 다르면 둘 다 남긴다(회귀)."""
+    research = tmp_path / "research"
+    research.mkdir()
+    notices = [
+        {"issuer": "서울특별시", "kind": "고시", "number": "제2026-653호", "title": "반도아파트 지정 고시"},
+        {
+            "issuer": "서울특별시",
+            "kind": "고시",
+            "number": "제2026-653호",
+            "title": "을지로2가구역 지정 고시",
+        },
+    ]
+    doc = {"notices": notices, "posts": []}
+    (research / "gosi-2026-12-04.json").write_text(json.dumps(doc, ensure_ascii=False), encoding="utf-8")
+    titles = sorted(n["title"] for n in gosi.load_gosi_notices(research))
+    assert titles == ["반도아파트 지정 고시", "을지로2가구역 지정 고시"]
+
+
+def test_gosi_load_same_number_same_title_is_one_notice(tmp_path: Path) -> None:
+    research = tmp_path / "research"
+    research.mkdir()
+    entry = {"issuer": "서울특별시", "kind": "고시", "number": "제2026-653호", "title": "반도아파트 고시"}
+    (research / "gosi-2026-12-04.json").write_text(
+        json.dumps({"notices": [entry]}, ensure_ascii=False), encoding="utf-8"
+    )
+    (research / "gosi-2026-12-05.json").write_text(
+        json.dumps({"notices": [dict(entry, title="반도아파트 고시 ")]}, ensure_ascii=False), encoding="utf-8"
+    )
+    assert len(gosi.load_gosi_notices(research)) == 1
+
+
+def test_gosi_gazette_thursday_matches_known_pairs() -> None:
+    """시보 제목의 (N월 M주) 를 그 달의 M번째 목요일로 바꾼다(글 날짜와 무관)."""
+    pairs = {
+        ("7월 1주", "2026-07-03"): "2026-07-02",
+        ("10월 3주", "2026-10-19"): "2026-10-15",
+        ("10월 4주", "2026-10-26"): "2026-10-22",
+        ("10월 5주", "2026-11-02"): "2026-10-29",
+        ("11월 3주", "2026-11-24"): "2026-11-19",
+        ("11월 4주", "2026-12-01"): "2026-11-26",
+    }
+    for (week, published), expected in pairs.items():
+        assert gosi.gazette_thursday(week, published) == expected
+
+
+def test_gosi_gazette_thursday_none_without_week() -> None:
+    assert gosi.gazette_thursday("", "2026-12-01") is None
+
+
+def test_gosi_collect_gazette_notice_has_posted_and_gazette_date(tmp_path: Path) -> None:
+    feed = _read("citybuild_feed.xml")
+    pages = {POST_3: _read("sibo_544265.html"), POST_4: _read("sibo_544477.html")}
+
+    def fake_fetch(url: str) -> str:
+        return feed if url == FEED_URL else pages[url]
+
+    research = tmp_path / "research"
+    path = collect_gosi(TODAY, research, _zones(), fake_fetch, days=10, use_api=False)
+    assert path is not None
+    doc = json.loads(path.read_text(encoding="utf-8"))
+    gazette = [n for n in doc["notices"] if n["source"] == gosi.GAZETTE_LABEL]
+    assert gazette
+    for notice in gazette:
+        assert notice["posted"] != notice["gazette_date"]
+        assert notice["date"] == notice["gazette_date"]
+        assert datetime.date.fromisoformat(notice["gazette_date"]).weekday() == 3

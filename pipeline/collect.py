@@ -357,6 +357,15 @@ def claims_markdown(
     return "\n".join(lines) + "\n"
 
 
+def completed_zone_ids(report_path: Path) -> frozenset[str]:
+    """빌드 보고서에서 준공으로 목록에서 뺀 구역 id(D13)를 읽는다. 보고서가 없으면 빈 집합."""
+    if not report_path.is_file():
+        return frozenset()
+    report = json.loads(report_path.read_text(encoding="utf-8"))
+    done = report.get("verify", {}).get("completed_confirmed", [])
+    return frozenset(str(r["zone_id"]) for r in done if r.get("zone_id"))
+
+
 def main(
     argv: Sequence[str] | None = None,
     *,
@@ -406,7 +415,12 @@ def main(
         print(f"시보 저장: {gosi_path}" if gosi_path else "시보: 새 글 없음")
     gosi_notices = load_gosi_notices(research)
 
-    records = load_records(research, {str(z["id"]) for z in zones}, set(KNOWN_STAGES))
+    records = load_records(
+        research,
+        {str(z["id"]) for z in zones},
+        set(KNOWN_STAGES),
+        completed_zone_ids(root / "data" / "build_report.json"),
+    )
 
     if not args.skip_youtube:
         queries = youtube_queries(leads, zones, records)

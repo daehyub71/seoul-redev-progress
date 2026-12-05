@@ -312,7 +312,7 @@ def test_verify_apply_empty_records_gives_empty_report() -> None:
 def test_verify_load_allows_completed_record_for_removed_zone(tmp_path: Path) -> None:
     """준공으로 구역 목록에서 빠진 구역의 completed 기록은 오류가 아니다(D13)."""
     _write(tmp_path, "verify-2026-12-04.json", [_rec(id="done-1", zone_id="x1016", stage="completed")])
-    records = load_records(tmp_path, {"x2439"}, KNOWN_ALL)
+    records = load_records(tmp_path, {"x2439"}, KNOWN_ALL, frozenset({"x1016"}))
     assert [r.zone_id for r in records] == ["x1016"]
     assert records[0].stage == "completed"
 
@@ -335,3 +335,16 @@ def test_verify_apply_removed_zone_completed_is_still_reported() -> None:
         {"zone_id": "x1016", "name": None, "date": "2026-10-26", "record_id": "done"}
     ]
     assert report["updates"] == []
+
+
+def test_verify_load_rejects_completed_record_with_unknown_zone_id(tmp_path: Path) -> None:
+    """준공 기록도 zone_id 가 구역 목록(검사 시점 목록)에 없으면 거부한다(x1016 오타 회귀)."""
+    _write(tmp_path, "verify-2026-12-04.json", [_rec(id="c-typo", zone_id="x1061", stage="completed")])
+    with pytest.raises(VerifyError, match="c-typo"):
+        load_records(tmp_path, {"x1016", "x2439"}, KNOWN_ALL)
+
+
+def test_verify_load_accepts_completed_record_for_listed_zone(tmp_path: Path) -> None:
+    _write(tmp_path, "verify-2026-12-04.json", [_rec(id="c-ok", zone_id="x1016", stage="completed")])
+    records = load_records(tmp_path, {"x1016", "x2439"}, KNOWN_ALL)
+    assert [r.zone_id for r in records] == ["x1016"]

@@ -357,8 +357,45 @@ def _seen_post_urls(research_dir: Path) -> set[str]:
     return seen
 
 
+_WEEK_RE: Final[re.Pattern[str]] = re.compile(r"(\d{1,2})월 (\d)주")
+
+
+def gazette_thursday(week: str, published: str) -> str | None:
+    """시보 글 제목의 「N월 M주」를 그 달의 M번째 목요일(시보 발행일)로 바꾼다.
+
+    글 날짜(발행일)는 보통 다음 주라서 쓰지 않는다. 연도는 글 날짜의 연도를 쓰되, 12월 시보를 1월에 받은
+    경우처럼 달이 멀면 한 해 옮긴다.
+
+    Args:
+        week: 「N월 M주」 문자열(Post.week).
+        published: 글 날짜 ISO(YYYY-MM-DD). 없으면 None.
+
+    Returns:
+        목요일 ISO 날짜, 해석할 수 없으면 None.
+    """
+    match = _WEEK_RE.search(week)
+    if match is None or len(published) < 7 or not published[:4].isdigit():
+        return None
+    month, nth = int(match.group(1)), int(match.group(2))
+    pub_year, pub_month = int(published[:4]), int(published[5:7])
+    year = pub_year
+    if month - pub_month > 6:
+        year -= 1
+    elif pub_month - month > 6:
+        year += 1
+    if not 1 <= month <= 12 or nth < 1:
+        return None
+    first = datetime.date(year, month, 1)
+    thursday = first + datetime.timedelta(days=(3 - first.weekday()) % 7 + 7 * (nth - 1))
+    if thursday.month != month:
+        return None
+    return thursday.isoformat()
+
+
 def load_gosi_notices(research_dir: Path) -> list[dict[str, Any]]:
-    """모든 gosi-*.json 의 고시를 합친다(같은 발행처·종류·번호는 나중 파일이 이긴다).
+    """모든 gosi-*.json 의 고시를 합친다(같은 발행처·종류·번호·정규 제목은 나중 파일이 이긴다).
+
+    서울시는 같은 번호를 다른 고시에 다시 쓰기도 해서(제2026-653호) 제목까지 키에 넣는다.
 
     Args:
         research_dir: 연구 폴더.
@@ -366,11 +403,12 @@ def load_gosi_notices(research_dir: Path) -> list[dict[str, Any]]:
     Returns:
         고시 사전 목록(category · stage · zone_id 포함).
     """
-    merged: dict[tuple[str, str, str], dict[str, Any]] = {}
+    merged: dict[tuple[str, str, str, str], dict[str, Any]] = {}
     for path in sorted(research_dir.glob("gosi-*.json")):
         doc = json.loads(path.read_text(encoding="utf-8"))
         for notice in doc.get("notices", []):
-            merged[(notice["issuer"], notice["kind"], notice["number"])] = notice
+            key = (notice["issuer"], notice["kind"], notice["number"], _norm_title(str(notice["title"])))
+            merged[key] = notice
     return list(merged.values())
 
 
@@ -680,10 +718,13 @@ def collect_gosi(
     notices_out: list[dict[str, Any]] = []
     gazette_titles: set[tuple[str, str]] = set()
     for post in new_posts:
+        lead_date = gazette_thursday(post.week, post.published) or post.published
         for notice in parse_post(fetch(post.url), post.url):
             category, stage, is_change = classify(notice.title, notice.kind)
             if category == "unrelated":
                 continue
+            # 구 API 는 글 날짜(발행일)로, 소식 쪽은 시보 목요일로 적을 수 있어 둘 다 중복 키로 쓴다.
+            gazette_titles.add((_norm_title(notice.title), lead_date))
             gazette_titles.add((_norm_title(notice.title), post.published))
             notices_out.append(
                 {
@@ -698,7 +739,9 @@ def collect_gosi(
                     "is_change": is_change,
                     "zone_id": notice_zone(notice, zones),
                     "source": GAZETTE_LABEL,
-                    "date": post.published,
+                    "date": lead_date,
+                    "posted": post.published,
+                    "gazette_date": lead_date,
                 }
             )
 
