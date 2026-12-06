@@ -149,8 +149,12 @@ export function drawnNote(zone: Zone): string | null {
   if (!zone.drawn) return null;
   const official = zone.drawn.areaOfficialM2 === null ? "" : ` · 공식 ${grouped(zone.drawn.areaOfficialM2)}㎡`;
   // 출처가 OSM 단지 윤곽이면 그렇게 적는다 (아파트 재건축, D32)
-  const how = zone.drawn.sourceUrl.includes("openstreetmap.org")
+  // 고시 결정도(토지이음 고시 · 서울시 고시 게시물)를 보고 그렸으면 그렇게 적는다 (T9-3)
+  const url = zone.drawn.sourceUrl;
+  const how = url.includes("openstreetmap.org")
     ? "OpenStreetMap 단지 윤곽을 쓴 근사 경계"
-    : "서울시 위치도를 보고 그린 근사 경계";
+    : url.includes("eum.go.kr") || url.includes("news.seoul.go.kr/citybuild")
+      ? "서울시 고시 결정도를 보고 그린 근사 경계"
+      : "서울시 위치도를 보고 그린 근사 경계";
   return `경계: ${how} (그린 면적 ${grouped(zone.drawn.areaM2)}㎡${official})`;
 }

@@ -396,7 +396,8 @@ def load_drawn(path: Path, point_ids: set[str]) -> list[dict[str, Any]]:
 def apply_drawn(docs: Sequence[dict[str, Any]], entries: Sequence[dict[str, Any]]) -> list[dict[str, Any]]:
     """그린 경계를 구역 문서에 붙이고 geojson 도형 목록을 만든다.
 
-    구역 문서는 geo 를 "drawn" 으로 바꾸고 drawn 메타를 단다. 중심(center)은 그대로 둔다.
+    구역 문서는 geo 를 "drawn" 으로 바꾸고 drawn 메타를 단다.
+    중심(center)은 경계 안이면 그대로 두고, 밖이면 경계 중심으로 옮긴다.
 
     Args:
         docs: 구역 문서 목록(제자리에서 고친다).
@@ -409,6 +410,12 @@ def apply_drawn(docs: Sequence[dict[str, Any]], entries: Sequence[dict[str, Any]
     features: list[dict[str, Any]] = []
     for de in entries:
         zdoc = doc_by_id[de["id"]]
+        ring = [(float(x), float(y)) for x, y in de["ring"]]
+        center = zdoc.get("center")
+        # 대표 지번 점이 그린 경계 밖이면(대략 위치 등) 표식이 경계와 떨어져 보이므로
+        # 경계 중심으로 옮긴다 (T9-3)
+        if not center or not contains([ring], float(center["lng"]), float(center["lat"])):
+            zdoc["center"] = _round_point(*centroid([ring]))
         zdoc["geo"] = "drawn"
         zdoc["drawn"] = {
             "source_url": de["source_url"],
@@ -759,7 +766,7 @@ def build_outputs(
         geo_sources[zid] = (zid, poly)
 
     # 그린 경계: 그래도 경계 없는 점 구역(새 구역 · 경계 못 찾은 엑셀 구역)에 근사 도형을 붙인다.
-    # 중심(대표 지번 점)은 그대로 둔다.
+    # 중심은 경계 안이면 그대로 두고, 밖이면 경계 중심으로 옮긴다(apply_drawn).
     point_ids = {str(d["id"]) for d in docs if d["id"] not in geo_sources}
     drawn_entries = load_drawn(drawn_path, point_ids)
     drawn_features = apply_drawn(docs, drawn_entries)

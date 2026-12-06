@@ -15,15 +15,14 @@
    "sintong": 231
   },
   "conflicts": 0,
-  "drawn": 24,
+  "drawn": 33,
   "excel_rows": 496,
   "excel_zones": 495,
   "excluded_completed": 10,
   "geo": {
-   "approx": 2,
    "boundary": 715,
-   "building": 23,
-   "drawn": 24
+   "building": 16,
+   "drawn": 33
   },
   "live_boundary": 20,
   "matched": {
@@ -34,10 +33,9 @@
   "matched_total": 480,
   "merged_sintong": 127,
   "new_zone_geo": {
-   "approx": 2,
    "boundary": 9,
-   "building": 19,
-   "drawn": 24
+   "building": 13,
+   "drawn": 32
   },
   "new_zones": 54,
   "small": {

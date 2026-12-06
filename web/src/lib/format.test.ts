@@ -114,6 +114,12 @@ describe("drawnNote — 그린 근사 경계 안내", () => {
     const zone = { drawn: { sourceUrl: "https://www.openstreetmap.org/way/1", sourceNote: "OSM", method: "m", drawnOn: "2026-12-05", areaM2: 13250, areaOfficialM2: null } } as unknown as Zone;
     expect(drawnNote(zone)).toBe("경계: OpenStreetMap 단지 윤곽을 쓴 근사 경계 (그린 면적 13,250㎡)");
   });
+  it("고시 결정도(토지이음 · 서울시 고시 게시물)를 보고 그렸으면 그렇게 적는다", () => {
+    for (const sourceUrl of ["https://www.eum.go.kr/web/gs/gv/gvGosiDet.jsp?seq=645104", "https://news.seoul.go.kr/citybuild/archives/544477"]) {
+      const zone = { drawn: { sourceUrl, sourceNote: "결정도", method: "m", drawnOn: "2026-12-06", areaM2: 5000, areaOfficialM2: 5100 } } as unknown as Zone;
+      expect(drawnNote(zone)).toBe("경계: 서울시 고시 결정도를 보고 그린 근사 경계 (그린 면적 5,000㎡ · 공식 5,100㎡)");
+    }
+  });
 });
 
 describe("liveNote — 서울플랜+ 공식 경계 안내 (D33)", () => {

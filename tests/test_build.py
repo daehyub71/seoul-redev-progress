@@ -491,11 +491,12 @@ def test_build_drawn_apply_adds_feature_geo_and_meta(tmp_path: Path) -> None:
     path = _drawn_file(tmp_path, [_drawn()])
     entries = load_drawn(path, {"n2026-447"})
     docs: list[dict[str, Any]] = [
-        {"id": "n2026-447", "source": "new", "geo": "approx", "center": {"lng": 126.95, "lat": 37.55}}
+        {"id": "n2026-447", "source": "new", "geo": "approx", "center": {"lng": 126.902, "lat": 37.552}}
     ]
     features = apply_drawn(docs, entries)
     assert docs[0]["geo"] == "drawn"
-    assert docs[0]["center"] == {"lng": 126.95, "lat": 37.55}
+    # 중심이 경계 안이면 그대로 둔다
+    assert docs[0]["center"] == {"lng": 126.902, "lat": 37.552}
     assert docs[0]["drawn"]["method"] == "손으로 따라 그림"
     assert docs[0]["drawn"]["drawn_on"] == "2026-12-05"
     assert docs[0]["drawn"]["area_official_m2"] is None
@@ -507,6 +508,16 @@ def test_build_drawn_apply_adds_feature_geo_and_meta(tmp_path: Path) -> None:
             "properties": {"id": "n2026-447"},
         }
     ]
+
+
+def test_build_drawn_apply_recenters_when_center_outside_ring(tmp_path: Path) -> None:
+    # 대략 위치(approx)가 그린 경계 밖이면 표식이 경계와 떨어져 보이므로 경계 중심으로 옮긴다 (T9-3)
+    entries = load_drawn(_drawn_file(tmp_path, [_drawn()]), {"n2026-447"})
+    docs: list[dict[str, Any]] = [
+        {"id": "n2026-447", "source": "new", "geo": "approx", "center": {"lng": 126.98, "lat": 37.60}}
+    ]
+    apply_drawn(docs, entries)
+    assert docs[0]["center"] == {"lng": 126.905, "lat": 37.555}
 
 
 def test_build_drawn_zone_without_entry_has_no_drawn_key() -> None:

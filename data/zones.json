@@ -4255,8 +4255,8 @@
    "biz_type": "신속통합기획 주택재개발 후보지",
    "boundary_stage": null,
    "center": {
-    "lat": 37.591961,
-    "lng": 126.902059
+    "lat": 37.592223,
+    "lng": 126.903068
    },
    "dates": {
     "selected": "2025-12-16"
@@ -4442,8 +4442,16 @@
    "dates": {
     "designated": "2026-10-15"
    },
+   "drawn": {
+    "area_m2": 7653,
+    "area_official_m2": 7680,
+    "drawn_on": "2026-12-06",
+    "method": "결정도에 지번 라벨이 읽히지 않아 축척은 결정도 축척 막대로 고정하고, OpenStreetMap 도로선을 겹쳐 북쪽 · 남쪽 도로와 대표 지번(남영동 17-1) 위치로 −7° 돌려 맞춘 뒤 구역계 선을 손으로 따라 그림 — 위치 오차 약 10~15m",
+    "source_note": "서울특별시 고시 제2026-569호(2026-10-15) 용도지역 결정도의 사업대상지 선(고시문 1부 2쪽)",
+    "source_url": "https://www.eum.go.kr/web/gs/gv/gvGosiDet.jsp?seq=643458"
+   },
    "existing_households": null,
-   "geo": "building",
+   "geo": "drawn",
    "households": null,
    "households_rental": null,
    "households_sale": null,
@@ -4480,8 +4488,16 @@
    "dates": {
     "designated": "2026-10-15"
    },
+   "drawn": {
+    "area_m2": 42307,
+    "area_official_m2": 42610.3,
+    "drawn_on": "2026-12-06",
+    "method": "결정도의 지번 라벨을 공공 주소 DB(행정안전부 내비게이션용DB) 건물 좌표 5곳에 맞추고 축척은 결정도 축척 막대로 고정(회전 · 이동만 맞춤)해 구역계 선을 손으로 따라 그림 — 기준점 오차 최대 11.6m",
+    "source_note": "서울특별시 고시 제2026-576호(2026-10-15) 정비구역 결정도(서울시보 원문 25쪽)",
+    "source_url": "https://www.eum.go.kr/web/gs/gv/gvGosiDet.jsp?seq=645104"
+   },
    "existing_households": null,
-   "geo": "approx",
+   "geo": "drawn",
    "households": null,
    "households_rental": null,
    "households_sale": null,
@@ -4518,8 +4534,16 @@
    "dates": {
     "designated": "2026-10-15"
    },
+   "drawn": {
+    "area_m2": 44353,
+    "area_official_m2": 44722.0,
+    "drawn_on": "2026-12-06",
+    "method": "결정도의 지번 라벨을 공공 주소 DB(행정안전부 내비게이션용DB) 건물 좌표 7곳에 맞추고 축척은 결정도 축척 막대로 고정(회전 · 이동만 맞춤)해 구역계 선을 손으로 따라 그림 — 기준점 오차 최대 14.8m",
+    "source_note": "서울특별시 고시 제2026-577호(2026-10-15) 정비구역 결정도(서울시보 원문 29쪽)",
+    "source_url": "https://www.eum.go.kr/web/gs/gv/gvGosiDet.jsp?seq=645103"
+   },
    "existing_households": null,
-   "geo": "building",
+   "geo": "drawn",
    "households": null,
    "households_rental": null,
    "households_sale": null,
@@ -4556,8 +4580,16 @@
    "dates": {
     "designated": "2026-10-15"
    },
+   "drawn": {
+    "area_m2": 40846,
+    "area_official_m2": 40745.6,
+    "drawn_on": "2026-12-06",
+    "method": "결정도의 지번 라벨을 공공 주소 DB(행정안전부 내비게이션용DB) 건물 좌표 6곳에 맞추고 축척은 결정도 축척 막대로 고정(회전 · 이동만 맞춤)해 구역계 선을 손으로 따라 그림 — 기준점 오차 최대 11.3m",
+    "source_note": "서울특별시 고시 제2026-578호(2026-10-15) 정비구역 결정도(서울시보 원문 31쪽)",
+    "source_url": "https://www.eum.go.kr/web/gs/gv/gvGosiDet.jsp?seq=645102"
+   },
    "existing_households": null,
-   "geo": "building",
+   "geo": "drawn",
    "households": null,
    "households_rental": null,
    "households_sale": null,
@@ -4594,8 +4626,16 @@
    "dates": {
     "designated": "2026-10-15"
    },
+   "drawn": {
+    "area_m2": 47239,
+    "area_official_m2": 47079.3,
+    "drawn_on": "2026-12-06",
+    "method": "결정도의 지번 라벨을 공공 주소 DB(행정안전부 내비게이션용DB) 건물 좌표 6곳에 맞추고 축척은 결정도 축척 막대로 고정(회전 · 이동만 맞춤)해 구역계 선을 손으로 따라 그림 — 기준점 오차 최대 10.1m",
+    "source_note": "서울특별시 고시 제2026-579호(2026-10-15) 정비구역 결정도(서울시보 원문 27쪽)",
+    "source_url": "https://www.eum.go.kr/web/gs/gv/gvGosiDet.jsp?seq=645101"
+   },
    "existing_households": null,
-   "geo": "building",
+   "geo": "drawn",
    "households": null,
    "households_rental": null,
    "households_sale": null,
@@ -4632,8 +4672,16 @@
    "dates": {
     "designated": "2026-10-15"
    },
+   "drawn": {
+    "area_m2": 17130,
+    "area_official_m2": 17117.9,
+    "drawn_on": "2026-12-06",
+    "method": "결정도의 지번 라벨을 공공 주소 DB(행정안전부 내비게이션용DB) 건물 좌표 7곳에 맞추고 축척은 결정도 축척 막대로 고정(회전 · 이동만 맞춤)해 구역계 선을 손으로 따라 그림 — 기준점 오차 최대 11.9m",
+    "source_note": "서울특별시 고시 제2026-580호(2026-10-15) 정비구역 결정도(서울시보 원문 21쪽)",
+    "source_url": "https://www.eum.go.kr/web/gs/gv/gvGosiDet.jsp?seq=645100"
+   },
    "existing_households": null,
-   "geo": "building",
+   "geo": "drawn",
    "households": null,
    "households_rental": null,
    "households_sale": null,
@@ -4927,8 +4975,16 @@
    "dates": {
     "designated": "2026-11-26"
    },
+   "drawn": {
+    "area_m2": 9553,
+    "area_official_m2": 10237.5,
+    "drawn_on": "2026-12-06",
+    "method": "결정도의 지번 라벨을 공공 주소 DB(행정안전부 내비게이션용DB) 건물 좌표 19곳에 맞춰(축척 막대와 −0.9%) 구역계 선을 손으로 따라 그림 — 기준점 오차 최대 9.4m",
+    "source_note": "서울특별시 고시 제2026-666호(2026-11-26) 정비구역 결정도(서울시보 제4196호 347쪽)",
+    "source_url": "https://news.seoul.go.kr/citybuild/archives/544477"
+   },
    "existing_households": null,
-   "geo": "building",
+   "geo": "drawn",
    "households": null,
    "households_rental": null,
    "households_sale": null,
@@ -4959,14 +5015,22 @@
    "biz_type": "모아타운",
    "boundary_stage": null,
    "center": {
-    "lat": 37.596166,
-    "lng": 127.100699
+    "lat": 37.596561,
+    "lng": 127.095441
    },
    "dates": {
     "notified": "2026-11-26"
    },
+   "drawn": {
+    "area_m2": 16765,
+    "area_official_m2": 16304.7,
+    "drawn_on": "2026-12-06",
+    "method": "결정도에 지번 라벨이 읽히지 않아 축척은 결정도 축척 막대로 고정하고, OpenStreetMap 도로선을 겹쳐 봉우재로71길 · 상봉로28길 방향과 상봉로26길 · 28길 교차점에 맞춘 뒤 구역계 선을 손으로 따라 그림 — 위치 오차 약 10~15m",
+    "source_note": "서울특별시 고시 제2026-671호(2026-11-26) 관리지역 결정도(서울시보 제4196호 443쪽)",
+    "source_url": "https://news.seoul.go.kr/citybuild/archives/544477"
+   },
    "existing_households": null,
-   "geo": "approx",
+   "geo": "drawn",
    "households": null,
    "households_rental": null,
    "households_sale": null,
@@ -24505,15 +24569,23 @@
    "biz_type": "도시정비형 재개발",
    "boundary_stage": null,
    "center": {
-    "lat": 37.573172,
-    "lng": 127.002351
+    "lat": 37.572179,
+    "lng": 127.004608
    },
    "dates": {
     "zone_first": "2026-03-19",
     "zone_last": "2026-04-30"
    },
+   "drawn": {
+    "area_m2": 106700,
+    "area_official_m2": 107396.3,
+    "drawn_on": "2026-12-06",
+    "method": "결정도에 지번 라벨이 읽히지 않아 축척은 결정도 축척 막대로 고정하고, OpenStreetMap 도로선을 겹쳐 종로 · 대학로가 만나는 종로5가 교차점에 맞춘 뒤(고시의 구역별 대표 지번 4곳 — 효제동 255-4 · 173-9 · 292-2, 충신동 207-2 — 이 경계 안 또는 4m 안) 구역계 선을 손으로 따라 그림 — 위치 오차 약 10~15m",
+    "source_note": "서울특별시 고시 제2026-234호(2026-04-30, 제2026-145호 정정) 정비구역 결정도(서울시보 제4146호 470쪽) — 효제1 · 2 · 3구역 바깥 경계, 공식 면적은 세 구역 합(20,779.3 + 45,117.8 + 41,499.2㎡)",
+    "source_url": "https://news.seoul.go.kr/citybuild/archives/539225"
+   },
    "existing_households": 372,
-   "geo": "building",
+   "geo": "drawn",
    "households": 0,
    "households_rental": 0,
    "households_sale": 0,
