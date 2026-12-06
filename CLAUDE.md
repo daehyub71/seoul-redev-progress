@@ -3,7 +3,7 @@
 워크스페이스 규칙(`../CLAUDE.md`) 위에 이 프로젝트 고유 규칙을 덧붙인다. 충돌 시 이 문서가 우선한다.
 
 **작업 시작 전 `docs/SPEC.md` → `docs/PLAN.md` → `docs/DESIGN.md` → `docs/TASKS.md` 순으로 읽는다.**
-현재 상태: **SPEC v0.6 · PLAN v0.5 · DESIGN v1.1 · M0~M6 완료 · M8 완료(소규모 정비 레이어 · 신통 후보지 37곳 · 실거래 기간 고르기 · 역 검색, 배포됨) (2026-12-05)** — 웹 `web/`(Next.js 정적, `npm run build` = prepare-data → next build, 자료 계약 `web/src/lib/types.ts`), 노선도 자료 `venv/bin/python -m pipeline.metro`, 주간 실행 `scripts/weekly_update.sh`(launchd 금 10:00 등록됨, 첫 실행 12-12). 커밋 작성자는 `daehyub71 <51108002+daehyub71@users.noreply.github.com>`(저장소 설정). 공개 저장소 `daehyub71/seoul-redev-progress`, 배포 https://seoul-redev-progress.50vibelog.workers.dev (Cloudflare Workers 깃허브 연동, 루트 `web`, main 푸시마다 자동 배포). 남은 것: 주간 실행 1회 확인(T7-7, 12-12).
+현재 상태: **SPEC v0.6 · PLAN v0.5 · DESIGN v1.1 · M0~M6 완료 · M8 완료(소규모 정비 레이어 · 신통 후보지 37곳 · 실거래 기간 고르기 · 역 검색, 배포됨) · M9 점 구역 경계 75%(그린 경계 24 · 서울플랜+ 공식 경계 20, 남은 점 25) (2026-12-06)** — 웹 `web/`(Next.js 정적, `npm run build` = prepare-data → next build, 자료 계약 `web/src/lib/types.ts`), 노선도 자료 `venv/bin/python -m pipeline.metro`, 주간 실행 `scripts/weekly_update.sh`(launchd 금 10:00 등록됨, 첫 실행 12-12). 커밋 작성자는 `daehyub71 <51108002+daehyub71@users.noreply.github.com>`(저장소 설정). 공개 저장소 `daehyub71/seoul-redev-progress`, 배포 https://seoul-redev-progress.50vibelog.workers.dev (Cloudflare Workers 깃허브 연동, 루트 `web`, main 푸시마다 자동 배포). 남은 것: 주간 실행 1회 확인(T7-7, 12-12).
 
 ---
 
@@ -27,6 +27,7 @@
 |------|------|------|-----------|
 | 서울시 정비사업 추진현황 (엑셀) | 서울 열린데이터광장 OA-22856 | 분기 | 이용허락범위 제한 없음 |
 | 서울플랜+ 도시계획사업 구역 경계 (SHP, EPSG:5174) | 서울 열린데이터광장 OA-22712 | 반기 | 이용허락범위 제한 없음 · 법적 효력 없는 참고 자료 |
+| 서울플랜+ 공식 경계 (반기 자료 뒤 생긴 점 구역만, D33) | 서울도시공간포털 지도의 구역 조회(PRESENT_SN, 같은 UQ120 층) — 손으로 한 번 받아 `data/live_boundaries.json` | 손으로 | 같은 자료 · 자동 수집 안 함, 원본은 `~/.cache/seoul-redev-progress/raw/plan_live/` |
 | 철도 새 노선 · 새 역 | `https://seoul-rail-progress.vercel.app/data/` | 매일 | 자체 (선형은 OSM, ODbL) |
 | 공매 물건 피드 | `sudogwon-onbid` 의 `data` 브랜치 `items.json` | 평일 | 자체 |
 | 서울시 시보 (도시계획 열람공고 · 결정고시) | news.seoul.go.kr/citybuild 주차 글 | 주 1회 | 공식 게시물 — 정비 고시 단서(F23) |

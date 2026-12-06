@@ -129,13 +129,24 @@ export function newZoneBasisTag(zone: Zone): { short: string; long: string; caut
   return { short: "보도자료", long: "서울시 보도자료 기준 — 경계 자료 반영 전", caution: false };
 }
 
+/** 넓이 같은 정수를 세 자리 쉼표로 (반올림). */
+const grouped = (n: number): string => String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g, ",");
+
+/**
+ * 서울플랜+ 공식 경계의 안내 문장 (live_boundary, D33). 없으면 null.
+ */
+export function liveNote(zone: Zone): string | null {
+  if (!zone.liveBoundary) return null;
+  const b = zone.liveBoundary;
+  return `경계: 서울도시공간포털 서울플랜+ 공식 경계 (${b.fetchedOn} 조회 · 면적 ${grouped(b.areaOfficialM2)}㎡) — 반기 경계 자료 다음 판 전`;
+}
+
 /**
  * 그린 근사 경계의 안내 문장 (drawn). 그린 경계가 없는 구역은 null.
  * @param zone 구역
  */
 export function drawnNote(zone: Zone): string | null {
   if (!zone.drawn) return null;
-  const grouped = (n: number): string => String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g, ",");
   const official = zone.drawn.areaOfficialM2 === null ? "" : ` · 공식 ${grouped(zone.drawn.areaOfficialM2)}㎡`;
   // 출처가 OSM 단지 윤곽이면 그렇게 적는다 (아파트 재건축, D32)
   const how = zone.drawn.sourceUrl.includes("openstreetmap.org")

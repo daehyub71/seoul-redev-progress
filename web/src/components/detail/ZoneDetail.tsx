@@ -3,7 +3,7 @@
 import { useRouter } from "next/navigation";
 import { useState } from "react";
 
-import { drawnNote, GROUP_COLOR, KIND_LABEL, newZoneBasisTag, SMALL_TYPE_LABEL, STAGE_LABEL, stageGroup } from "@/lib/format";
+import { drawnNote, GROUP_COLOR, liveNote, KIND_LABEL, newZoneBasisTag, SMALL_TYPE_LABEL, STAGE_LABEL, stageGroup } from "@/lib/format";
 import { addId, compareHref, readStoredIds, writeStoredIds } from "@/lib/compare";
 import { effectiveStage } from "@/lib/timeline";
 import type { Item, Zone } from "@/lib/types";
@@ -122,12 +122,23 @@ export default function ZoneDetail({ zone, items, officialAsOf, tradesAsOf, onCl
               <b className="mb-1 block">{newZoneBasisTag(zone)?.long}</b>
             ) : null}
             공식 자료 뒤 새로 {zone.kind === "sintong"
-              ? zone.drawn
+              ? zone.liveBoundary
+                ? "선정 · 반기 경계 자료 반영 전(경계는 서울플랜+ 공식 경계)"
+                : zone.drawn
                 ? "선정 · 경계 자료 반영 전(경계는 위치도 보고 그린 근사)"
                 : "선정 · 경계 자료 반영 전(위치는 대표 지번 점)"
               : "지정"} — {zone.newZone.notice}{" "}
             <a href={zone.newZone.sourceUrl} target="_blank" rel="noopener noreferrer" className="font-bold underline">
               출처
+            </a>
+          </p>
+        ) : null}
+
+        {zone.liveBoundary ? (
+          <p className="m-0 mt-2 text-xs leading-relaxed text-[#5A6170]">
+            {liveNote(zone)}{" "}
+            <a href={zone.liveBoundary.sourceUrl} target="_blank" rel="noopener noreferrer" className="font-bold underline">
+              경계 출처
             </a>
           </p>
         ) : null}

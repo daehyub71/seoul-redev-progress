@@ -38,6 +38,8 @@ export interface StageUpdate { stage: Stage; date: string; sourceUrl: string; ch
 export interface NewZone { notice: string; sourceUrl: string; checkedOn: string; basis: "release" | "list" }
 
 /** 점 구역에 위치도를 보고 손으로 그린 근사 경계 (data/drawn_boundaries.json → zones.json drawn) */
+/** 반기 경계 자료 뒤에 생긴 점 구역에 붙인 서울플랜+ 공식 경계 (data/live_boundaries.json → zones.json live_boundary, D33) */
+export interface LiveBoundary { presentSn: string; nameOfficial: string; areaOfficialM2: number; fetchedOn: string; sourceUrl: string }
 export interface Drawn { sourceUrl: string; sourceNote: string; method: string; drawnOn: string; areaM2: number; areaOfficialM2: number | null }
 
 export interface Near { name: string; line: string; distM: number }
@@ -64,6 +66,7 @@ export interface Zone {
   update: StageUpdate | null;
   newZone: NewZone | null;
   drawn: Drawn | null; // 그린 근사 경계 (geo === "drawn" 일 때만)
+  liveBoundary: LiveBoundary | null; // 서울플랜+ 공식 경계 (geo === "boundary" 중 반기 자료 밖)
   trades: TradeSummary | null;
   nearSubway: Near | null; // 가장 가까운 운영 중 지하철역 (구역 중심 기준)
   stationsNear: string[]; // 중심 1,000m 안 운영 중 지하철역 이름 (가까운 순 · 중복 없음) — 글자 검색용 (F33)

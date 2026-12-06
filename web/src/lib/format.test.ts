@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 
-import { drawnNote, formatAmount, formatMan, newZoneBasisTag, GROUP_COLOR, GROUP_LABEL, KIND_LABEL, SMALL_TYPE_LABEL, shortSmallName, STAGE_LABEL, stageGroup, VERDICT_STYLE, zonePpp } from "./format";
+import { drawnNote, liveNote, formatAmount, formatMan, newZoneBasisTag, GROUP_COLOR, GROUP_LABEL, KIND_LABEL, SMALL_TYPE_LABEL, shortSmallName, STAGE_LABEL, stageGroup, VERDICT_STYLE, zonePpp } from "./format";
 import type { Stage, Zone } from "./types";
 
 describe("stageGroup — 단계 5묶음 (DESIGN §3)", () => {
@@ -113,5 +113,15 @@ describe("drawnNote — 그린 근사 경계 안내", () => {
   it("OSM 단지 윤곽이면 그렇게 적는다", () => {
     const zone = { drawn: { sourceUrl: "https://www.openstreetmap.org/way/1", sourceNote: "OSM", method: "m", drawnOn: "2026-12-05", areaM2: 13250, areaOfficialM2: null } } as unknown as Zone;
     expect(drawnNote(zone)).toBe("경계: OpenStreetMap 단지 윤곽을 쓴 근사 경계 (그린 면적 13,250㎡)");
+  });
+});
+
+describe("liveNote — 서울플랜+ 공식 경계 안내 (D33)", () => {
+  it("조회 날짜와 공식 면적을 보인다", () => {
+    const zone = { liveBoundary: { presentSn: "11230UQ120PS202609160001", nameOfficial: "신설동역세권", areaOfficialM2: 17414, fetchedOn: "2026-12-06", sourceUrl: "https://urban.seoul.go.kr/view/html/PMNU1110000001" } } as unknown as Zone;
+    expect(liveNote(zone)).toBe("경계: 서울도시공간포털 서울플랜+ 공식 경계 (2026-12-06 조회 · 면적 17,414㎡) — 반기 경계 자료 다음 판 전");
+  });
+  it("공식 경계가 없으면 null", () => {
+    expect(liveNote({ liveBoundary: null } as unknown as Zone)).toBeNull();
   });
 });

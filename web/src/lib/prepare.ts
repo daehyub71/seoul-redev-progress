@@ -45,6 +45,13 @@ export interface RawZone {
   dates?: Record<string, string>;
   update: { stage: Stage; date: string; source_url: string; checked_on: string } | null;
   new_zone?: { notice: string; source_url: string; checked_on: string; basis?: "release" | "list" } | null;
+  live_boundary?: {
+    present_sn: string;
+    name_official: string;
+    area_official_m2: number;
+    fetched_on: string;
+    source_url: string;
+  } | null;
   drawn?: {
     source_url: string;
     source_note: string;
@@ -536,6 +543,15 @@ export function toZone(raw: RawZone & { center: LatLng }, src: ZoneSources): Zon
           drawnOn: raw.drawn.drawn_on,
           areaM2: raw.drawn.area_m2,
           areaOfficialM2: raw.drawn.area_official_m2 ?? null,
+        }
+      : null,
+    liveBoundary: raw.live_boundary
+      ? {
+          presentSn: raw.live_boundary.present_sn,
+          nameOfficial: raw.live_boundary.name_official,
+          areaOfficialM2: raw.live_boundary.area_official_m2,
+          fetchedOn: raw.live_boundary.fetched_on,
+          sourceUrl: raw.live_boundary.source_url,
         }
       : null,
     trades: tradeRaw ? toTradeSummary(tradeRaw) : null,

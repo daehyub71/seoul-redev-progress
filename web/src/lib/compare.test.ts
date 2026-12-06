@@ -20,7 +20,7 @@ function zone(id: string, name: string, over: Partial<Zone> = {}): Zone {
     id, name, sgg: "동작구", kind: "redev" as Kind, smallType: null, stage: "designated" as Stage, center: { lat: 37.5, lng: 126.9 },
     geo: "boundary", hasBoundary: true, bizType: "주택정비형", lot: null, road: null,
     households: 3204, householdsSale: null, householdsRental: null, existingHouseholds: 2572,
-    dates: { zone_first: "2025-04-03", association: "2025-06-05" }, update: null, newZone: null, drawn: null,
+    dates: { zone_first: "2025-04-03", association: "2025-06-05" }, update: null, newZone: null, drawn: null, liveBoundary: null,
     trades: {
       count24m: 295,
       periods: {},

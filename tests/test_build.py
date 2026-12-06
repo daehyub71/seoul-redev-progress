@@ -17,6 +17,7 @@ from pipeline.build import (
     NewZoneError,
     Outputs,
     apply_drawn,
+    apply_live,
     build_small_files,
     check_outputs,
     find_zone_overlaps,
@@ -549,3 +550,38 @@ def test_build_drawn_rejects_point_outside_seoul(tmp_path: Path) -> None:
     path = _drawn_file(tmp_path, [_drawn(ring=far)])
     with pytest.raises(NewZoneError):
         load_drawn(path, {"n2026-447"})
+
+
+def test_build_live_apply_sets_boundary_geo_center_and_meta() -> None:
+    ring = [[126.95, 37.55], [126.96, 37.55], [126.96, 37.56], [126.95, 37.56], [126.95, 37.55]]
+    entry = {
+        "id": "x9999",
+        "present_sn": "11140UQ120PS202609160001",
+        "name_official": "시험구역",
+        "area_official_m2": 980000.0,
+        "rings": [ring],
+        "fetched_on": "2026-12-06",
+        "source_url": "https://urban.seoul.go.kr/view/html/PMNU1110000001",
+    }
+    docs: list[dict[str, Any]] = [
+        {
+            "id": "x9999",
+            "kind": "redev",
+            "stage": "designated",
+            "geo": "building",
+            "center": {"lng": 126.951, "lat": 37.551},
+        }
+    ]
+    polys = apply_live(docs, [entry])
+    assert docs[0]["geo"] == "boundary"
+    assert docs[0]["center"] == {"lng": 126.955, "lat": 37.555}
+    assert docs[0]["live_boundary"] == {
+        "present_sn": "11140UQ120PS202609160001",
+        "name_official": "시험구역",
+        "area_official_m2": 980000.0,
+        "fetched_on": "2026-12-06",
+        "source_url": "https://urban.seoul.go.kr/view/html/PMNU1110000001",
+    }
+    assert set(polys) == {"x9999"}
+    assert polys["x9999"].pid == "11140UQ120PS202609160001"
+    assert polys["x9999"].rings[0][0] == (126.95, 37.55)

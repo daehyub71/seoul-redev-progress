@@ -33,6 +33,7 @@ from pipeline.boundary import (
 )
 from pipeline.fetch import DEFAULT_CACHE, VERSIONS_FILE
 from pipeline.items import build_items, host_allowed
+from pipeline.live import LIVE_PATH, LiveError, load_live
 from pipeline.match import (
     DEFAULT_INDEX_PATH,
     LINK_KINDS,
@@ -427,6 +428,49 @@ def apply_drawn(docs: Sequence[dict[str, Any]], entries: Sequence[dict[str, Any]
     return features
 
 
+def apply_live(docs: Sequence[dict[str, Any]], entries: Sequence[dict[str, Any]]) -> dict[str, Polygon]:
+    """서울플랜+ 공식 경계(D33)를 점 구역에 붙인다.
+
+    구역 문서는 geo 를 "boundary" 로, 중심을 도형 중심으로 바꾸고 live_boundary 메타를 단다.
+
+    Args:
+        docs: 구역 문서 목록(제자리에서 고친다).
+        entries: load_live 가 준 항목.
+
+    Returns:
+        구역 id → 도형(geojson 단순화 · 겹침 계산에 기존 경계와 같이 쓴다).
+    """
+    doc_by_id = {str(d["id"]): d for d in docs}
+    polys: dict[str, Polygon] = {}
+    for le in entries:
+        zdoc = doc_by_id[le["id"]]
+        rings = tuple(tuple((float(x), float(y)) for x, y in r) for r in le["rings"])
+        poly = Polygon(
+            pid=str(le["present_sn"]),
+            name=str(le["name_official"]),
+            sgg_code=str(le["present_sn"])[:5],
+            kind=str(zdoc.get("kind", "")),
+            sclas="",
+            propel="",
+            stage=str(zdoc.get("stage", "")),
+            created=str(le["fetched_on"]),
+            area_m2=float(le["area_official_m2"]),
+            rings=rings,
+        )
+        center, geo = _center_of(poly, None)
+        zdoc["center"] = center
+        zdoc["geo"] = geo
+        zdoc["live_boundary"] = {
+            "present_sn": le["present_sn"],
+            "name_official": le["name_official"],
+            "area_official_m2": le["area_official_m2"],
+            "fetched_on": le["fetched_on"],
+            "source_url": le["source_url"],
+        }
+        polys[le["id"]] = poly
+    return polys
+
+
 def new_zone_doc(entry: Mapping[str, Any], checked_on: str, geocoder: Geocoder | None) -> dict[str, Any]:
     """새 구역 한 개를 zones.json 항목으로 바꾼다(지번 좌표, 경계 없음).
 
@@ -582,6 +626,7 @@ def build_outputs(
     research_dir: Path = RESEARCH_DIR,
     new_zones_path: Path = NEW_ZONES_PATH,
     drawn_path: Path = DRAWN_PATH,
+    live_path: Path = LIVE_PATH,
 ) -> Outputs:
     """캐시 원본으로 세 파일의 내용을 만든다(쓰지 않는다).
 
@@ -592,6 +637,7 @@ def build_outputs(
         research_dir: 연구 폴더(verify-*.json · news-*.md · youtube-*.json).
         new_zones_path: 새 구역 파일(F24).
         drawn_path: 점 구역에 그린 근사 경계 파일(없으면 그린 경계 없음).
+        live_path: 점 구역에 붙일 서울플랜+ 공식 경계 파일(D33, 없으면 없음).
 
     Returns:
         Outputs.
@@ -706,7 +752,13 @@ def build_outputs(
             new_overlaps.append({"new_id": nd["id"], "name": nd["name"], "zone_id": hit})
     docs.extend(new_docs)
 
-    # 그린 경계: 경계 없는 점 구역(새 구역 · 경계 못 찾은 엑셀 구역)에 근사 도형을 붙인다.
+    # 공식 경계(D33): 반기 경계 자료 뒤에 생긴 점 구역에 서울플랜+ 지도 도형을 붙인다.
+    point_ids = {str(d["id"]) for d in docs if d["id"] not in geo_sources}
+    live_entries = load_live(live_path, point_ids)
+    for zid, poly in apply_live(docs, live_entries).items():
+        geo_sources[zid] = (zid, poly)
+
+    # 그린 경계: 그래도 경계 없는 점 구역(새 구역 · 경계 못 찾은 엑셀 구역)에 근사 도형을 붙인다.
     # 중심(대표 지번 점)은 그대로 둔다.
     point_ids = {str(d["id"]) for d in docs if d["id"] not in geo_sources}
     drawn_entries = load_drawn(drawn_path, point_ids)
@@ -768,6 +820,7 @@ def build_outputs(
     report["counts"]["new_zones"] = len(new_docs)
     report["counts"]["new_zone_geo"] = dict(Counter(d["geo"] for d in new_docs))
     report["counts"]["drawn"] = len(drawn_entries)
+    report["counts"]["live_boundary"] = len(live_entries)
     report["new_zone_overlaps"] = new_overlaps
     report["counts"]["small"] = {
         "kept": len(small_kept),
@@ -994,8 +1047,8 @@ def main(argv: Sequence[str] | None = None) -> int:
 
     try:
         outputs = build_outputs(args.cache, args.link_threshold, research_dir=args.research)
-    except NewZoneError as exc:
-        print(f"[data] 새 구역 입력이 규칙에 맞지 않다 — 멈춘다: {exc}")
+    except (NewZoneError, LiveError) as exc:
+        print(f"[data] 새 구역 · 경계 입력이 규칙에 맞지 않다 — 멈춘다: {exc}")
         return 2
     if outputs.zones_doc["geocoder_month"] is None and not args.allow_no_geocoder:
         # 색인이 없으면 지번 맞춤 · 11000 도형 확인 · 점 좌표가 빠져 결과가 조용히 달라진다.

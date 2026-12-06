@@ -4301,20 +4301,27 @@
    "biz_type": "도시정비형 재개발",
    "boundary_stage": null,
    "center": {
-    "lat": 37.522425,
-    "lng": 126.873953
+    "lat": 37.522405,
+    "lng": 126.873894
    },
    "dates": {
     "designated": "2026-08-06"
    },
    "existing_households": null,
-   "geo": "building",
+   "geo": "boundary",
    "households": null,
    "households_rental": null,
    "households_sale": null,
    "id": "n2026-447",
    "kind": "redev",
    "linked": [],
+   "live_boundary": {
+    "area_official_m2": 4506.0,
+    "fetched_on": "2026-12-06",
+    "name_official": "오목교역",
+    "present_sn": "11000UQ120PS202505310939",
+    "source_url": "https://urban.seoul.go.kr/view/html/PMNU1110000001"
+   },
    "lot_text": "신정동86-45",
    "match": null,
    "name": "오목교역 역세권 활성화사업",
@@ -4339,20 +4346,27 @@
    "biz_type": "도시정비형 재개발",
    "boundary_stage": null,
    "center": {
-    "lat": 37.583165,
-    "lng": 127.086928
+    "lat": 37.582545,
+    "lng": 127.086001
    },
    "dates": {
     "designated": "2026-10-01"
    },
    "existing_households": null,
-   "geo": "building",
+   "geo": "boundary",
    "households": null,
    "households_rental": null,
    "households_sale": null,
    "id": "n2026-559",
    "kind": "redev",
    "linked": [],
+   "live_boundary": {
+    "area_official_m2": 69712.7,
+    "fetched_on": "2026-12-06",
+    "name_official": "사가정역세권",
+    "present_sn": "11260UQ120PS202611300003",
+    "source_url": "https://urban.seoul.go.kr/view/html/PMNU1110000001"
+   },
    "lot_text": "면목동572-1",
    "match": null,
    "name": "사가정역세권",
@@ -4377,20 +4391,27 @@
    "biz_type": "도시정비형 재개발",
    "boundary_stage": null,
    "center": {
-    "lat": 37.552134,
-    "lng": 127.021673
+    "lat": 37.552005,
+    "lng": 127.021922
    },
    "dates": {
     "designated": "2026-10-01"
    },
    "existing_households": null,
-   "geo": "building",
+   "geo": "boundary",
    "households": null,
    "households_rental": null,
    "households_sale": null,
    "id": "n2026-560",
    "kind": "redev",
    "linked": [],
+   "live_boundary": {
+    "area_official_m2": 15733.1,
+    "fetched_on": "2026-12-06",
+    "name_official": "신금호역세권(금호동2가 684번지 일원)",
+    "present_sn": "11200UQ120PS202611120001",
+    "source_url": "https://urban.seoul.go.kr/view/html/PMNU1110000001"
+   },
    "lot_text": "금호동2가684",
    "match": null,
    "name": "신금호역세권",
@@ -4643,20 +4664,27 @@
    "biz_type": "도시정비형 재개발",
    "boundary_stage": null,
    "center": {
-    "lat": 37.546114,
-    "lng": 126.935642
+    "lat": 37.545863,
+    "lng": 126.935303
    },
    "dates": {
     "designated": "2026-10-22"
    },
    "existing_households": null,
-   "geo": "building",
+   "geo": "boundary",
    "households": null,
    "households_rental": null,
    "households_sale": null,
    "id": "n2026-590",
    "kind": "redev",
    "linked": [],
+   "live_boundary": {
+    "area_official_m2": 15734.9,
+    "fetched_on": "2026-12-06",
+    "name_official": "광흥창역세권(신수동 301-1일원)",
+    "present_sn": "11440UQ120PS202611190001",
+    "source_url": "https://urban.seoul.go.kr/view/html/PMNU1110000001"
+   },
    "lot_text": "신수동301-1",
    "match": null,
    "name": "광흥창역세권",
@@ -4681,20 +4709,27 @@
    "biz_type": "도시정비형 재개발",
    "boundary_stage": null,
    "center": {
-    "lat": 37.586404,
-    "lng": 127.085561
+    "lat": 37.586091,
+    "lng": 127.085459
    },
    "dates": {
     "designated": "2026-10-29"
    },
    "existing_households": null,
-   "geo": "building",
+   "geo": "boundary",
    "households": null,
    "households_rental": null,
    "households_sale": null,
    "id": "n2026-599",
    "kind": "redev",
    "linked": [],
+   "live_boundary": {
+    "area_official_m2": 80278.7,
+    "fetched_on": "2026-12-06",
+    "name_official": "면목역세권",
+    "present_sn": "11260UQ120PS202611300001",
+    "source_url": "https://urban.seoul.go.kr/view/html/PMNU1110000001"
+   },
    "lot_text": "면목동542-7",
    "match": null,
    "name": "면목역세권",
@@ -4719,20 +4754,27 @@
    "biz_type": "모아타운",
    "boundary_stage": null,
    "center": {
-    "lat": 37.536074,
-    "lng": 127.091324
+    "lat": 37.535738,
+    "lng": 127.090889
    },
    "dates": {
     "notified": "2026-10-29"
    },
    "existing_households": null,
-   "geo": "building",
+   "geo": "boundary",
    "households": null,
    "households_rental": null,
    "households_sale": null,
    "id": "n2026-601",
    "kind": "moatown",
    "linked": [],
+   "live_boundary": {
+    "area_official_m2": 20358.1,
+    "fetched_on": "2026-12-06",
+    "name_official": "구의3동 587-58번지 일대 모아타운",
+    "present_sn": "11215UQ120PS202609190001",
+    "source_url": "https://urban.seoul.go.kr/view/html/PMNU1110000001"
+   },
    "lot_text": "구의동587-58",
    "match": null,
    "name": "구의3동 587-58번지 일대",
@@ -4991,26 +5033,25 @@
    "biz_type": "신속통합기획 주택재개발 후보지",
    "boundary_stage": null,
    "center": {
-    "lat": 37.64582,
-    "lng": 127.039639
+    "lat": 37.644898,
+    "lng": 127.038863
    },
    "dates": {},
-   "drawn": {
-    "area_m2": 70138,
-    "area_official_m2": 66395.8,
-    "drawn_on": "2026-12-05",
-    "method": "위치도의 대상지 윤곽을 OSM 기준점 4곳(창림초 · 신도봉중 · 창1동주민센터 · 창북중)으로 회전 · 축척 · 이동만 맞춰 따라 그림 — 기준점 오차 최대 15.8m, 그림의 500m 원으로 축척 확인",
-    "source_note": "정비사업 정보몽땅 신속통합기획 후보지 위치도(항공사진)",
-    "source_url": "https://cleanup.seoul.go.kr/cleanup/view/publicIntgrPlanArea.do"
-   },
    "existing_households": null,
-   "geo": "drawn",
+   "geo": "boundary",
    "households": null,
    "households_rental": null,
    "households_sale": null,
    "id": "n2026-l-02",
    "kind": "sintong",
    "linked": [],
+   "live_boundary": {
+    "area_official_m2": 66395.8,
+    "fetched_on": "2026-12-06",
+    "name_official": "창동 608 일대",
+    "present_sn": "11320UQ120PS202612040001",
+    "source_url": "https://urban.seoul.go.kr/view/html/PMNU1110000001"
+   },
    "lot_text": "창동608",
    "match": null,
    "name": "창동 608 일대",
@@ -5517,28 +5558,27 @@
    "biz_type": "신속통합기획 주택재개발 후보지",
    "boundary_stage": null,
    "center": {
-    "lat": 37.486729,
-    "lng": 126.88846
+    "lat": 37.486052,
+    "lng": 126.888594
    },
    "dates": {
     "selected": "2026-02-23"
    },
-   "drawn": {
-    "area_m2": 63114,
-    "area_official_m2": 58472.7,
-    "drawn_on": "2026-12-05",
-    "method": "위치도의 구역계 선을 OSM 기준점 7곳(구로3동주민센터 · 구로3동성당 · 구로3파출소 · 구로4동주민센터 · 서울영서초등학교 · 환경어린이공원 · 골말어린이공원)으로 맞춰 따라 그림 — 기준점 오차 최대 4.9m",
-    "source_note": "2026년 제1차 선정위원회 보도자료 첨부 PDF 위치도 p.4쪽",
-    "source_url": "https://www.seoul.go.kr/news/news_report.do?nttNo=452868"
-   },
    "existing_households": null,
-   "geo": "drawn",
+   "geo": "boundary",
    "households": null,
    "households_rental": null,
    "households_sale": null,
    "id": "n2026-s1-02",
    "kind": "sintong",
    "linked": [],
+   "live_boundary": {
+    "area_official_m2": 58472.7,
+    "fetched_on": "2026-12-06",
+    "name_official": "구로동 792-33 일대",
+    "present_sn": "11530UQ120PS202612040001",
+    "source_url": "https://urban.seoul.go.kr/view/html/PMNU1110000001"
+   },
    "lot_text": "구로동792-3",
    "match": null,
    "name": "구로동 792-3 일대",
@@ -5609,20 +5649,27 @@
    "biz_type": "신속통합기획 주택재개발 후보지",
    "boundary_stage": null,
    "center": {
-    "lat": 37.634953,
-    "lng": 127.016449
+    "lat": 37.634659,
+    "lng": 127.015024
    },
    "dates": {
     "selected": "2026-04-29"
    },
    "existing_households": null,
-   "geo": "building",
+   "geo": "boundary",
    "households": null,
    "households_rental": null,
    "households_sale": null,
    "id": "n2026-s2-02",
    "kind": "sintong",
    "linked": [],
+   "live_boundary": {
+    "area_official_m2": 41731.0,
+    "fetched_on": "2026-12-06",
+    "name_official": "수유동 442-10 일대",
+    "present_sn": "11305UQ120PS202612040001",
+    "source_url": "https://urban.seoul.go.kr/view/html/PMNU1110000001"
+   },
    "lot_text": "수유동442-10",
    "match": null,
    "name": "수유동 442-10 일대",
@@ -14320,30 +14367,29 @@
    "biz_type": "공동주택재건축",
    "boundary_stage": null,
    "center": {
-    "lat": 37.523263,
-    "lng": 126.933932
+    "lat": 37.523431,
+    "lng": 126.934251
    },
    "dates": {
     "association": "2026-05-21",
     "zone_first": "1976-08-21",
     "zone_last": "2006-01-12"
    },
-   "drawn": {
-    "area_m2": 13245,
-    "area_official_m2": null,
-    "drawn_on": "2026-12-05",
-    "method": "아파트 단지 재건축 — 단지 윤곽(OSM landuse=residential)을 구역 경계로 씀. 공식 구역 면적이 없어 면적 대조는 못 함",
-    "source_note": "OpenStreetMap 단지 윤곽 「장미아파트」(ODbL)",
-    "source_url": "https://www.openstreetmap.org/way/681812600"
-   },
    "existing_households": 196,
-   "geo": "drawn",
+   "geo": "boundary",
    "households": 0,
    "households_rental": 0,
    "households_sale": 0,
    "id": "x1817",
    "kind": "rebuild",
    "linked": [],
+   "live_boundary": {
+    "area_official_m2": 13250.0,
+    "fetched_on": "2026-12-06",
+    "name_official": "여의도장미아파트",
+    "present_sn": "11560UQ120PS202609070001",
+    "source_url": "https://urban.seoul.go.kr/view/html/PMNU1110000001"
+   },
    "lot_text": "여의도동40",
    "match": null,
    "name": "여의도장미아파트",
@@ -16580,20 +16626,27 @@
    "biz_type": "주택정비형 재개발",
    "boundary_stage": null,
    "center": {
-    "lat": 37.557988,
-    "lng": 126.960925
+    "lat": 37.555924,
+    "lng": 126.96113
    },
    "dates": {
     "zone_first": "2026-05-28"
    },
    "existing_households": 2033,
-   "geo": "building",
+   "geo": "boundary",
    "households": 3476,
    "households_rental": 696,
    "households_sale": 2780,
    "id": "x2022",
    "kind": "redev",
    "linked": [],
+   "live_boundary": {
+    "area_official_m2": 106012.9,
+    "fetched_on": "2026-12-06",
+    "name_official": "아현1",
+    "present_sn": "11440UQ120PS202609080001",
+    "source_url": "https://urban.seoul.go.kr/view/html/PMNU1110000001"
+   },
    "lot_text": "아현동699",
    "match": null,
    "name": "아현1",
@@ -16646,21 +16699,28 @@
    "biz_type": "도시정비형 재개발",
    "boundary_stage": null,
    "center": {
-    "lat": 37.533742,
-    "lng": 127.088027
+    "lat": 37.533606,
+    "lng": 127.085772
    },
    "dates": {
     "zone_first": "2018-01-18",
     "zone_last": "2026-02-26"
    },
    "existing_households": 224,
-   "geo": "building",
+   "geo": "boundary",
    "households": 925,
    "households_rental": 309,
    "households_sale": 616,
    "id": "x2025",
    "kind": "redev",
    "linked": [],
+   "live_boundary": {
+    "area_official_m2": 26017.2,
+    "fetched_on": "2026-12-06",
+    "name_official": "자양5재정비촉진구역",
+    "present_sn": "11215UQ120PS202603170002",
+    "source_url": "https://urban.seoul.go.kr/view/html/PMNU1110000001"
+   },
    "lot_text": "자양동680-81",
    "match": null,
    "name": "자양5재정비촉진구역",
@@ -18143,21 +18203,28 @@
    "biz_type": "주택정비형 재개발",
    "boundary_stage": null,
    "center": {
-    "lat": 37.592537,
-    "lng": 126.919325
+    "lat": 37.598361,
+    "lng": 126.923686
    },
    "dates": {
     "association": "2026-05-21",
     "zone_first": "2026-03-26"
    },
    "existing_households": 781,
-   "geo": "dong_center",
+   "geo": "boundary",
    "households": 900,
    "households_rental": 0,
    "households_sale": 900,
    "id": "x2117",
    "kind": "redev",
    "linked": [],
+   "live_boundary": {
+    "area_official_m2": 38758.0,
+    "fetched_on": "2026-12-06",
+    "name_official": "응암동101번지일대",
+    "present_sn": "11380UQ120PS202609080001",
+    "source_url": "https://urban.seoul.go.kr/view/html/PMNU1110000001"
+   },
    "lot_text": "응암동101",
    "match": null,
    "name": "응암동101번지일대",
@@ -19089,18 +19156,28 @@
   {
    "biz_type": "도시정비형 재개발",
    "boundary_stage": null,
-   "center": null,
+   "center": {
+    "lat": 37.533362,
+    "lng": 126.972948
+   },
    "dates": {
     "zone_first": "2026-05-15"
    },
    "existing_households": 168,
-   "geo": "none",
+   "geo": "boundary",
    "households": 0,
    "households_rental": 0,
    "households_sale": 0,
    "id": "x2241",
    "kind": "redev",
    "linked": [],
+   "live_boundary": {
+    "area_official_m2": 20860.0,
+    "fetched_on": "2026-12-06",
+    "name_official": "한강로1가(삼각맨션일대)",
+    "present_sn": "11170UQ120PS202609090001",
+    "source_url": "https://urban.seoul.go.kr/view/html/PMNU1110000001"
+   },
    "lot_text": "한강로160일대",
    "match": null,
    "name": "한강로1가(삼각맨션일대)",
@@ -19449,28 +19526,27 @@
    "biz_type": "공동주택재건축",
    "boundary_stage": null,
    "center": {
-    "lat": 37.502889,
-    "lng": 127.007319
+    "lat": 37.502361,
+    "lng": 127.007496
    },
    "dates": {
     "committee": "2026-02-13"
    },
-   "drawn": {
-    "area_m2": 21600,
-    "area_official_m2": null,
-    "drawn_on": "2026-12-05",
-    "method": "아파트 단지 재건축 — 단지 윤곽(OSM landuse=residential)을 구역 경계로 씀. 공식 구역 면적이 없어 면적 대조는 못 함",
-    "source_note": "OpenStreetMap 단지 윤곽 「반포미도2차아파트」(ODbL)",
-    "source_url": "https://www.openstreetmap.org/way/308062930"
-   },
    "existing_households": 435,
-   "geo": "drawn",
+   "geo": "boundary",
    "households": 0,
    "households_rental": 0,
    "households_sale": 0,
    "id": "x2311",
    "kind": "rebuild",
    "linked": [],
+   "live_boundary": {
+    "area_official_m2": 18864.0,
+    "fetched_on": "2026-12-06",
+    "name_official": "반포미도2차",
+    "present_sn": "11650UQ120PS202609090001",
+    "source_url": "https://urban.seoul.go.kr/view/html/PMNU1110000001"
+   },
    "lot_text": "반포동60-5",
    "match": null,
    "name": "반포미도2차",
@@ -23228,28 +23304,27 @@
    "biz_type": "공동주택재건축",
    "boundary_stage": null,
    "center": {
-    "lat": 37.47982,
-    "lng": 126.993356
+    "lat": 37.479561,
+    "lng": 126.993899
    },
    "dates": {
     "committee": "2026-04-02"
    },
-   "drawn": {
-    "area_m2": 16595,
-    "area_official_m2": null,
-    "drawn_on": "2026-12-05",
-    "method": "아파트 단지 재건축 — 단지 윤곽(OSM landuse=residential)을 구역 경계로 씀. 공식 구역 면적이 없어 면적 대조는 못 함",
-    "source_note": "OpenStreetMap 단지 윤곽 「방배대우효령아파트」(ODbL)",
-    "source_url": "https://www.openstreetmap.org/way/798957428"
-   },
    "existing_households": 364,
-   "geo": "drawn",
+   "geo": "boundary",
    "households": 0,
    "households_rental": 0,
    "households_sale": 0,
    "id": "x2643",
    "kind": "rebuild",
    "linked": [],
+   "live_boundary": {
+    "area_official_m2": 19310.6,
+    "fetched_on": "2026-12-06",
+    "name_official": "대우효령",
+    "present_sn": "11650UQ120PS202609160001",
+    "source_url": "https://urban.seoul.go.kr/view/html/PMNU1110000001"
+   },
    "lot_text": "방배동1038",
    "match": null,
    "name": "대우효령",
@@ -24351,21 +24426,28 @@
    "biz_type": "도시정비형 재개발",
    "boundary_stage": null,
    "center": {
-    "lat": 37.577922,
-    "lng": 127.026549
+    "lat": 37.577622,
+    "lng": 127.026554
    },
    "dates": {
     "committee": "2026-02-25",
     "zone_first": "2026-03-05"
    },
    "existing_households": 224,
-   "geo": "building",
+   "geo": "boundary",
    "households": 609,
    "households_rental": 218,
    "households_sale": 391,
    "id": "x2863",
    "kind": "redev",
    "linked": [],
+   "live_boundary": {
+    "area_official_m2": 17414.0,
+    "fetched_on": "2026-12-06",
+    "name_official": "신설동역세권",
+    "present_sn": "11230UQ120PS202609160001",
+    "source_url": "https://urban.seoul.go.kr/view/html/PMNU1110000001"
+   },
    "lot_text": "신설동91-1일원",
    "match": null,
    "name": "신설동역세권",
@@ -24384,20 +24466,27 @@
    "biz_type": "도시정비형 재개발",
    "boundary_stage": null,
    "center": {
-    "lat": 37.600403,
-    "lng": 127.065514
+    "lat": 37.60024,
+    "lng": 127.065609
    },
    "dates": {
     "zone_first": "2026-04-16"
    },
    "existing_households": 0,
-   "geo": "building",
+   "geo": "boundary",
    "households": 757,
    "households_rental": 276,
    "households_sale": 481,
    "id": "x2869",
    "kind": "redev",
    "linked": [],
+   "live_boundary": {
+    "area_official_m2": 18004.0,
+    "fetched_on": "2026-12-06",
+    "name_official": "신이문2역세권",
+    "present_sn": "11230UQ120PS202609160002",
+    "source_url": "https://urban.seoul.go.kr/view/html/PMNU1110000001"
+   },
    "lot_text": "이문동170-65",
    "match": null,
    "name": "신이문2역세권",
@@ -24449,21 +24538,28 @@
    "biz_type": "주택정비형 재개발",
    "boundary_stage": null,
    "center": {
-    "lat": 37.652051,
-    "lng": 127.030809
+    "lat": 37.652271,
+    "lng": 127.034144
    },
    "dates": {
     "committee": "2026-06-18",
     "zone_first": "2026-04-02"
    },
    "existing_households": 1208,
-   "geo": "dong_center",
+   "geo": "boundary",
    "households": 1919,
    "households_rental": 325,
    "households_sale": 1594,
    "id": "x2887",
    "kind": "redev",
    "linked": [],
+   "live_boundary": {
+    "area_official_m2": 68736.0,
+    "fetched_on": "2026-12-06",
+    "name_official": "쌍문2구역",
+    "present_sn": "11320UQ120PS202609160001",
+    "source_url": "https://urban.seoul.go.kr/view/html/PMNU1110000001"
+   },
    "lot_text": "쌍문2동 81번지",
    "match": null,
    "name": "쌍문2구역",
@@ -24516,20 +24612,27 @@
    "biz_type": "도시정비형 재개발",
    "boundary_stage": null,
    "center": {
-    "lat": 37.48416,
-    "lng": 126.972661
+    "lat": 37.484848,
+    "lng": 126.972902
    },
    "dates": {
     "zone_first": "2025-01-09"
    },
    "existing_households": 459,
-   "geo": "building",
+   "geo": "boundary",
    "households": 659,
    "households_rental": 167,
    "households_sale": 492,
    "id": "x2891",
    "kind": "redev",
    "linked": [],
+   "live_boundary": {
+    "area_official_m2": 20005.8,
+    "fetched_on": "2026-12-06",
+    "name_official": "남성역A역세권활성화",
+    "present_sn": "11590UQ120PS202609160001",
+    "source_url": "https://urban.seoul.go.kr/view/html/PMNU1110000001"
+   },
    "lot_text": "사당동 252-15",
    "match": null,
    "name": "남성역A 역세권 활성화",
